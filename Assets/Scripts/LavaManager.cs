@@ -24,15 +24,34 @@ public class LavaManager : MonoBehaviour
 
     [Header("Visual")]
     public SpriteRenderer lava;
+    public float throbDuration = 1f;
+
+
+    const int halfHeight = 60;
 
     void Awake()
     {
-        StartCoroutine(ThrobColours(lava, Color.white, new(0.5f, 0.5f, 0.5f)));
+        StartCoroutine(ThrobColours(lava, Color.white, new(0.8f, 0.8f, 0.8f)));
     }
 
     void FixedUpdate()
     {
+        float playerY = PlayerMovement.Instance.transform.position.y;
+
+        // Lava is 120 units tall
+        float distance = Mathf.Abs((transform.position.y - halfHeight) - playerY);
+
+        throbDuration = Mathf.Lerp(0.6f, 2.5f, Mathf.InverseLerp(0f, 30f, distance));
+
+        GameCameraController.Instance.cameraShake = throbDuration;
+
         transform.position -= new Vector3(0f, speed, 0f);
+
+        // Cannot trail the player by more than 48 units
+        if (transform.position.y > playerY + 48 + halfHeight)
+        {
+            transform.position = new Vector3(0f, playerY + 48 + halfHeight, 0f);
+        }
     }
 
     void OnCollisionEnter2D(Collision2D collision)
@@ -44,17 +63,16 @@ public class LavaManager : MonoBehaviour
 
         Debug.Log("GAME OVER!!!");
     }
-    
+
     private IEnumerator ThrobColours(SpriteRenderer image, Color startColour, Color endColor)
     {
-        const float duration = 1f;
         float t = 0f;
 
         while (true)
         {
             // Loop t from 0 to 1 and back using PingPong
             t += Time.deltaTime;
-            float lerp = Mathf.PingPong(t, duration) / duration;
+            float lerp = Mathf.PingPong(t, throbDuration) / throbDuration;
             image.color = Color.Lerp(startColour, endColor, lerp);
             yield return null;
         }

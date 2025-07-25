@@ -29,6 +29,8 @@ public class GameCameraController : MonoBehaviour
     public float zoomScrollSpeed = 5f; // Adjusted for new scroll logic
     public float zoomSmoothTime = 0.15f;
     private float targetOrthographicSize;
+    public float cameraShake;
+    public float shakeSpeed = 20f;
 
     private Vector3 positionVelocity;
     private float zoomVelocity;
@@ -89,30 +91,9 @@ public class GameCameraController : MonoBehaviour
             return;
         }
 
-        // If a drone is being followed, update the target position.
-        // This ensures we get the drone's latest position for the frame.
-        if (droneToFollow != null)
-        {
-            // Make the drone be in the lower half of the screen by adding to the cameras y pos.
-            // This makes it easier to tap the drone, players finger doesn't need to reach as far
-            targetPosition = new Vector3(0, droneToFollow.position.y + 3, targetZPos);
-
-            // Push drone further down, so the refinery upgrade panel can take the center
-            /*if (NPCManager.Instance.refineryUpgradePanel.activeSelf)
-            {
-                float screenCenterY = Screen.height / val;
-
-                // Calculate world-space offset
-                float worldUnitsPerPixel = (targetOrthographicSize * 2f) / Screen.height;
-                float worldOffsetY = screenCenterY * worldUnitsPerPixel;
-
-                targetPosition.y = droneToFollow.position.y + worldOffsetY;
-            }*/
-        }
-
-        // Handle user input for panning and zooming.
-        // These methods will only update the 'target' variables, not move the camera directly.
-        //HandleInput();
+        // Make the drone be in the lower half of the screen by adding to the cameras y pos.
+        // This makes it easier to tap the drone, players finger doesn't need to reach as far
+        targetPosition = new Vector3(0, droneToFollow.position.y + 3, targetZPos);
 
         // Clamp the target position and size before applying them.
         targetOrthographicSize = Mathf.Clamp(targetOrthographicSize, zoomOutMin, zoomOutMax);
@@ -121,6 +102,29 @@ public class GameCameraController : MonoBehaviour
         // Smoothly interpolate the camera's actual position and size towards their targets.
         transform.position = Vector3.SmoothDamp(transform.position, targetPosition, ref positionVelocity, positionSmoothTime);
         mainCamera.orthographicSize = Mathf.SmoothDamp(mainCamera.orthographicSize, targetOrthographicSize, ref zoomVelocity, zoomSmoothTime);
+
+        // Shake camera
+        if (cameraShake < 0.6f)
+        {
+            cameraShake = 2.5f;
+        }
+        if (cameraShake >= 2f)
+        {
+            return;
+        }
+
+            // remap cameraShake ∈ [0.6, 2) → t ∈ [1, 0]
+            float t = Mathf.InverseLerp(2f, 0.6f, cameraShake);
+        // compute current shake amplitude
+        float shakeAmt = Mathf.Lerp(0f, 0.5f, t);
+        // add a small, fast noise offset
+        Vector2 offset = Random.insideUnitCircle * shakeAmt;
+        // sine or Perlin can smooth it if you like:
+        float smooth = Mathf.Sin(Time.time * shakeSpeed) * 0.5f + 0.5f;
+        offset *= smooth;
+
+        // apply only XY shake
+        transform.position += new Vector3(offset.x, offset.y, 0f);
     }
 
     private void HandleInput()
@@ -294,17 +298,19 @@ public class GameCameraController : MonoBehaviour
         
         float minX = cameraBounds.xMin + camWidth / 2f;
         float maxX = cameraBounds.xMax - camWidth / 2f;
-        float minY = cameraBounds.yMin + camHeight / 2f;
         float maxY = cameraBounds.yMax - camHeight / 2f;
 
-        // If the bounds are smaller than the camera view, the camera will be fixed to the center.
+        // If the bounds are smaller than the camera view, the camera will be fixed to the center
         if (minX > maxX) minX = maxX = cameraBounds.center.x;
-        if (minY > maxY) minY = maxY = cameraBounds.center.y;
 
         float clampedX = Mathf.Clamp(targetPosition.x, minX, maxX);
-        float clampedY = Mathf.Clamp(targetPosition.y, minY, maxY);
+        float y = targetPosition.y;
+        if (y > maxY)
+        {
+            y = maxY;
+        }
         
-        targetPosition = new Vector3(clampedX, clampedY, targetZPos);
+        targetPosition = new Vector3(clampedX, y, targetZPos);
     }
 
     
