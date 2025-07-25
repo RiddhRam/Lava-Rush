@@ -18,9 +18,6 @@ public class PlayerMovement : MonoBehaviour
         }
     }
 
-    public Transform mainCamera;
-    public Transform uiCamera;
-    public PlayerState playerState;
     public bool stopMoving;
 
     public DrillerController drillerController;
@@ -63,8 +60,6 @@ public class PlayerMovement : MonoBehaviour
 
         stopMoving = false;
         rb = GetComponent<Rigidbody2D>();
-        mainCamera.position = new(transform.position.x, transform.position.y, -10);
-        uiCamera.position = new(transform.position.x, transform.position.y, -10);
     }
 
     // 50 times a second
@@ -81,11 +76,6 @@ public class PlayerMovement : MonoBehaviour
         {
             transform.position = new(0, 10, 0);
         }
-
-        // Leave this before the if statement, that way the camera repositions properly upon restarting the game.
-        // Otherwise it gets stuck at the spawn
-        // Smooth camera follow
-        MoveCamera();
 
         joystickVec = JoystickMovement.Instance.joystickVec;
 
@@ -149,18 +139,6 @@ public class PlayerMovement : MonoBehaviour
             }
         } catch {
         }
-    }
-
-    // Smooth camera follow
-    public void MoveCamera()
-    {
-        if (freezeCamera)
-        {
-            return;
-        }
-        targetPosition = new(transform.position.x, transform.position.y, mainCamera.position.z);
-        mainCamera.position = Vector3.Lerp(mainCamera.position, targetPosition, cameraFollowSpeed * Time.deltaTime);
-        uiCamera.position = mainCamera.position;
     }
 
     public void StartCooldownDrill()

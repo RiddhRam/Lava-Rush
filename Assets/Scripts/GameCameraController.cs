@@ -38,10 +38,11 @@ public class GameCameraController : MonoBehaviour
     const int targetZPos = -10;
     public float positionSmoothTime = 0.03f;
 
+    const float targetAspect = 9f / 16f;
+    const float originalOrthographicSize = 35.5f;
+
     [Header("References")]
     private Camera mainCamera;
-    // Keep uiCamera in same spot and size as the main camera
-    public Camera uiCamera;
 
     /*private void OnDrawGizmos()
     {
@@ -69,6 +70,19 @@ public class GameCameraController : MonoBehaviour
 
     void FixedUpdate()
     {
+        float currentAspect = (float)Screen.width / Screen.height;
+
+        if (currentAspect < targetAspect)
+        {
+            // Increase orthographicSize to maintain horizontal field of view
+            Camera.main.orthographicSize = originalOrthographicSize * (targetAspect / currentAspect);
+        }
+        else
+        {
+            // Use base orthographic size (you'll just see more vertically)
+            Camera.main.orthographicSize = originalOrthographicSize;
+        }
+
         // If game is loading, don't allow any camera movement
         if (LoadingScreen.Instance.loadedItems < LoadingScreen.Instance.totalItems)
         {
@@ -107,9 +121,6 @@ public class GameCameraController : MonoBehaviour
         // Smoothly interpolate the camera's actual position and size towards their targets.
         transform.position = Vector3.SmoothDamp(transform.position, targetPosition, ref positionVelocity, positionSmoothTime);
         mainCamera.orthographicSize = Mathf.SmoothDamp(mainCamera.orthographicSize, targetOrthographicSize, ref zoomVelocity, zoomSmoothTime);
-        
-        // Ensure the UI camera always matches the main camera's properties.
-        SyncUICamera();
     }
 
     private void HandleInput()
@@ -296,12 +307,6 @@ public class GameCameraController : MonoBehaviour
         targetPosition = new Vector3(clampedX, clampedY, targetZPos);
     }
 
-    private void SyncUICamera()
-    {
-        if (uiCamera == null) return;
-        uiCamera.transform.position = transform.position;
-        uiCamera.orthographicSize = mainCamera.orthographicSize;
-    }
     
     // Replaced the inefficient helper that created a new Camera every frame.
     // This version uses math to calculate the world point for a given ortho size.
