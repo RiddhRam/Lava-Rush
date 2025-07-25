@@ -24,11 +24,10 @@ public class LavaManager : MonoBehaviour
 
     [Header("Visual")]
     public SpriteRenderer lava;
-    public SpriteRenderer lavaDetails;
 
     void Awake()
     {
-        StartCoroutine(AnimateColours());
+        StartCoroutine(ThrobColours(lava, Color.white, new(0.5f, 0.5f, 0.5f)));
     }
 
     void FixedUpdate()
@@ -45,14 +44,7 @@ public class LavaManager : MonoBehaviour
 
         Debug.Log("GAME OVER!!!");
     }
-
-    private IEnumerator AnimateColours()
-    {
-        StartCoroutine(ThrobColours(lava, new(1, 16/255f, 16/255f), new(190/255f, 0, 0)));
-        yield return new WaitForSeconds(5);
-        StartCoroutine(ThrobColours(lavaDetails, Color.white, new(0.5f, 0.5f, 0.5f)));
-    }
-
+    
     private IEnumerator ThrobColours(SpriteRenderer image, Color startColour, Color endColor)
     {
         const float duration = 1f;
