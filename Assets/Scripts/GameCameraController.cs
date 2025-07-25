@@ -81,7 +81,7 @@ public class GameCameraController : MonoBehaviour
         {
             // Make the drone be in the lower half of the screen by adding to the cameras y pos.
             // This makes it easier to tap the drone, players finger doesn't need to reach as far
-            targetPosition = new Vector3(droneToFollow.position.x, droneToFollow.position.y + 3, targetZPos);
+            targetPosition = new Vector3(0, droneToFollow.position.y + 3, targetZPos);
 
             // Push drone further down, so the refinery upgrade panel can take the center
             /*if (NPCManager.Instance.refineryUpgradePanel.activeSelf)

@@ -21796,7 +21796,6 @@ MonoBehaviour:
   dailyChallengeButton: {fileID: 241574926}
   dailyChallengePlaceholder: {fileID: 2081311711}
   supplyCrateButton: {fileID: 1865273695}
-  adButton: {fileID: 0}
 --- !u!4 &1423374345
 Transform:
   m_ObjectHideFlags: 0
@@ -22702,7 +22701,7 @@ Camera:
   far clip plane: 1000
   field of view: 60
   orthographic: 1
-  orthographic size: 40
+  orthographic size: 30
   m_Depth: 0
   m_CullingMask:
     serializedVersion: 2
@@ -22752,7 +22751,7 @@ MonoBehaviour:
     y: -545
     width: 200
     height: 600
-  droneToFollow: {fileID: 0}
+  droneToFollow: {fileID: 1012335946}
   zoomOutMin: 20
   zoomOutMax: 90
   zoomSpeed: 0.06
@@ -22760,12 +22759,6 @@ MonoBehaviour:
   zoomSmoothTime: 0.15
   positionSmoothTime: 0.03
   uiCamera: {fileID: 1228468126}
-  instruction: {fileID: 0}
-  refineryUpgradePanelRect: {fileID: 0}
-  param1: 4
-  param2: 2
-  param3: 2
-  bottomY: 0
 --- !u!114 &1910334192
 MonoBehaviour:
   m_ObjectHideFlags: 0

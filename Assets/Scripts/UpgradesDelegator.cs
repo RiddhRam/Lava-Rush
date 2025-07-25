@@ -124,13 +124,19 @@ public class UpgradesDelegator : MonoBehaviour
     }
 
     private void AddTileIfOre(Vector2Int newTileToReveal) {
-        Vector2Int tilemapPos = mineRenderer.CalculateTileMapPos(newTileToReveal);
+        int tilemapPos = mineRenderer.CalculateTileMapPos(newTileToReveal);
         
-        if (!mineRenderer.unplacedTilemapsTileValues[tilemapPos.x, tilemapPos.y].ContainsKey(newTileToReveal)) {
+        if (tilemapPos < 0)
+        {
+            return;
+        }
+        
+        if (!mineRenderer.unplacedTilemapsTileValues[tilemapPos].ContainsKey(newTileToReveal))
+        {
             return;
         }
 
-        if (oreDelegation.VerifyIfOre(mineRenderer.unplacedTilemapsTileValues[tilemapPos.x, tilemapPos.y][newTileToReveal])) {
+        if (oreDelegation.VerifyIfOre(mineRenderer.unplacedTilemapsTileValues[tilemapPos][newTileToReveal])) {
             tilesToReveal.Add(newTileToReveal);
         }
     }
@@ -283,8 +289,12 @@ public class UpgradesDelegator : MonoBehaviour
 
         // Have to get the tile index first and then using tileValues array, rather than getting the tilebase from the tilemap
         // otherwise unknown tiles will be destroyed
-        Vector2Int tilemapPos = mineRenderer.CalculateTileMapPos(new(currentTilePos.x, currentTilePos.y));
-        int tileIndex = mineRenderer.unplacedTilemapsTileValues[tilemapPos.x, tilemapPos.y][new(currentTilePos.x, currentTilePos.y)];
+        int tilemapPos = mineRenderer.CalculateTileMapPos(new(currentTilePos.x, currentTilePos.y));
+
+        if (tilemapPos < 0)
+        {
+            return;
+        }
 
         tilesToDestroy.Add(new(currentTilePos.x, currentTilePos.y));
         tileBasesToDestroy.Add(tilemap.GetTile(currentTilePos));
