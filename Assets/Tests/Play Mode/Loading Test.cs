@@ -173,11 +173,7 @@ public class LoadingTest
         Assert.AreEqual(dailyChallengeDelegator.superChallengeTimerTextGO.name, "Super Challenge Timer");
 
         Assert.AreEqual(dailyChallengeDelegator.challengeNoticeIcon.name, "Challenge Notice Icon");
-
-        // UI Delegation
-        Assert.AreEqual(UIDelegation.Instance.mapCamera.name, "Map Camera");
-        Assert.AreEqual(UIDelegation.Instance.mapCameraView.name, "Map Camera View");
-
+        
         string[] primaryElementNames = { "Important Info", "Settings", "Left Sidebar", "Right Sidebar", "Bottom", "Tutorial" };
         Assert.AreEqual(primaryElementNames.Length, UIDelegation.Instance.primaryElements.Length);
         for (int i = 0; i != primaryElementNames.Length; i++)
@@ -320,8 +316,6 @@ public class LoadingTest
         {
             Assert.AreEqual(generationTriggers.GetChild(i).name, "Generate Row (" + (i + 5) + ")");
         }
-
-        Assert.False(UIDelegation.Instance.mapCamera.activeSelf);
 
         yield return null;
     }

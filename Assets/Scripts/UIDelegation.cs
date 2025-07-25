@@ -21,9 +21,6 @@ public class UIDelegation : MonoBehaviour
         }
     }
 
-    public GameObject mapCamera;
-    public GameObject mapCameraView;
-    public GameObject teleportCameraView;
     private RenderTexture renderTexture;
 
     // Higher resolution UI version of the minerals, because they will be larger now in the cargo panel
@@ -240,14 +237,6 @@ public class UIDelegation : MonoBehaviour
     // MAP CAMERA, NOT MAIN CAMERA
     public void ToggleCamera()
     {
-        mapCamera.SetActive(!mapCamera.activeSelf);
-
-        // Make sure its active
-        if (!mapCamera.activeSelf)
-        {
-            return;
-        }
-
         float aspectRatio = (float)Screen.height / Screen.width;
 
         if (aspectRatio >= 1.7)
@@ -263,14 +252,6 @@ public class UIDelegation : MonoBehaviour
         renderTexture = new RenderTexture((int)(Screen.height / aspectRatio), Screen.height, 24, RenderTextureFormat.ARGB32); // 24 is the depth buffer bit size
         renderTexture.depthStencilFormat = UnityEngine.Experimental.Rendering.GraphicsFormat.S8_UInt;
         renderTexture.Create();
-
-        // Assign the RenderTexture to the mapCamera's target texture
-        mapCamera.GetComponent<Camera>().targetTexture = renderTexture;
-        mapCameraView.GetComponent<RawImage>().texture = renderTexture;
-        if (teleportCameraView)
-        {
-            teleportCameraView.GetComponent<RawImage>().texture = renderTexture;
-        }
     }
     
     public void ShowError(string error, params object[] args) {

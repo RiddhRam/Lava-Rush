@@ -42,13 +42,14 @@ public class TutorialManager : MonoBehaviour, IDataPersistence
     public GameObject dailyChallengeButton;
     public GameObject dailyChallengePlaceholder;
     public GameObject supplyCrateButton;
-    public GameObject adButton;
 
     private Coroutine arrowAnimation;
     private Coroutine typingMesssage;
 
     private IEnumerator DisplayTutorial()
     {
+        yield return null;
+        /*
         // Wait for all items to be loaded
         yield return new WaitUntil(() => LoadingScreen.Instance.loadedItems >= LoadingScreen.Instance.totalItems);
         yield return new WaitForSeconds(0.5f);
@@ -59,7 +60,6 @@ public class TutorialManager : MonoBehaviour, IDataPersistence
 
             AnalyticsDelegator.Instance.TutorialStep(tutorialScreenIndex);
 
-            /*
             // Load mine
             if (tutorialScreenIndex == 0)
             {
@@ -246,7 +246,7 @@ public class TutorialManager : MonoBehaviour, IDataPersistence
                 pointToGarageArrow.SetActive(false);
             }
 
-            tutorialScreenIndex++;*/
+            tutorialScreenIndex++;
         }
 
         // Sync values
@@ -263,7 +263,7 @@ public class TutorialManager : MonoBehaviour, IDataPersistence
         catch (Exception ex)
         {
             Debug.Log(ex.Message);
-        }
+        }*/
     }
 
     public void DoneTutorial()
@@ -468,7 +468,6 @@ public class TutorialManager : MonoBehaviour, IDataPersistence
         if (data.mineCount < 2)
         {
             supplyCrateButton.SetActive(false);
-            adButton.SetActive(false);
         }
 
         // Hide daily challenge and target depth button until third level

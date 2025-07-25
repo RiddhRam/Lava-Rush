@@ -43,14 +43,6 @@ public class GameCameraController : MonoBehaviour
     // Keep uiCamera in same spot and size as the main camera
     public Camera uiCamera;
 
-    [Header("UI")]
-    public GameObject instruction;
-    public RectTransform refineryUpgradePanelRect;
-    public float param1 = 4f;
-    public float param2 = 2f;
-    public float param3 = 2f;
-    public float bottomY;
-
     /*private void OnDrawGizmos()
     {
         Gizmos.color = Color.green;
@@ -106,7 +98,7 @@ public class GameCameraController : MonoBehaviour
 
         // Handle user input for panning and zooming.
         // These methods will only update the 'target' variables, not move the camera directly.
-        HandleInput();
+        //HandleInput();
 
         // Clamp the target position and size before applying them.
         targetOrthographicSize = Mathf.Clamp(targetOrthographicSize, zoomOutMin, zoomOutMax);
@@ -129,19 +121,16 @@ public class GameCameraController : MonoBehaviour
             // Pinch gesture handles both panning and zooming simultaneously.
             HandlePinchGesture();
             // Disable instruction
-            instruction.SetActive(false);
         }
         else if (Input.touchCount == 1)
         {
             // Single finger for panning.
             HandleSingleTouchPan();
-            instruction.SetActive(false);
         }
         // Fallback to mouse input if no touches are detected.
         else if (Input.GetMouseButton(0))
         {
             HandleMousePan();
-            instruction.SetActive(false);
         }
 
         // Handle zooming with the mouse scroll wheel for desktop/editor convenience.

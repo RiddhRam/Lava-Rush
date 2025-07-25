@@ -31,7 +31,7 @@ public class AnalyticsDelegator : MonoBehaviour
     async void Start()
     {
         // Disable analytics in editor and development
-        if (Debug.isDebugBuild)
+        /*if (Debug.isDebugBuild)
         {
             return;
         }
@@ -54,7 +54,7 @@ public class AnalyticsDelegator : MonoBehaviour
 
         AnalyticsService.Instance.StartDataCollection();
 
-        isInitialized = true;
+        isInitialized = true;*/
     }
 
     public void LogSceneDuration(string nextScene)
