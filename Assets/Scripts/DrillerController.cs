@@ -151,7 +151,7 @@ public class DrillerController : MonoBehaviour
 
         if (drillHeat >= endurance)
         {
-            //nPCMovement.StartCooldownDrill();
+            PlayerMovement.Instance.StartCooldownDrill();
         }
 
         highestTierDrilled = 0;

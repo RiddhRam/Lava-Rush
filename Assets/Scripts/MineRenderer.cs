@@ -36,8 +36,10 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
 
     // Width of the map, measured in tilemaps, calculated by using gridSize and mapHalfLength
     private const int totalColumns = 1;
+    // MUST BE AN EVEN NUMBER
+    private const int maxTilemapsAtOnce = 14;
     // Half the width of the map, measured in tiles
-    private readonly Vector2Int gridSize = new(30, 12);
+    private readonly Vector2Int gridSize = new(40, 12);
     // Array of tile values for each chunk in each tilemap (row)
     // [chunk row] [tile world x-coordinate] [tile world y-coordinate]
     // Tiles will start in unplaced, then are copied (but not removed) to revealed when revealed, then remove from unplaced and revealed and placed in destroyed when destroyed
@@ -57,6 +59,7 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
     public Dictionary<int, TilemapRenderer> tilemapRenderers = new();
     // Array of the tilemap Game objects, same as above, but in a 2d array rather than a dictionary with the string as the key
     public Dictionary<int, Tilemap> tilemaps = new();
+    List<int> tilemapsNeeded = new List<int>();
 
     // Uppercase names
     public string[] selectedMaterialNames;
@@ -98,8 +101,7 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
     private readonly Queue<ParticleSystem> particlePool = new();
     private List<GameObject> mineTilemaps;
     private readonly List<Vector2Int> initializeTiles = new() { new(-4, -4), new(-3, -4), new(-2, -4), new(-1, -4), new(0, -4), new(1, -4), new(2, -4), new(3, -4)};
-    // Destroy these so haulers dont get stuck
-    private readonly List<Vector2Int> coopInitializeTiles = new() { new(-3, -5), new(-2, -5), new(-1, -5), new(0, -5), new(1, -5), new(2, -5), new(3, -5), new(-3, -6), new(-2, -6), new(-1, -6), new(0, -6), new(1, -6), new(2, -6), new(3, -6), new(-3, -7), new(-2, -7), new(-1, -7), new(0, -7), new(1, -7), new(2, -7), new(3, -7), new(-3, -8), new(-2, -8), new(-1, -8), new(0, -8), new(1, -8), new(2, -8), new(3, -8), new(-3, -9), new(-2, -9), new(-1, -9), new(0, -9), new(1, -9), new(2, -9), new(3, -9)};
+
     public PlayerState playerStateScript;
     // Precompute reusable values
     float invGridHeight; // Precompute inverse for division
@@ -178,9 +180,9 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
         invGridHeight = 1f / -gridSize.y; // Precompute inverse for division
         invGridWidth = 1f / gridSize.x;  // Precompute inverse for division
 
-        mineTilemaps = new List<GameObject>();        
-        
-        for (int i = 0; i != 10; i++)
+        mineTilemaps = new List<GameObject>();
+
+        for (int i = 0; i != maxTilemapsAtOnce; i++)
         {
             GameObject mineTilemapGameObject = Instantiate(mineTilemapPrefab);
 
@@ -193,6 +195,8 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
             Tilemap mineTilemap = mineTilemapGameObject.GetComponent<Tilemap>();
             tilemapsDictionary.Add(mineTilemapGameObject.name, mineTilemap);
             tilemapRenderers.Add(i, mineTilemapGameObject.GetComponent<TilemapRenderer>());
+
+            tilemapsNeeded.Add(-1);
         }
 
         // Set the thresholds to the right index based on the tile names
@@ -228,9 +232,67 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
         }
     }
     
-    // Cull tilemaps that are not in any active camera view
     void Update()
     {
+        int playerPos = (int) PlayerMovement.Instance.transform.position.y;
+        int midway = maxTilemapsAtOnce / 2 - 1;
+
+        // Destroy all previous tilemaps no longer needed, and create new ones further down
+        for (int i = 0; i != maxTilemapsAtOnce; i++)
+        {
+            int modifier = 0;
+            // 5 tilemaps below, 6 tilemaps above and 1 that the player is on
+            if (i < midway)
+            {
+                modifier = gridSize.y * (midway - i);
+            }
+            else if (i > 4)
+            {
+                modifier = -gridSize.y * (i - midway);
+            }
+
+            tilemapsNeeded[i] = CalculateTileMapPos(new(0, playerPos + modifier));
+        }
+
+        // If key is no longer in the tilemapsNeeded list, then get rid of that tilemap.
+        // Most of these are tilemaps that we passed, but if the player goes far down, then quickly back up, it gets rid of tilemaps we haven't reached yet too
+        List<int> keysToRemove = new List<int>();
+
+        // First find the keys
+        foreach (var key in tilemaps.Keys)
+        {
+            if (!tilemapsNeeded.Contains(key))
+            {
+                keysToRemove.Add(key);
+            }
+        }
+
+        // Now remove the keys. This avoids an exception being thrown when modifying while enumerating
+        foreach (var key in keysToRemove)
+        {
+            ReturnTilemapObject(tilemaps[key].gameObject);
+
+            tilemaps.Remove(key);
+            unplacedTilemapsTileValues.Remove(key);
+            revealedTilemapsTileValues.Remove(key);
+            destroyedTilemapsTileValues.Remove(key);
+        }
+
+        // Create new tilemaps if needed
+        for (int i = 0; i != maxTilemapsAtOnce; i++)
+        {
+            if (tilemapsNeeded[i] < 0)
+            {
+                continue;
+            }
+
+            if (!tilemaps.ContainsKey(tilemapsNeeded[i]))
+            {
+                CreateTiles(tilemapsNeeded[i] + 1);
+            }
+        }
+
+        // Frustum cull tilemap
         foreach (var camera in cameras)
         {
             if (!camera.isActiveAndEnabled)
@@ -304,11 +366,6 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
         // Even though there's no tiles here, it uses to vision radius to reveal other tiles around it
         // This is better than calling RevealTiles it doesn't just reveal the first few surface blocks
         DestroyTiles(initializeTiles, true);
-        if (notSinglePlayerScene)
-        {
-            // Not an npc, and is loading, but if you change it to true, false, then the surrounding tiles are not revealed
-            DestroyTiles(coopInitializeTiles, false);
-        }
 
         mineInitialization = 2;
         SaveGame();
@@ -319,9 +376,11 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
     // Places tiles in a 25x12 rectangle, starting from (-mapHalfLength, -5) and going to the right and downward
     public void CreateTiles(int chunkRow)
     {
-        if (tilemaps.ContainsKey(chunkRow)) {
+        if (tilemaps.ContainsKey(chunkRow - 1)) {
             return;
         }
+
+        //Debug.Log("Creating: " + chunkRow);
 
         highestRow = chunkRow;
 
@@ -357,10 +416,10 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
 
         mineTilemap.CompressBounds();
 
+        tilemaps[chunkRow - 1] = mineTilemap;
         unplacedTilemapsTileValues[chunkRow - 1] = unplacedTilemapsTileValue;
         revealedTilemapsTileValues[chunkRow - 1] = new();
         destroyedTilemapsTileValues[chunkRow - 1] = new();
-        tilemaps[chunkRow - 1] = mineTilemap;
     }
 
     private void GenerateOreVeins(SerializableDictionary<Vector2Int, int> unplacedTilemapsTileValue, int chunkRow, int level)
@@ -943,8 +1002,6 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
             }
         }
 
-        CreateTiles(1);
-
         soloMineLoaded = true;
     }
 
@@ -1052,22 +1109,9 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
         // Get the Tilemap component from the GameObject
         tilemapToReturn = obj.GetComponent<Tilemap>();
 
-        int positionsCount = tilemapToReturn.cellBounds.size.x * tilemapToReturn.cellBounds.size.y;;
+        // Empty the map
+        tilemapToReturn.ClearAllTiles();
 
-        int tileIndex = 0;
-        Vector3Int[] tilesForReturning = new Vector3Int[positionsCount];
-        TileBase[] tilesBeingUsed = new TileBase[positionsCount];
-
-        // Loop through all positions in the tilemap's bounds
-        foreach (var position in tilemapToReturn.cellBounds.allPositionsWithin)
-        {
-            tilesForReturning[tileIndex] = position;
-            tilesBeingUsed[tileIndex] = null;
-
-            tileIndex++;
-        }
-
-        tilemapToReturn.SetTiles(tilesToSet, tilesBeingUsed);
         mineTilemaps.Insert(0, obj);
     }
 

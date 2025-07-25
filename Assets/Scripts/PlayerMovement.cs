@@ -4,10 +4,26 @@ using UnityEngine;
 
 public class PlayerMovement : MonoBehaviour
 {
+    private static PlayerMovement _instance;
+    public static PlayerMovement Instance
+    {
+        get
+        {
+            if (_instance == null)
+            {
+                // Try to find an existing one in the scene
+                _instance = FindFirstObjectByType<PlayerMovement>();
+            }
+            return _instance;
+        }
+    }
+
     public Transform mainCamera;
     public Transform uiCamera;
     public PlayerState playerState;
     public bool stopMoving;
+
+    public DrillerController drillerController;
 
     [SerializeField] private float playerSpeed = 5f;
     private readonly float cameraFollowSpeed = 5f; // Controls how smoothly the camera follows
@@ -38,6 +54,8 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private Transform sliderCanvas;
     private readonly Quaternion normalRotation = Quaternion.Euler(0, 0, 0);
 
+    private Coroutine drillCooldown;
+
     // Start is called before the first frame update
     void Start()
     {
@@ -54,7 +72,13 @@ public class PlayerMovement : MonoBehaviour
     {
         float y = transform.position.y;
         float x = transform.position.x;
-        if (y > 24 || y < -515 || x > 79 || x < -79) {
+
+        if (x > 79 || x < -79)
+        {
+            transform.position = new(0, transform.position.y, 0);
+        }
+        if (y > 24)
+        {
             transform.position = new(0, 10, 0);
         }
 
@@ -139,14 +163,40 @@ public class PlayerMovement : MonoBehaviour
         uiCamera.position = mainCamera.position;
     }
 
-    public void SetSpeed(float newSpeed) {
+    public void StartCooldownDrill()
+    {
+        if (drillCooldown != null)
+        {
+            return;
+        }
+
+        StartCoroutine(CooldownDrill());
+    }
+
+    private IEnumerator CooldownDrill()
+    {
+        stopMoving = true;
+
+        while (drillerController.drillHeat > 0)
+        {
+            drillerController.drillHeat = Mathf.Max(0, (int)(drillerController.drillHeat - 1.17f));
+            yield return new WaitForFixedUpdate();
+        }
+
+        stopMoving = false;
+    }
+
+    public void SetSpeed(float newSpeed)
+    {
         playerSpeed = newSpeed;
 
         Transform vehicle = transform.GetChild(0);
         // SetSpeed is called when a new vehicle is placed
         // When a new vehicle is placed we should also check if it needs animated wheels or not
-        for (int i = 0; i != vehicle.childCount; i++) {
-            if (vehicle.GetChild(i).name == "Front Wheels") {
+        for (int i = 0; i != vehicle.childCount; i++)
+        {
+            if (vehicle.GetChild(i).name == "Front Wheels")
+            {
                 frontWheels = vehicle.GetChild(i);
                 return;
             }
