@@ -312,7 +312,6 @@ public class GameCameraController : MonoBehaviour
         
         targetPosition = new Vector3(clampedX, y, targetZPos);
     }
-
     
     // Replaced the inefficient helper that created a new Camera every frame.
     // This version uses math to calculate the world point for a given ortho size.

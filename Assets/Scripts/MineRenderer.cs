@@ -24,7 +24,6 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
     // Have to change through hierarchy not through here
     [SerializeField] private int visionRadius;
     public GameObject largeFogOfWar;
-    public GameObject generationTriggers;
     public GameObject mineTilemapPrefab;  // Reference to the Tilemap component
     public TileBase mineBackgroundRuleTile;
     public TileBase unknownTile;
@@ -102,7 +101,6 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
     private List<GameObject> mineTilemaps;
     private readonly List<Vector2Int> initializeTiles = new() { new(-4, -4), new(-3, -4), new(-2, -4), new(-1, -4), new(0, -4), new(1, -4), new(2, -4), new(3, -4)};
 
-    public PlayerState playerStateScript;
     // Precompute reusable values
     float invGridHeight; // Precompute inverse for division
     float invGridWidth;  // Precompute inverse for division
@@ -781,7 +779,7 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
 
         // If not loading
         if (!loading) {
-            playerStateScript.NewBlockMined(oresMined, tilesToDestroy.Count);
+            PlayerState.Instance.NewBlockMined(oresMined, tilesToDestroy.Count);
             DailyChallengeDelegator.Instance.MinedOres(quantities);
 
             if (oresMined > 0 && playAudio)

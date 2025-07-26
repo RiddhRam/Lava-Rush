@@ -25,6 +25,7 @@ public class LavaManager : MonoBehaviour
     [Header("Visual")]
     public SpriteRenderer lava;
     public float throbDuration = 1f;
+    public Transform driedMagma;
 
 
     const int halfHeight = 60;
@@ -52,6 +53,12 @@ public class LavaManager : MonoBehaviour
         {
             transform.position = new Vector3(0f, playerY + 48 + halfHeight, 0f);
         }
+
+        // Move magma between -20 and 20
+        float x = Mathf.PingPong(Time.time * 10f, 20f * 2) - 20;
+        Vector3 pos = driedMagma.position;
+        pos.x = x;
+        driedMagma.position = pos;
     }
 
     void OnCollisionEnter2D(Collision2D collision)
