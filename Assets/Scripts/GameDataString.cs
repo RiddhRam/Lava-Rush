@@ -12,7 +12,6 @@ public class GameDataString
     public string vehiclesOwned;
     public string currentVehicle;
 
-    public string mineCount;
     public string highestLevelReached;
 
     public string finishedTutorial;

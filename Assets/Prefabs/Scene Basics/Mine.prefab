@@ -196,51 +196,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   visionRadius: 3
   largeFogOfWar: {fileID: 8153990519332188789}
-  generationTriggers: {fileID: 6107535236090058210, guid: c1973338a717c4c9c80856867fc95de0, type: 3}
   mineTilemapPrefab: {fileID: 3638634728784657662, guid: 4074e1d1726b54b0b86463a72cc92063, type: 3}
   mineBackgroundRuleTile: {fileID: 11400000, guid: 2281943e1507b442e8d449872abba95c, type: 2}
   unknownTile: {fileID: 11400000, guid: ce4126fcb414141c3932232d868e8cf4, type: 2}
-  tileValues:
-  - {fileID: 11400000, guid: b08b25b5facac4e60913f5a32d60775e, type: 2}
-  - {fileID: 11400000, guid: 7b77928c428994777bc8b4b8c51472c4, type: 2}
-  - {fileID: 11400000, guid: 8cb0ad98557234ad8967efe88fef3d0c, type: 2}
-  - {fileID: 11400000, guid: 66d209b30dd674276a66d146ba80bfc7, type: 2}
-  - {fileID: 11400000, guid: 89ab7b0205f634e3aa3bafe2ae17229c, type: 2}
-  - {fileID: 11400000, guid: ff6d52df4c0ad410faed54f7dc64dfff, type: 2}
-  - {fileID: 11400000, guid: c09c9b9189b2f4e0a9ff9ed44cb459b3, type: 2}
-  - {fileID: 11400000, guid: f02f649e18fd14006b948bc2d055f02f, type: 2}
-  - {fileID: 11400000, guid: 637ea02c583404bdfaa3a386d65638b6, type: 2}
-  - {fileID: 11400000, guid: dfe61a29995984afabf8f1b429e2b608, type: 2}
-  - {fileID: 11400000, guid: 5b37908eb7f5c4b388f87498775cce5e, type: 2}
-  - {fileID: 11400000, guid: 248678a1fffce4c88ab236406d4ecb8f, type: 2}
-  tileColours:
-  - {r: 0, g: 0, b: 0, a: 0}
-  - {r: 0.7254902, g: 0.7254902, b: 0.7254902, a: 1}
-  - {r: 0.9882353, g: 0.9254902, b: 0.44705883, a: 1}
-  - {r: 0.6666667, g: 0.3019608, b: 0.22745098, a: 1}
-  - {r: 0, g: 0, b: 0, a: 0}
-  - {r: 0.95686275, g: 0.95686275, b: 0.95686275, a: 1}
-  - {r: 0.5019608, g: 0.50980395, b: 0.50980395, a: 1}
-  - {r: 0.2, g: 0.31764707, b: 0.60784316, a: 1}
-  - {r: 0, g: 0, b: 0, a: 0}
-  - {r: 0.60784316, g: 0.60784316, b: 0.60784316, a: 1}
-  - {r: 0.5764706, g: 0.7176471, b: 0.8627451, a: 1}
-  - {r: 0.60784316, g: 0.627451, b: 0.09411765, a: 1}
+  rockTile: {fileID: 11400000, guid: b08b25b5facac4e60913f5a32d60775e, type: 2}
+  cashTile: {fileID: 11400000, guid: 6c7fbae7c6557444f9c8f7ef6d811dc4, type: 2}
   selectedMaterialNames: []
   seed: 0
   highestRow: 0
   mineInitialization: 0
-  mineCount: 0
-  tierThresholds: 000000000000000000000000
-  oresPerTier: 000000000000000000000000
   oreDelegation: {fileID: 3812123160642750527}
   cameras:
   - {fileID: 0}
   vacuumPrefab: {fileID: 2675737178741110276, guid: adb4b10c2d2be4a4fb92a7bb8b595014, type: 3}
-  orePickUpAudioClip: {fileID: 8300000, guid: 2e6eaed26280b466c98ae5c604794c75, type: 3}
-  orePickUpSequenceAudioSource: {fileID: 0}
-  playerStateScript: {fileID: 0}
-  genTrigTransform: {fileID: 0}
   currentOresMined: 0
   minVeinRadius: 2
   maxVeinRadius: 3

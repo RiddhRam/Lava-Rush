@@ -169,7 +169,7 @@ public class DrillerController : MonoBehaviour
         tileToDestroy = tilemap.GetTile(currentTilePos);
 
         // Make sure the drill is capable of destroying this tile
-        int tileTier = mineRenderer.GetTileTier(tileToDestroy);
+        int tileTier = 1;
 
         if (highestTierDrilled < tileTier)
         {

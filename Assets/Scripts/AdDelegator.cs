@@ -547,7 +547,7 @@ public class AdDelegator : MonoBehaviour, IDataPersistence
     }
 
     private void LogAnalytics(string analyticToLog) {
-        AnalyticsDelegator.Instance.AdWatchAttempt(analyticToLog, MineRenderer.Instance.mineCount);
+        AnalyticsDelegator.Instance.AdWatchAttempt(analyticToLog);
     }
 
     private IEnumerator StartRewardCountdown(int totalTime) {
@@ -596,12 +596,8 @@ public class AdDelegator : MonoBehaviour, IDataPersistence
         {
             firstTimePlaying = true;
         }
-        
-        if (DataPersistenceManager.Instance.GetGameData().mineCount <= 1) {
-            // No ads in tutorial
-            disableAds = true;
-            return;
-        }
+
+        disableAds = true;
     }
 
     public void SaveData(ref GameData data) {

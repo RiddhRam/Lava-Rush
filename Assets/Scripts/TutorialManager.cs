@@ -438,7 +438,8 @@ public class TutorialManager : MonoBehaviour, IDataPersistence
             System.Random cohortRNG = new();
             double rand = cohortRNG.NextDouble();
 
-            if (rand < 0.25)
+            // 35/15/35/15 split
+            if (rand < 0.35)
             {
                 cohort = "A";
             }
@@ -446,7 +447,7 @@ public class TutorialManager : MonoBehaviour, IDataPersistence
             {
                 cohort = "B";
             }
-            else if (rand < 0.75)
+            else if (rand < 0.85)
             {
                 cohort = "C";
             }
@@ -462,23 +463,6 @@ public class TutorialManager : MonoBehaviour, IDataPersistence
 
         this.finishedTutorial = data.finishedTutorial;
         this.tutorialScreenIndex = data.tutorialScreenIndex;
-
-        // Hide supply crate, ad button and camera controls until second level. Hide proceed button until that step is ready.
-        // Point to the drill if needed
-        if (data.mineCount < 2)
-        {
-            supplyCrateButton.SetActive(false);
-        }
-
-        // Hide daily challenge and target depth button until third level
-        // Point to the drill if needed
-        if (data.mineCount < 3)
-        {
-            dailyChallengeButton.SetActive(false);
-            dailyChallengePlaceholder.SetActive(true);
-        }
-
-        this.highestLevelReached = data.mineCount;
 
         try
         {

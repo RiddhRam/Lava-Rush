@@ -136,7 +136,7 @@ public class AnalyticsDelegator : MonoBehaviour
         FirebaseAnalytics.LogEvent("Initialize_Mine", new Parameter("Previous_Highest_Row", previousHighestRow));
     }
 
-    public void AdWatchAttempt(string reward, int rebirthLevel)
+    public void AdWatchAttempt(string reward)
     {
         if (!isInitialized)
         {
@@ -144,13 +144,13 @@ public class AnalyticsDelegator : MonoBehaviour
         }
         CustomEvent myEvent = new CustomEvent("Ad_Watch_Attempt") {
             {"Reward", reward},
-            { "Rebirth_Level", rebirthLevel},
+            { "Rebirth_Level", 0},
         };
         AnalyticsService.Instance.RecordEvent(myEvent);
         AnalyticsService.Instance.Flush();
         FirebaseAnalytics.LogEvent("Ad_Watch_Attempt",
             new Parameter("Reward", reward),
-            new Parameter("Rebirth_Level", rebirthLevel));
+            new Parameter("Rebirth_Level", 0));
     }
 
     public void OpenUIPanel(string panelName)

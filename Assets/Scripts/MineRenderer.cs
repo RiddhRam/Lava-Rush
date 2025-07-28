@@ -27,14 +27,11 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
     public GameObject mineTilemapPrefab;  // Reference to the Tilemap component
     public TileBase mineBackgroundRuleTile;
     public TileBase unknownTile;
+    public TileBase rockTile;
 
     // These are used to reveal which tile is at a position, includes base rock tile, and ores
-    public TileBase[] tileValues;
-    // The colour of the particles to show when an ore is destroyed
-    public Color[] tileColours;
+    public TileBase cashTile;
 
-    // Width of the map, measured in tilemaps, calculated by using gridSize and mapHalfLength
-    private const int totalColumns = 1;
     // MUST BE AN EVEN NUMBER
     private const int maxTilemapsAtOnce = 14;
     // Half the width of the map, measured in tiles
@@ -58,10 +55,11 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
     public Dictionary<int, TilemapRenderer> tilemapRenderers = new();
     // Array of the tilemap Game objects, same as above, but in a 2d array rather than a dictionary with the string as the key
     public Dictionary<int, Tilemap> tilemaps = new();
-    List<int> tilemapsNeeded = new List<int>();
+    readonly List<int> tilemapsNeeded = new List<int>();
 
     // Uppercase names
     public string[] selectedMaterialNames;
+    private const string cashTileName = "Cash Tile";
 
     [SerializeField] private int seed;
     public int highestRow = 0;
@@ -70,13 +68,6 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
     // 1 = in the process of initializing
     // 2 = initialized
     public int mineInitialization = 0;
-    public int mineCount;
-
-    public HashSet<int> discoveredOres = new();
-
-    // Indicates the index of new tiers in tileValues
-    public int[] tierThresholds = new int[3];
-    public int[] oresPerTier = new int[3];
 
     [Header("Scripts")]
     public OreDelegation oreDelegation;
@@ -92,9 +83,6 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
     //public int[] oresCount;
     
     [SerializeField] ParticleSystem vacuumPrefab;
-    [SerializeField] AudioClip orePickUpAudioClip;
-    [SerializeField] AudioSource orePickUpSequenceAudioSource;
-    private float lastOreMinedTime;
 
     [Header("Cache")]
     private readonly Queue<ParticleSystem> particlePool = new();
@@ -103,11 +91,7 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
 
     // Precompute reusable values
     float invGridHeight; // Precompute inverse for division
-    float invGridWidth;  // Precompute inverse for division
-    int totalColumnsForFunc;
-    public Transform genTrigTransform;
 
-    private int tileTier;
     GameObject obj;
     private int tilemapPos;
     private Tilemap tilemap;
@@ -130,28 +114,8 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
     TileBase[] tilesBeingRevealed;
     Vector3Int vectorValue;
     Tilemap mineTilemap;
-    SerializableDictionary<Vector2Int, int> unplacedTilemapsTileValue;
-    int veinCount;
-    int centerX;
-    int centerY;
-    int radius;
-    int oreToPlace;
-    int minOreIndex;
-    int maxOreIndex;
-    int oreCount;
-    float depthFactor;
-    float[] weights;
-    float totalWeight;
-    float randomValue;
-    float cumulative;
-    bool isBaseTile;
-    float distanceFromCenter;
-    int tileX;
-    int tileY;
     Vector2Int tilePosition;
     string childName;
-    int y;
-    int x;
     private bool cloudLoading = false;
     // Actually current blocks mined, not ores
     public int currentOresMined = 0;
@@ -162,21 +126,15 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
     public int maxVeinCount;
     private GameObject child;
     private Tilemap tilemapToReturn;
-    private TileBase[] tilesBeingUsed;
     private bool alreadyBeingReturned = false;
     private bool notSinglePlayerScene = false;
 
     public bool soloMineLoaded = false;
     int seedInUse;
 
-    // Not related to seed, only used for choosing ores for this mine, and drone mining positions
-    System.Random rng;
-
     void Awake()
     {
-        totalColumnsForFunc = totalColumns - 1;
         invGridHeight = 1f / -gridSize.y; // Precompute inverse for division
-        invGridWidth = 1f / gridSize.x;  // Precompute inverse for division
 
         mineTilemaps = new List<GameObject>();
 
@@ -196,30 +154,6 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
 
             tilemapsNeeded.Add(-1);
         }
-
-        // Set the thresholds to the right index based on the tile names
-        for (int i = 0; i != tileValues.Length; i++)
-        {
-            string[] nameParts = tileValues[i].name.Split(' ');
-            if (nameParts[0] == "Level")
-            {
-                tierThresholds[int.Parse(nameParts[1]) - 1] = i;
-            }
-        }
-
-        int sum = 0 ;
-
-        for (int i = 0; i != tierThresholds.Length; i++) {
-            if (i == tierThresholds.Length - 1) {
-                oresPerTier[i] = tileValues.Length - tierThresholds[i] - 1;
-                sum += oresPerTier[i];
-                break;
-            }
-            oresPerTier[i] = tierThresholds[i+1] - tierThresholds[i] - 1;
-            sum += oresPerTier[i];
-        }
-
-        //oresCount = new int[sum];
 
         // Create particle object pool
         for (int i = 0; i != 40; i++) {
@@ -374,24 +308,23 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
     // Places tiles in a 25x12 rectangle, starting from (-mapHalfLength, -5) and going to the right and downward
     public void CreateTiles(int chunkRow)
     {
-        if (tilemaps.ContainsKey(chunkRow - 1)) {
+        if (tilemaps.ContainsKey(chunkRow - 1))
+        {
             return;
         }
-
-        //Debug.Log("Creating: " + chunkRow);
 
         highestRow = chunkRow;
 
         // Generate new tilemap
         string tileMapName = GetTilemapObject().name;
         mineTilemap = tilemapsDictionary[tileMapName];
-        
+
         // i = the x coordinate of the chunk;
-        // (chunkRow - 1) * -(gridSize.y) - 5 = the y coordinate of the chunk
+        // ((chunkRow - 1) * -gridSize.y - y) - 5 = the y coordinate of the chunk
 
         // y = y coordinate of tile
         // x = x coordinate of tile
-        unplacedTilemapsTileValue = new();
+        SerializableDictionary<Vector2Int, int>unplacedTilemapsTileValue = new();
 
         int mapHalfLength = gridSize.x / 2;
         // Set the base tiles of the chunk to unknown tile
@@ -399,18 +332,18 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
         {
             for (int x = 0; x < gridSize.x; x++)
             {
-                Vector3Int tilePosition = new(x - mapHalfLength, ((chunkRow - 1) * -gridSize.y - y) - 5, 0);
+                Vector3Int tilePosition = new(x - mapHalfLength, (chunkRow - 1) * -gridSize.y - 5 - y, 0);
 
                 // Add this coordinate, use a base tile
                 // Level 1 base tile = 0, level 2 = 4, level 3 = 8
                 unplacedTilemapsTileValue.Add(new(tilePosition.x, tilePosition.y), 0);
-                
+
                 mineTilemap.SetTile(tilePosition, unknownTile);
             }
         }
 
         // Now place ore veins throughout the chunk
-        GenerateOreVeins(unplacedTilemapsTileValue, chunkRow - 1, 0);
+        GenerateOreVeins(ref unplacedTilemapsTileValue, chunkRow, 0);
 
         mineTilemap.CompressBounds();
 
@@ -420,70 +353,26 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
         destroyedTilemapsTileValues[chunkRow - 1] = new();
     }
 
-    private void GenerateOreVeins(SerializableDictionary<Vector2Int, int> unplacedTilemapsTileValue, int chunkRow, int level)
+    private void GenerateOreVeins(ref SerializableDictionary<Vector2Int, int> unplacedTilemapsTileValue, int chunkRow, int level)
     {
         Random.InitState(seedInUse + chunkRow + level);
-        veinCount = Random.Range(minVeinCount, maxVeinCount);
-        //veinCount = Random.Range(1, 3);
-        /*if (!RefineryUpgradePad.Instance.BoughtTenUpgrades()) // If this level is still new
-        {
-            //veinCount = maxVeinCount + 1; // More veins
-        }*/
+        int veinCount = Random.Range(minVeinCount, maxVeinCount);
+
+        int count = 0;
 
         for (int v = 0; v < veinCount; v++)
         {
             // Randomly choose the center position for each vein within the chunk
-            centerX = Random.Range(0, gridSize.x);
-            centerY = Random.Range(0, gridSize.y);
-            radius = Random.Range(minVeinRadius, maxVeinRadius); // Radius of 2-4 tiles for variation
-            //radius = Random.Range(2, 2);
-            /*if (!RefineryUpgradePad.Instance.BoughtTenUpgrades())
-            {
-                //radius = maxVeinRadius - 1; // Slightly less than max
-            }*/
-
-            // Select an ore based on the depth (chunkRow) to increase the chances of higher-value ores
-            oreToPlace = SelectOreBasedOnDepth(chunkRow, level);
-
-            // In order to see quantity of each ore in the mine
-            // Uncomment this, and in initialize mine generate entire map by change the for loop where it only generates first few rows
-            // and also search and uncomment everything related to "oresCount"
-
-            /*int oreIndex = 0;
-            for (int i = 0; i != tileValues.Length; i++)
-            {
-                isBaseTile = false;
-
-                for (int j = 0; j != tierThresholds.Length; j++)
-                {
-                    if (tierThresholds[j] == i)
-                    {
-                        isBaseTile = true;
-                        break;
-                    }
-                }
-
-                if (isBaseTile)
-                {
-                    continue;
-                }
-
-                if (oreToPlace == i)
-                {
-                    break;
-                }
-
-                oreIndex++;
-            }
-
-            oresCount[oreIndex]++;*/
+            int centerX = Random.Range(0, gridSize.x);
+            int centerY = Random.Range(0, gridSize.y);
+            int radius = Random.Range(minVeinRadius, maxVeinRadius); // Radius of 2-4 tiles for variation
 
             for (int x = -radius; x <= radius; x++)
             {
                 for (int y = -radius; y <= radius; y++)
                 {
                     // Create a random offset to make the blob shape irregular
-                    distanceFromCenter = Mathf.Sqrt(x * x + y * y) + Random.Range(-0.5f, 0.5f);
+                    float distanceFromCenter = Mathf.Sqrt(x * x + y * y) + Random.Range(-0.5f, 0.5f);
 
                     // Only place tiles within the defined radius and randomness threshold
                     if (distanceFromCenter > radius)
@@ -491,8 +380,8 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
                         continue;
                     }
 
-                    tileX = centerX + x;
-                    tileY = centerY + y;
+                    int tileX = centerX + x;
+                    int tileY = centerY + y;
 
                     // Ensure we stay within grid bounds
                     if (tileX < 0 || tileX >= gridSize.x || tileY < 0 || tileY >= gridSize.y)
@@ -500,67 +389,16 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
                         continue;
                     }
 
-                    // Get the position and place it in the SerializableDictionary
+                    // Get the position and place the ore in the SerializableDictionary
                     tilePosition = new(tileX, (chunkRow - 1) * -gridSize.y - 5 - tileY);
-                    unplacedTilemapsTileValue[tilePosition] = oreToPlace;
+
+                    unplacedTilemapsTileValue[tilePosition] = 1;
+                    count++;
                 }
             }
         }
-    }
-
-    // Method to select an ore based on depth
-    private int SelectOreBasedOnDepth(int chunkRow, int level)
-    {
-        // Tutorial level
-        if (mineCount == 1) {
-            // Return limestone only
-            if (level == 0)
-            {
-                return 1;
-            }
-
-            // Return anything higher than tier 1, so the AI doesn't get mixed up when close to level 2 ores
-            return 4;
-        }   
-            
-        // Define the ore range for this tier
-        minOreIndex = tierThresholds[level] + 1;
-        maxOreIndex = tierThresholds[level] + oresPerTier[level];
-        oreCount = maxOreIndex - minOreIndex + 1;
-
-        // Calculate the probability weights based on depth
-        depthFactor = Mathf.Clamp01((chunkRow - 14 * level - 1) / 13f);  // Lower 13f to make the rarity change faster, increase to change it slower
-        weights = new float[oreCount];
-        totalWeight = 0f;
-
-        // Calculate dynamic weights for each ore
-        for (int i = 0; i < oreCount; i++)
-        {
-            // Formula: (1 - depthFactor) favors low indexes, depthFactor favors high indexes
-            weights[i] = (float) System.Math.Pow((1 - depthFactor) * (oreCount - i) + depthFactor * (i + 1), 2);
-            totalWeight += weights[i];
-        }
-
-        // Normalize weights to create probabilities
-        for (int i = 0; i < oreCount; i++)
-        {
-            weights[i] /= totalWeight;
-        }
-
-        // Random selection based on probabilities
-        randomValue = Random.value;
-        cumulative = 0f;
-
-        for (int i = 0; i < oreCount; i++)
-        {
-            cumulative += weights[i];
-            if (randomValue <= cumulative)
-            {
-                return tierThresholds[level] + i + 1; // Return the selected ore index
-            }
-        }
-
-        return oreCount - 1; // Fallback in case of floating-point error
+        
+        //Debug.LogFormat("Vein: {0}, Count: {1}", veinCount, count);
     }
 
     public void RevealTiles(HashSet<Vector2Int> tilesToReveal) {
@@ -568,7 +406,8 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
         revealTilemapsToEdit.Clear();
         revealTilesForTilemaps.Clear();
 
-        foreach (Vector2Int tileToReveal in tilesToReveal) {
+        foreach (Vector2Int tileToReveal in tilesToReveal)
+        {
             // Get tilemap pos index from dictionary
             tilemapPos = CalculateTileMapPos(tileToReveal);
 
@@ -579,7 +418,8 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
 
             unplacedTilemapsTileValueDictionary = unplacedTilemapsTileValues[tilemapPos];
 
-            if (unplacedTilemapsTileValueDictionary == null || !unplacedTilemapsTileValueDictionary.ContainsKey(tileToReveal)) {
+            if (unplacedTilemapsTileValueDictionary == null || !unplacedTilemapsTileValueDictionary.ContainsKey(tileToReveal))
+            {
                 continue;
             }
 
@@ -587,7 +427,8 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
             tilemap = tilemaps[tilemapPos];
 
             // Make sure that we know this tilemap will be edited later
-            if (!revealTilemapsToEdit.Contains(tilemap)) {
+            if (!revealTilemapsToEdit.Contains(tilemap))
+            {
                 revealTilemapsToEdit.Add(tilemap);
                 revealTilesForTilemaps.Add(new());
             }
@@ -597,23 +438,25 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
 
             // Find out what the tile is and set it as the z value to the vector 3
             tileValue = unplacedTilemapsTileValueDictionary[tileToReveal];
+
             revealTilesForTilemaps[tilemapIndex].Add(new(tileToReveal.x, tileToReveal.y, tileValue));
 
             // Save to revealedTilemapsTileValues
             revealedTilemapsTileValues[tilemapPos][tileToReveal] = tileValue;
         }
 
-        // Finally delete the tiles
+        // Finally reveal the tiles
         for (int i = 0; i != revealTilemapsToEdit.Count; i++) {
             size = revealTilesForTilemaps[i].Count;
 
             tilesToSet = new Vector3Int[size];
             tilesBeingRevealed = new TileBase[size];
 
-            for (int j = 0; j != size; j++) {
+            for (int j = 0; j != size; j++)
+            {
                 vectorValue = revealTilesForTilemaps[i][j];
                 tilesToSet[j] = new(vectorValue.x, vectorValue.y);
-                tilesBeingRevealed[j] = tileValues[vectorValue.z];
+                tilesBeingRevealed[j] = GetTileBase(vectorValue.z);
             }
 
             revealTilemapsToEdit[i].SetTiles(tilesToSet, tilesBeingRevealed);
@@ -665,12 +508,13 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
             {
                 unplacedTilemapsTileValues[tilemapPos].Remove(new(tileToDestroy.x, tileToDestroy.y));
                 revealedTilemapsTileValues[tilemapPos].Remove(new(tileToDestroy.x, tileToDestroy.y));
-                // Destroy the tile by setting to null and saving it
-                destroyedTilemapsTileValues[tilemapPos][new(tileToDestroy.x, tileToDestroy.y)] = tileValue;
             }
             catch
             {
             }
+
+            // Destroy the tile by setting to null and saving it
+            destroyedTilemapsTileValues[tilemapPos][new(tileToDestroy.x, tileToDestroy.y)] = tileValue;
 
             // If the mine is being loaded from a save, don't reveal tiles, unless the top row
             if (loading && tileToDestroy.y != -4)
@@ -707,16 +551,17 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
             identifiedTile = GetTileIndex(tileMined);
             oreMined = true;
 
-            if (!oreDelegation.VerifyIfOre(identifiedTile))
-            {
-                oreMined = false;
-            }
-            else
+            // tile index 1 and up is an ore
+            if (identifiedTile > 0)
             {
                 if (generateParticles)
                 {
-                    SpawnVacuum(tileToDestroy, vehiclePos, tileColours[identifiedTile]);
+                    SpawnVacuum(tileToDestroy, vehiclePos, new(157 / 255f, 253 / 255f, 254 / 255f));
                 }
+            }
+            else
+            {
+                oreMined = false;
             }
 
             // Actually current blocks mined, not ores
@@ -729,34 +574,13 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
 
             oresMined++;
 
-            // Get adjustment needed to make sure we have the ore index, not the tile index (ignore any non ore tiles when getting index)
-            int adjustment = 0;
-
-            for (int i = 0; i != tierThresholds.Length; i++)
+            if (!quantities.ContainsKey(cashTileName))
             {
-                if (identifiedTile > tierThresholds[i])
-                {
-                    adjustment++;
-                }
-            }
-
-            int adjustedTileIndex = identifiedTile - adjustment;
-
-            if (!quantities.ContainsKey(selectedMaterialNames[adjustedTileIndex]))
-            {
-                quantities[selectedMaterialNames[adjustedTileIndex]] = 1;
-                
-                // Determine which ores have been discovered so far
-                // If less than 9, then we need to determine which ones have been found, since not all were found yet
-                // Only add the ones that were found in the frame, if they were not previously found
-                if (discoveredOres.Count < 9 && !discoveredOres.Contains(adjustedTileIndex))
-                {
-                    discoveredOres.Add(adjustedTileIndex);
-                }
+                quantities[cashTileName] = 1;
             }
             else
             {
-                quantities[selectedMaterialNames[identifiedTile - adjustment]]++;
+                quantities[cashTileName]++;
             }
         }
 
@@ -851,80 +675,36 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
         particle.gameObject.SetActive(false);
     }
 
-    public TileBase[] GetOres() {
-        TileBase[] ores = new TileBase[tileValues.Length - tierThresholds.Length];
-
-        int counter = 0;
-        for (int i = 0; i != tileValues.Length; i++) {
-            // Only add tiles that aren't rock tiles
-            bool tierIndex = false;
-            for (int j = 0; j != tierThresholds.Length; j++) {
-                if (i == tierThresholds[j]) {
-                    tierIndex = true;
-                    break;
-                }
-            }
-
-            if (tierIndex) {
-                continue;
-            }
-
-            ores[counter] = tileValues[i];
-            counter++;
-        }
-
-        // Return only the tiles of ores
-        return ores;
-    }
-
-    public string[] GetTier1OreNames() {
-        string[] tier1OreNames = new string[oresPerTier[0]];
-
-        for (int i = 0; i != oresPerTier[0]; i++) {
-            tier1OreNames[i] = selectedMaterialNames[i];
-        }
-
-        return tier1OreNames;
-    }
-
-    public string[] GetTier2OreNames() {
-        string[] tier2OreNames = new string[oresPerTier[1]];
-
-        for (int i = 0; i != oresPerTier[1]; i++) {
-            tier2OreNames[i] = selectedMaterialNames[oresPerTier[0] + i];
-        }
-
-        return tier2OreNames;
-    }
-
-    public string[] GetTier3OreNames() {
-        string[] tier3OreNames = new string[oresPerTier[2]];
-
-        for (int i = 0; i != oresPerTier[2]; i++) {
-            tier3OreNames[i] = selectedMaterialNames[oresPerTier[0] + oresPerTier[1] + i];
-        }
-
-        return tier3OreNames;
-    }
-
     // Get the index of the tile
-    private int GetTileIndex(TileBase tileToIdentify) {
+    private int GetTileIndex(TileBase tileToIdentify)
+    {
 
-        int index = 0;
-
-        for (int i = 0; i != tileValues.Length; i++) {
-            if (tileToIdentify == tileValues[i]) {
-                index = i;
-                break;
-            }
+        // Cash tile
+        if (tileToIdentify == cashTile)
+        {
+            return 1;
         }
 
-        return index;
+        // Non ore tile
+        return 0;
     }
 
-    public int GetTileIndexByName(string oreName) {
-        for (int i = 0; i != selectedMaterialNames.Length; i++) {
-            if (selectedMaterialNames[i] == oreName) {
+    private TileBase GetTileBase(int tileIndex)
+    {
+        if (tileIndex == 1)
+        {
+            return cashTile;
+        }
+
+        return rockTile;
+    }
+
+    public int GetTileIndexByName(string oreName)
+    {
+        for (int i = 0; i != selectedMaterialNames.Length; i++)
+        {
+            if (selectedMaterialNames[i] == oreName)
+            {
                 return i;
             }
         }
@@ -939,51 +719,7 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
         bool currentCloudLoadState = cloudLoading;
 
         this.currentOresMined = data.currentOresMined;
-        this.mineCount = data.mineCount;
 
-        // Choose a random factor to multiply by, so adjacent levels aren't too similar
-        int multiplicationFactor = new System.Random(this.mineCount).Next(0, 31);
-
-        // Build a list of all original indices (0-14)
-        List<int> indices = Enumerable.Range(0, oreDelegation.materialNames.Length).ToList();
-
-        // Shuffle deterministically with the seed
-        rng = new(multiplicationFactor * this.mineCount);
-        for (int i = 0; i != indices.Count; i++)
-        {
-            int j = rng.Next(i, indices.Count);          // inclusive-exclusive
-            (indices[i], indices[j]) = (indices[j], indices[i]);
-        }
-
-        // Take the first 9 indices as the chosen ones
-        List<int> chosen = indices.Take(oreDelegation.GetOriginalMaterialPrices().Length).ToList();
-
-        // If its the first mine, use the basic ores
-        if (mineCount == 1)
-        {
-            chosen = new List<int> { 0, 1, 2, 3, 4, 5, 6, 7, 8 };
-        }
-
-        // Set selected material names
-        selectedMaterialNames = new string[chosen.Count];
-        for (int i = 0; i != chosen.Count; i++)
-        {
-            selectedMaterialNames[i] = oreDelegation.materialNames[chosen[i]];
-        }
-
-        // Set tilebase values and colours
-        int oreIndex = 0;
-        for (int i = 0; i != tileValues.Length; i++)
-        {
-            // if its an ore, over write it with the selected material
-            if (oreDelegation.VerifyIfOre(i))
-            {
-                int index = chosen[oreIndex];
-                tileValues[i] = oreDelegation.oreTileValues[index];
-                tileColours[i] = oreDelegation.oreTileColours[index];
-                oreIndex++;
-            }
-        }
 
         // Initialize everything else
         DailyChallengeDelegator.Instance.Initialize();
@@ -1017,7 +753,6 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
         }
 
         data.currentOresMined = this.currentOresMined;
-        data.mineCount = this.mineCount;
     }
 
     public int CalculateTileMapPos(Vector2Int tilePos) {
@@ -1035,63 +770,6 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
         }
 
         DataPersistenceManager.Instance.SaveGame();
-    }
-
-    // Get tiles tier 
-    public int GetTileTier(TileBase tileToIdentify)
-    {
-        tileTier = 1;
-
-        for (int i = 0; i != tileValues.Length; i++)
-        {
-            // Find the right tile index
-            if (tileToIdentify != tileValues[i])
-            {
-                continue;
-            }
-
-            for (int j = 0; j != tierThresholds.Length; j++)
-            {
-                if (tierThresholds[j] <= i)
-                {
-                    tileTier = j + 1;
-                }
-            }
-
-            break;
-        }
-
-        return tileTier;
-    }
-
-    public int GetOreTierByIndex(int oreIndex)
-    {
-        int tier = 1;
-
-        int oreCounter = 0;
-
-        for (int i = 0; i != oresPerTier.Length; i++)
-        {
-            for (int j = 0; j != oresPerTier[i]; j++)
-            {
-                // Find the same ore index
-                if (oreCounter != oreIndex)
-                {
-                    oreCounter++;
-                }
-                // If we found it, it's in this tier
-                else
-                {
-                    return tier;
-                }
-            }
-
-            // Check the next tier
-            tier++;
-        }
-
-        // Shouldn't reach here
-        return 1;
     }
 
     public GameObject GetTilemapObject()
@@ -1142,12 +820,6 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
             {
                 // Repool or destroy
                 if (childName.Contains("Row")) {
-                    // Define a regex to capture Y and X values
-                    var match = Regex.Match(childName, @"Column (\d+), Row (\d+)");
-
-                    y = int.Parse(match.Groups[1].Value);
-                    x = int.Parse(match.Groups[2].Value);
-
                     ReturnTilemapObject(child);
 
                 } else {

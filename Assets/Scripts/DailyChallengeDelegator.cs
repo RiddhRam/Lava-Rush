@@ -338,7 +338,7 @@ public class DailyChallengeDelegator : MonoBehaviour, IDataPersistence
         }*/
 
         // Always use tier 2 for now
-        oreList = mineRenderer.GetTier2OreNames();
+        oreList = new string[] { "Cash Tile" };
 
         rng = new System.Random(lastChallengeDate + challengeIndex);
 

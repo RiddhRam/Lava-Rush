@@ -21288,7 +21288,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a1a68d481d61943acb3fa81a5ae9afd8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  speed: 0.1
+  speed: 0.15
   lava: {fileID: 1594739531}
   throbDuration: 2.5
   driedMagma: {fileID: 696535973}
@@ -21856,7 +21856,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a79441f348de89743a2939f4d699eac1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_RenderShadows: 1
+  m_RenderShadows: 0
   m_RequiresDepthTextureOption: 2
   m_RequiresOpaqueTextureOption: 2
   m_CameraType: 0
@@ -34413,6 +34413,14 @@ PrefabInstance:
       propertyPath: 'alternatePanels.Array.data[17]'
       value: 
       objectReference: {fileID: 0}
+    - target: {fileID: 3812123160642750527, guid: 2e3dd66bf204b45619262a39fe382750, type: 3}
+      propertyPath: 'materialHighResSprites.Array.data[9]'
+      value: 
+      objectReference: {fileID: 1520584258, guid: cfbedbc78e693489e85f882bf2abb8bc, type: 3}
+    - target: {fileID: 3812123160642750527, guid: 2e3dd66bf204b45619262a39fe382750, type: 3}
+      propertyPath: 'materialHighResSprites.Array.data[10]'
+      value: 
+      objectReference: {fileID: -494750908, guid: cfbedbc78e693489e85f882bf2abb8bc, type: 3}
     - target: {fileID: 4563826537479658624, guid: 2e3dd66bf204b45619262a39fe382750, type: 3}
       propertyPath: oreDelegation
       value: 

@@ -136,7 +136,9 @@ public class UpgradesDelegator : MonoBehaviour
             return;
         }
 
-        if (oreDelegation.VerifyIfOre(mineRenderer.unplacedTilemapsTileValues[tilemapPos][newTileToReveal])) {
+        // tile index 1 and up is an ore
+        if (mineRenderer.unplacedTilemapsTileValues[tilemapPos][newTileToReveal] > 0)
+        {
             tilesToReveal.Add(newTileToReveal);
         }
     }

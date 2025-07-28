@@ -23,8 +23,6 @@ public class OreDelegation : MonoBehaviour
         }
     }
 
-    private MineRenderer mineRenderer;
-
     [Header("Important Values")]
     public string[] materialNames;
     // The price of each material, before boosts
@@ -38,65 +36,9 @@ public class OreDelegation : MonoBehaviour
     public GameObject oreMaterialPanel;
     public GameObject contentGO;
 
-
-    private int[] oresPerTier;
-    // Lowercase verion of materialNames
-    private bool[] isOre;
-
-    void Awake() {
-        mineRenderer = MineRenderer.Instance;
-        oresPerTier = mineRenderer.oresPerTier;
-
-        int tileCount = oresPerTier.Length;
-
-        for (int i = 0; i != oresPerTier.Length; i++) {
-            tileCount += oresPerTier[i];
-        }
-
-        isOre = new bool[tileCount];
-
-        int index = 1;
-        for (int i = 0; i != oresPerTier.Length; i++) {
-            for (int j = 0; j != oresPerTier[i]; j++) {
-                isOre[index] = true;
-                index++;
-            }
-            index++;
-        }
-    }
     public int[] GetOriginalMaterialPrices()
     {
         return materialPrices;
     }
 
-    public int GetOriginalTileIndexByName(string oreName)
-    {
-        for (int i = 0; i != materialNames.Length; i++) {
-            if (materialNames[i] == oreName) {
-                return i;
-            }
-        }
-
-        // Shouldnt reach here
-        return 0;
-    }
-
-    public bool VerifyIfOre(int tileIndex) {
-        return isOre[tileIndex];
-    }
-
-    public string GetLocalizedValue(string key, params object[] args)
-    {
-        var table = LocalizationSettings.StringDatabase.GetTable("UI Tables");
-
-        StringTableEntry entry = table.GetEntry(key);;
-
-        // If no translation, just return the key
-        if (entry == null) {
-            return string.Format(key, args);
-        }
-
-        // Use string.Format to replace placeholders with arguments
-        return string.Format(entry.LocalizedValue, args);
-    }
 }

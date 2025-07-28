@@ -239,15 +239,6 @@ public class DataPersistenceManager : MonoBehaviour
             this.gameData = gameData;
             return true;
         }
-        
-        // Keep one with highest mine count
-        if (gameData.mineCount > this.gameData.mineCount) {
-            this.gameData = gameData;
-            return true;
-        }
-        if (gameData.mineCount < this.gameData.mineCount) {
-            return false;
-        }
 
         // Keep one with most XP if mine count is equal
         if (BigInteger.Parse(gameData.userXP) > BigInteger.Parse(this.gameData.userXP))
