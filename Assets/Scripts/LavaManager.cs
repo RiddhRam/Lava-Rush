@@ -42,7 +42,7 @@ public class LavaManager : MonoBehaviour
         // Lava is 120 units tall
         float distance = Mathf.Abs((transform.position.y - halfHeight) - playerY);
 
-        throbDuration = Mathf.Lerp(0.6f, 2.5f, Mathf.InverseLerp(0f, 30f, distance));
+        throbDuration = Mathf.Lerp(0.6f, 2.5f, Mathf.InverseLerp(0f, 50f, distance));
 
         GameCameraController.Instance.cameraShake = throbDuration;
 
