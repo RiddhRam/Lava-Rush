@@ -4,6 +4,8 @@ using System.Linq;
 using System.Text.RegularExpressions;
 using UnityEngine;
 using UnityEngine.Tilemaps;
+using UnityEngine.Rendering;
+using UnityEngine.Rendering.Universal;
 
 public class MineRenderer : MonoBehaviour, IDataPersistence
 {
@@ -89,6 +91,9 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
     private List<GameObject> mineTilemaps;
     private readonly List<Vector2Int> initializeTiles = new() { new(-4, -4), new(-3, -4), new(-2, -4), new(-1, -4), new(0, -4), new(1, -4), new(2, -4), new(3, -4)};
 
+    public Volume volume; // Assign in Inspector or find via script
+    private Vignette vignette;
+
     // Precompute reusable values
     float invGridHeight; // Precompute inverse for division
 
@@ -134,6 +139,8 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
 
     void Awake()
     {
+        volume.profile.TryGet(out vignette);
+
         invGridHeight = 1f / -gridSize.y; // Precompute inverse for division
 
         mineTilemaps = new List<GameObject>();
@@ -557,6 +564,7 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
                 if (generateParticles)
                 {
                     SpawnVacuum(tileToDestroy, vehiclePos, new(157 / 255f, 253 / 255f, 254 / 255f));
+                    FlashVignette();
                 }
             }
             else
@@ -622,6 +630,38 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
         // Reveal the tiles
         RevealTiles(tilesToReveal);
     }
+    
+    private Coroutine flashCoroutine;
+
+    public void FlashVignette()
+    {
+        if (flashCoroutine != null)
+        {
+            StopCoroutine(flashCoroutine);
+        }
+        flashCoroutine = StartCoroutine(FlashRoutine());
+    }
+
+    private IEnumerator FlashRoutine()
+    {
+        // Set to white
+        vignette.color.Override(Color.white);
+
+        float duration = 0.5f; // Fade duration
+        float t = 0f;
+
+        while (t < duration)
+        {
+            t += Time.deltaTime;
+            float progress = t / duration;
+            vignette.color.value = Color.Lerp(Color.white, Color.black, progress);
+            yield return null;
+        }
+
+        // Ensure final color is black
+        vignette.color.Override(Color.black);
+        flashCoroutine = null;
+    }
 
     public void SpawnVacuum(Vector3 from, Vector3 to, Color colour)
     {
@@ -629,7 +669,8 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
         var ps = GetParticleFromPool();
 
         // No particle was available
-        if (ps == null) {
+        if (ps == null)
+        {
             return;
         }
 
