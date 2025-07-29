@@ -45,7 +45,6 @@ public class PlayerState : MonoBehaviour, IDataPersistence
     private BigInteger userCredits;
     private double highestMined;
     private List<string> vehiclesOwned = new();
-    public int targetDepth;
 
     [Header("Scripts")]
     [SerializeField] private SupplyCrateDelegator supplyCrateDelegator;
@@ -108,7 +107,6 @@ public class PlayerState : MonoBehaviour, IDataPersistence
     // This version of AddCash is called when the user drops some materials off at the refinery
     public void AddCash(double cashToAdd, bool fromMining = false)
     {
-
         userCash += new BigInteger(cashToAdd);
         moneyEarned += new BigInteger(cashToAdd);
 
@@ -522,21 +520,6 @@ public class PlayerState : MonoBehaviour, IDataPersistence
         return currentLevel + percentageToNextLevel;
     }
 
-    public int GetRecommendedDrillTier()
-    {
-        // Roughly based on the median of the value the total value of each tier in each mine
-        // These numbers are lower than the median, roughly a third of tier 1 and tier 2 respectively
-        /*if (highestMined < 20_000) {
-            return 1;
-        } else if (highestMined < 150_000) {
-            return 2;
-        }
-
-        return 3;*/
-        //return 1;
-        return targetDepth;
-    }
-
     public BigInteger GetBlocksMined()
     {
         return blocksMined;
@@ -584,31 +567,6 @@ public class PlayerState : MonoBehaviour, IDataPersistence
         freeMoneyToAdd = (int)cashSlider.value;
 
         cashText.text = FormatPrice(freeMoneyToAdd);
-    }
-
-    public void SetTargetDepth(int newDepth)
-    {
-        // -1 means it was called from the On Value Changed function of the slider
-        if (newDepth == -1)
-        {
-            if (targetDepthSlider.value == 0)
-            {
-                targetDepthSlider.value = 1;
-            }
-
-            newDepth = (int)targetDepthSlider.value;
-        }
-
-        targetDepth = newDepth;
-
-        targetDepthSlider.value = targetDepth;
-
-        targetDepthText.text = GetLocalizedValue("DEPTH: {0}", targetDepth);
-    }
-
-    public void SetMaxTargetDepth(int maxDepth)
-    {
-        targetDepthSlider.maxValue = maxDepth;
     }
     
     public string GetLocalizedValue(string key, params object[] args)

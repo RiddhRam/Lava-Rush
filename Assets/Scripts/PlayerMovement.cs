@@ -22,8 +22,8 @@ public class PlayerMovement : MonoBehaviour
 
     public DrillerController drillerController;
 
+    private float originalPlayerSpeed;
     [SerializeField] private float playerSpeed = 5f;
-    private readonly float cameraFollowSpeed = 5f; // Controls how smoothly the camera follows
     private Rigidbody2D rb;
     private float lastRotation; // To track the last rotation angle
     // If the difference between last and current rotation is less than this, we assume it's stuck
@@ -31,8 +31,6 @@ public class PlayerMovement : MonoBehaviour
     private float rotationThreshold;  // should be 0.1*/
     Transform frontWheels;
 
-    // Used in FixedUpdate, but declared here to reduce GC usage
-    private Vector3 targetPosition;
     private Vector2 joystickVec;
     private float targetAngle;
     private float currentAngle;
@@ -57,6 +55,8 @@ public class PlayerMovement : MonoBehaviour
     void Start()
     {
         StartCoroutine(HoldCanvasStill());
+
+        originalPlayerSpeed = playerSpeed;
 
         stopMoving = false;
         rb = GetComponent<Rigidbody2D>();
@@ -141,29 +141,6 @@ public class PlayerMovement : MonoBehaviour
         }
     }
 
-    public void StartCooldownDrill()
-    {
-        if (drillCooldown != null)
-        {
-            return;
-        }
-
-        StartCoroutine(CooldownDrill());
-    }
-
-    private IEnumerator CooldownDrill()
-    {
-        stopMoving = true;
-
-        while (drillerController.drillHeat > 0)
-        {
-            drillerController.drillHeat = Mathf.Max(0, (int)(drillerController.drillHeat - 1.17f));
-            yield return new WaitForFixedUpdate();
-        }
-
-        stopMoving = false;
-    }
-
     public void SetSpeed(float newSpeed)
     {
         playerSpeed = newSpeed;
@@ -182,33 +159,49 @@ public class PlayerMovement : MonoBehaviour
         frontWheels = null;
     }
 
-    public float GetSpeed() {
+    public float GetOriginalSpeed()
+    {
+        return originalPlayerSpeed;
+    }
+
+    public float GetSpeed()
+    {
         return playerSpeed;
+    }
+    
+    public DrillerController GetDrillerController()
+    {
+        return drillerController;
     }
 
     private string FormatPositionY(int positionY)
     {
-        if (positionY <= 0) {
+        if (positionY <= 0)
+        {
             return "0 M";
         }
-        
+
         if (positionY >= 1_000)
         {
             // Truncate to 3 decimal places and format with "KM"
             return (positionY / 1_000) + " KM";
-        } 
-        else {
+        }
+        else
+        {
             return positionY + " M";
         }
     }
 
-    private IEnumerator HoldCanvasStill() {
-        
-        if (sliderCanvas == null) {
+    private IEnumerator HoldCanvasStill()
+    {
+
+        if (sliderCanvas == null)
+        {
             Debug.Log("No canvas found");
             yield break;
         }
-        while (true) {
+        while (true)
+        {
 
             sliderCanvas.rotation = normalRotation;
 

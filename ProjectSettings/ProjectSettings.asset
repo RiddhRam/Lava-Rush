@@ -923,14 +923,14 @@ PlayerSettings:
   editorAssembliesCompatibilityLevel: 1
   m_RenderingPath: 1
   m_MobileRenderingPath: 1
-  metroPackageName: Martian Frontier
+  metroPackageName: Lava Rush
   metroPackageVersion: 
   metroCertificatePath: 
   metroCertificatePassword: 
   metroCertificateSubject: 
   metroCertificateIssuer: 
   metroCertificateNotAfter: 0000000000000000
-  metroApplicationDescription: Martian Frontier
+  metroApplicationDescription: Lava Rush
   wsaImages: {}
   metroTileShortName: 
   metroTileShowName: 0

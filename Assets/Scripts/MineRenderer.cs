@@ -565,6 +565,7 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
                 {
                     SpawnVacuum(tileToDestroy, vehiclePos, new(157 / 255f, 253 / 255f, 254 / 255f));
                     FlashVignette();
+                    ShortSpeedBurst();
                 }
             }
             else
@@ -632,6 +633,7 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
     }
     
     private Coroutine flashCoroutine;
+    private Coroutine speedCoroutine;
 
     public void FlashVignette()
     {
@@ -642,10 +644,20 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
         flashCoroutine = StartCoroutine(FlashRoutine());
     }
 
+    public void ShortSpeedBurst()
+    {
+        if (speedCoroutine != null)
+        {
+            StopCoroutine(speedCoroutine);
+        }
+        speedCoroutine = StartCoroutine(SpeedRoutine());
+    }
+
     private IEnumerator FlashRoutine()
     {
         // Set to white
         vignette.color.Override(Color.white);
+        //vignette.intensity.Override(0.4f);
 
         float duration = 0.5f; // Fade duration
         float t = 0f;
@@ -658,9 +670,30 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
             yield return null;
         }
 
+        //vignette.intensity.Override(0.3f);
         // Ensure final color is black
         vignette.color.Override(Color.black);
         flashCoroutine = null;
+    }
+
+    private IEnumerator SpeedRoutine()
+    {
+        PlayerMovement playerMovement = PlayerMovement.Instance;
+
+        float duration = 1f; // Wait duration
+        float t = 0f;
+
+        playerMovement.SetSpeed(playerMovement.GetOriginalSpeed() * 1.5f);
+
+        while (t < duration)
+        {
+            t += Time.deltaTime;
+            yield return null;
+        }
+
+        playerMovement.SetSpeed(playerMovement.GetOriginalSpeed());
+
+        speedCoroutine = null;
     }
 
     public void SpawnVacuum(Vector3 from, Vector3 to, Color colour)

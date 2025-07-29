@@ -11,6 +11,7 @@ public class DrillerController : MonoBehaviour
     private MineRenderer mineRenderer;
 
     [SerializeField] private float playerSpeed;
+    private float originalPlayerSpeed;
     [SerializeField] private int drillTier;
     // Does nothing, just for showing the user in the Garage
     public int width;
@@ -37,9 +38,6 @@ public class DrillerController : MonoBehaviour
     Vector2 rotatedOffset;
     private int radius;
 
-    [Header("Endurance")]
-    public float drillHeat = 0;
-    private int highestTierDrilled = 0;
 
     [Header("Overheat progress bar")]
     public Image sliderImage;
@@ -63,11 +61,11 @@ public class DrillerController : MonoBehaviour
     readonly List<Vector2Int> currentTilePositions = new();
     System.Random rng = new();
 
-    bool minedSomething;
-
     void Start()
     {
-        mineRenderer = GameObject.Find("Mine").GetComponent<MineRenderer>();
+        originalPlayerSpeed = playerSpeed;
+
+        mineRenderer = MineRenderer.Instance;
 
         boxCollider2D = GetComponent<BoxCollider2D>();
         // Get the bounds of the BoxCollider2D
@@ -83,100 +81,65 @@ public class DrillerController : MonoBehaviour
     // Can't use OverlapBoxNonAlloc anymore in Unity 6 and higher
     void FixedUpdate()
     {
-        UpdateOverheatSlider(drillHeat / endurance, drillHeat);
 
-        if (drillHeat < endurance)
+        size = boxCollider2D.bounds.size;
+
+        // Calculate the corrected offset
+        Vector3 correctedOffset = transform.rotation * rotatedOffset;
+
+        // Check if the game object's collider is touching a tilemap with "Mine Tag"
+        int colliderCount = Physics2D.OverlapBoxNonAlloc(transform.position + correctedOffset, size, 0, colliders);
+
+        // Destroy tiles
+        for (int i = 0; i < colliderCount; i++)
         {
-            size = boxCollider2D.bounds.size;
-
-            // Calculate the corrected offset
-            Vector3 correctedOffset = transform.rotation * rotatedOffset;
-
-            // Check if the game object's collider is touching a tilemap with "Mine Tag"
-            int colliderCount = Physics2D.OverlapBoxNonAlloc(transform.position + correctedOffset, size, 0, colliders);
-
-            // Destroy tiles
-            for (int i = 0; i < colliderCount; i++)
+            if (!colliders[i].CompareTag("Mine Tag"))
             {
-                if (!colliders[i].CompareTag("Mine Tag"))
+                continue;
+            }
+
+            tilemap = mineRenderer.tilemapsDictionary[colliders[i].name];
+
+            spriteTilePos = tilemap.WorldToCell(transform.position);
+
+            currentTilePositions.Clear();
+            // Iterate over nearby tiles within the radius
+            for (int x = -radius; x <= radius; x++)
+            {
+                for (int y = -radius; y <= radius; y++)
                 {
-                    continue;
-                }
-
-                tilemap = mineRenderer.tilemapsDictionary[colliders[i].name];
-
-                spriteTilePos = tilemap.WorldToCell(transform.position);
-
-                currentTilePositions.Clear();
-                // Iterate over nearby tiles within the radius
-                for (int x = -radius; x <= radius; x++)
-                {
-                    for (int y = -radius; y <= radius; y++)
+                    if (x * x + y * y <= radius * radius) // Check if inside circle
                     {
-                        if (x * x + y * y <= radius * radius) // Check if inside circle
-                        {
-                            CheckToDestroyTile(spriteTilePos + new Vector3Int(x, y, 0));
-                        }
+                        CheckToDestroyTile(spriteTilePos + new Vector3Int(x, y, 0));
                     }
-                }
-
-                if (minedSomething)
-                {
-                    mineRenderer.DestroyTiles(currentTilePositions, false, (transform.position + transform.parent.position) / 2, true);
-
-                    PlayAudio();
                 }
             }
 
             if (currentTilePositions.Count > 0)
             {
-                minedSomething = true;
-            }
-            else
-            {
-                minedSomething = false;
+                mineRenderer.DestroyTiles(currentTilePositions, false, (transform.position + transform.parent.position) / 2, true);
+
+                PlayAudio();
             }
         }
-        else
-        {
-            minedSomething = false;
-        }
-
-        if (minedSomething)
-        {
-
-            float heatToAdd = (int)Mathf.Pow(highestTierDrilled, 5) * 0.34f;
-            drillHeat = Mathf.Min(endurance, drillHeat + heatToAdd);
-        }
-
-        if (drillHeat >= endurance)
-        {
-            PlayerMovement.Instance.StartCooldownDrill();
-        }
-
-        highestTierDrilled = 0;
     }
 
     public void CheckToDestroyTile(Vector3Int currentTilePos)
     {
-
         // Check if the tile exists
         if (!tilemap.HasTile(currentTilePos))
         {
             return;
         }
 
-        tileToDestroy = tilemap.GetTile(currentTilePos);
-
-        // Make sure the drill is capable of destroying this tile
-        int tileTier = 1;
-
-        if (highestTierDrilled < tileTier)
-        {
-            highestTierDrilled = tileTier;
-        }
+        //tileToDestroy = tilemap.GetTile(currentTilePos);
 
         currentTilePositions.Add(new(currentTilePos.x, currentTilePos.y));
+    }
+
+    public float GetOriginalPlayerSpeed()
+    {
+        return originalPlayerSpeed;
     }
 
     public float GetPlayerSpeed()
@@ -237,56 +200,5 @@ public class DrillerController : MonoBehaviour
         lastAudioUsed = randomIndex;
 
         AudioDelegator.Instance.PlayAudio(vehicleSoundEffects, drillBlockSoundEffects[randomIndex], drillBlockVolumes[randomIndex]);
-    }
-    
-    public void UpdateOverheatSlider(float heatPercentage, float drillHeat)
-    {
-        // Progress
-        slider.value = heatPercentage;
-        // Text
-        sliderText.text = ((int)drillHeat).ToString();
-
-        // Calculate base colour
-        if (heatPercentage < 0.5f)
-        {
-            // 0 → 0.5 : blue → yellow
-            baseColor = Color.Lerp(coldColor, mid, heatPercentage * 2f);
-        }
-        else
-        {
-            // 0.5 → 1 : yellow → red
-            baseColor = Color.Lerp(mid, hotColor, (heatPercentage - 0.5f) * 2f);
-        }
-        
-        // Pulse the progress bar if heat percentage is above threshold
-        const float pulseThreshold = 0.80f;
-        const float pulseSpeed = 10f;
-        const float pulseScaleAmount = 0.1f;
-
-        if (heatPercentage > pulseThreshold)
-        {
-            // Calculate a 0-1 value representing how far we are past the pulseThreshold
-            float rampUpFactor = (heatPercentage - pulseThreshold) / (1f - pulseThreshold);
-
-            // Oscillation
-            float pulseValue = (Mathf.Sin(Time.time * pulseSpeed) + 1f) / 2f;
-
-            // Factor the 2 together
-            float pulseValueToUse = pulseValue * rampUpFactor;
-
-            // Lerp between the current base color and the bright pulse color
-            sliderImage.color = Color.Lerp(baseColor, pulseColor, pulseValueToUse);
-
-            // Pulse the size of the progress bar too
-            float scaleMultiplier = 1f + (pulseValueToUse * pulseScaleAmount);
-            sliderTransform.localScale = initialScale * scaleMultiplier;
-        }
-        // If heat is below threshold, make progress look normal
-        else
-        {
-            // Don't modify colour or scale
-            sliderImage.color = baseColor;
-            sliderTransform.localScale = initialScale;
-        }
     }
 }
