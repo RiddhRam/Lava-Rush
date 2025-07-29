@@ -19,8 +19,8 @@ public class PlayerMovement : MonoBehaviour
     }
 
     public bool stopMoving;
-
     public DrillerController drillerController;
+    public TextMeshProUGUI lowestDepthText;
 
     private float originalPlayerSpeed;
     [SerializeField] private float playerSpeed = 5f;
@@ -45,17 +45,11 @@ public class PlayerMovement : MonoBehaviour
     // Only for recording
     public bool freezeCamera = false;
 
-    // Details above the player
-    [SerializeField] private Transform sliderCanvas;
-    private readonly Quaternion normalRotation = Quaternion.Euler(0, 0, 0);
-
-    private Coroutine drillCooldown;
+    int lowestDepth = 10;
 
     // Start is called before the first frame update
     void Start()
     {
-        StartCoroutine(HoldCanvasStill());
-
         originalPlayerSpeed = playerSpeed;
 
         stopMoving = false;
@@ -68,7 +62,7 @@ public class PlayerMovement : MonoBehaviour
         float y = transform.position.y;
         float x = transform.position.x;
 
-        if (x > 79 || x < -79)
+        if (x > 20 || x < -20)
         {
             transform.position = new(0, transform.position.y, 0);
         }
@@ -79,8 +73,17 @@ public class PlayerMovement : MonoBehaviour
 
         joystickVec = JoystickMovement.Instance.joystickVec;
 
+        int currentDepth = (int) y;
+        // Update lowest depth text, if player went further down
+        if (currentDepth < lowestDepth)
+        {
+            lowestDepthText.text = FormatPositionY(-currentDepth);
+            lowestDepth = currentDepth;
+        }
+
         // Make sure vehicle is trying to move
-        if (stopMoving || (joystickVec.x == 0 && joystickVec.y == 0)) {
+        if (stopMoving || (joystickVec.x == 0 && joystickVec.y == 0))
+        {
             rb.linearVelocity = Vector2.zero;
             return;
         }
@@ -181,40 +184,16 @@ public class PlayerMovement : MonoBehaviour
             return "0 M";
         }
 
-        if (positionY >= 1_000)
+        /*if (positionY >= 1_000)
         {
             // Truncate to 3 decimal places and format with "KM"
             return (positionY / 1_000) + " KM";
         }
         else
         {
-            return positionY + " M";
-        }
+            return 
+        }*/
+
+        return positionY + " M";
     }
-
-    private IEnumerator HoldCanvasStill()
-    {
-
-        if (sliderCanvas == null)
-        {
-            Debug.Log("No canvas found");
-            yield break;
-        }
-        while (true)
-        {
-
-            sliderCanvas.rotation = normalRotation;
-
-            float angle = Mathf.Deg2Rad * transform.eulerAngles.z; // Get the Y-axis rotation
-
-            // Calculate new position based on rotation
-            float x = Mathf.Sin(angle) * 5.2f;
-            float y = Mathf.Cos(angle) * 5.2f;
-
-            sliderCanvas.localPosition = new Vector3(x, y, 0);
-
-            yield return null;
-        }
-    }
-
 }

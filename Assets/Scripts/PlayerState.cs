@@ -59,18 +59,12 @@ public class PlayerState : MonoBehaviour, IDataPersistence
     [Header("Other")]
     private Slider[] xpDisplaysSliders;
     private TextMeshProUGUI[] xpDisplaysText;
-    public Slider targetDepthSlider;
-    public TextMeshProUGUI targetDepthText;
     [SerializeField] private GameObject betaScreen;
 
     string levelString;
 
     public bool loaded = false;
     bool specialGameMode = false;
-
-    // Can't constantly be saving the game when an ore is mined so only call it once in a while
-    int miningCount = 0;
-    const int miningSaveInterval = 150;
 
     void Awake()
     {
@@ -111,16 +105,6 @@ public class PlayerState : MonoBehaviour, IDataPersistence
         moneyEarned += new BigInteger(cashToAdd);
 
         UpdateCashDisplays();
-
-        if (fromMining)
-        {
-            miningCount++;
-            if (miningCount < miningSaveInterval)
-            {
-                return;
-            }
-            miningCount = 0;
-        }
 
         DataPersistenceManager.Instance.SaveGame();
     }

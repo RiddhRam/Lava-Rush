@@ -5,6 +5,7 @@ using UnityEngine;
 using UnityEngine.Tilemaps;
 using UnityEngine.Rendering;
 using UnityEngine.Rendering.Universal;
+using TMPro;
 
 public class MineRenderer : MonoBehaviour, IDataPersistence
 {
@@ -59,9 +60,8 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
     public Dictionary<int, Tilemap> tilemaps = new();
     readonly List<int> tilemapsNeeded = new List<int>();
 
-    // Uppercase names
-    public string[] selectedMaterialNames;
     private const string cashTileName = "Cash Tile";
+    const int cashPrice = 10;
 
     [SerializeField] private int seed;
     public int highestRow = 0;
@@ -71,19 +71,14 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
     // 2 = initialized
     public int mineInitialization = 0;
 
-    [Header("Scripts")]
-    public OreDelegation oreDelegation;
+    [Header("Displays")]
+    public TextMeshProUGUI currentMineValueText;
 
     [Header("Cameras")]
     // For culling
     public List<Camera> cameras;
 
     private Dictionary<string, int> quantities = new();
-
-    // Used to find the count of each ore in a mine
-    // search and uncomment everything related to "oresCount"
-    //public int[] oresCount;
-
     [SerializeField] ParticleSystem vacuumPrefab;
 
     [Header("Cache")]
@@ -123,7 +118,7 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
     Vector2Int tilePosition;
     string childName;
     private bool cloudLoading = false;
-    // Actually current blocks mined, not ores
+    // Actually current blocks mined, not ores. And its lifetime ores, not the current run
     public int currentOresMined = 0;
     public System.Numerics.BigInteger currentMineValue = 0;
     public int minVeinRadius;
@@ -420,7 +415,7 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
     public HashSet<Vector2Int> GenerateObstacles(ref SerializableDictionary<Vector2Int, int> unplacedTilemapsTileValue, int chunkRow)
     {
         // No obstacles for the start, or every 3 third tilemap
-        if (chunkRow < 3 || chunkRow % 3 != 0)
+        if (chunkRow < 6 || chunkRow % 3 != 0)
         {
             return null;
         }
@@ -658,6 +653,7 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
 
             oresMined++;
 
+            // Increment number of ores (supports multiple types) we mined
             if (!quantities.ContainsKey(cashTileName))
             {
                 quantities[cashTileName] = 1;
@@ -692,18 +688,15 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
         {
             PlayerState.Instance.NewBlockMined(oresMined, tilesToDestroy.Count);
             DailyChallengeDelegator.Instance.MinedOres(quantities);
-
-            if (oresMined > 0 && playAudio)
-            {
-                // Track which ores are being sold so the player can get paid
-                int[] newMaterials = new int[9];
-                foreach (string oreName in quantities.Keys)
-                {
-                    newMaterials[GetTileIndexByName(oreName)] = quantities[oreName];
-                }
-            }
         }
 
+        // Track cash made so far, we will give it to the player after the run ends
+        if (quantities.ContainsKey(cashTileName))
+        {
+            currentMineValue += quantities[cashTileName] * cashPrice;
+            currentMineValueText.text = PlayerState.Instance.FormatPrice(currentMineValue);
+        }
+        
         quantities.Clear();
 
         // Reveal the tiles
@@ -829,8 +822,7 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
     }
 
     // Get the index of the tile
-    public int GetTileIndex(TileBase tileToIdentify)
-    {
+    public int GetTileIndex(TileBase tileToIdentify) {
         // Compare the names only because I'm pretty sure its faster, and all the names are unique
 
         // Obstacle tile
@@ -849,8 +841,7 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
         return 0;
     }
 
-    private TileBase GetTileBase(int tileIndex)
-    {
+    private TileBase GetTileBase(int tileIndex) {
         if (tileIndex == 2)
         {
             return obstacleTile;
@@ -862,20 +853,6 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
         }
 
         return rockTile;
-    }
-
-    public int GetTileIndexByName(string oreName)
-    {
-        for (int i = 0; i != selectedMaterialNames.Length; i++)
-        {
-            if (selectedMaterialNames[i] == oreName)
-            {
-                return i;
-            }
-        }
-
-        // Shouldnt reach here
-        return 0;
     }
 
     public void LoadData(GameData data)
@@ -921,8 +898,7 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
     }
 
     // Get the tilemap's index number
-    public int CalculateTileMapPos(Vector2Int tilePos)
-    {
+    public int CalculateTileMapPos(Vector2Int tilePos) {
         // Mine is offset by 5, and factor in the grid height too
         // Calculate row and clamp
 
@@ -932,13 +908,11 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
     }
 
     // Gets the world y coordinate of a tile (not tilemap, a specific tile)
-    public int CalculateTileYPos(int chunkRow, int localY)
-    {
+    public int CalculateTileYPos(int chunkRow, int localY) {
         return (chunkRow - 1) * -gridSize.y - 5 - localY;
     }
 
-    private void SaveGame()
-    {
+    private void SaveGame() {
         if (!DataPersistenceManager.Instance)
         {
             return;
@@ -947,8 +921,7 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
         DataPersistenceManager.Instance.SaveGame();
     }
 
-    public GameObject GetTilemapObject()
-    {
+    public GameObject GetTilemapObject() {
         obj = mineTilemaps[0];
         mineTilemaps.RemoveAt(0);
 
@@ -1021,19 +994,15 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
         alreadyBeingReturned = false;
     }
 
-    public void SetVisionRadius(int newRadius)
-    {
+    public void SetVisionRadius(int newRadius) {
         visionRadius = newRadius;
     }
 
-    public int GetVisionRadius()
-    {
+    public int GetVisionRadius() {
         return visionRadius;
     }
 
-    public int GetSeed()
-    {
+    public int GetSeed() {
         return seed;
     }
-
 }

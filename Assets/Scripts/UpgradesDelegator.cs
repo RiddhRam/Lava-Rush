@@ -83,7 +83,7 @@ public class UpgradesDelegator : MonoBehaviour
 
     void Start()
     {
-        oreDelegation = mineRenderer.oreDelegation;
+        oreDelegation = OreDelegation.Instance;
 
         powers.Add(new(() => SurveyRadar(), "SURVEY RADAR", "REVEALS NEARBY ORES", 0, upgradeCashPrices, powerIconsWhite[0], false, false, "{0} BLOCKS", 12, 1, () => UpdateRadar()));
         powers.Add(new(() => ExplosiveCharge(), "EXPLOSIVE CHARGE", "DESTROYS NEARBY ORES", 1, upgradeCashPrices, powerIconsWhite[1], false, false, "{0} BLOCKS", 12, 1, () => UpdateExplosive()));

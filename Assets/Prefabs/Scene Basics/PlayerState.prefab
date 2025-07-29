@@ -47,13 +47,7 @@ MonoBehaviour:
   cashDisplays:
   - {fileID: 0}
   - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
   gemDisplays:
-  - {fileID: 0}
-  - {fileID: 0}
   - {fileID: 0}
   - {fileID: 0}
   - {fileID: 0}
@@ -61,10 +55,7 @@ MonoBehaviour:
   - {fileID: 0}
   creditDisplays: []
   gemCashPurchasePanels: []
-  targetDepth: 0
-  refineryController: {fileID: 0}
   supplyCrateDelegator: {fileID: 0}
-  playerVehicleDelegation: {fileID: 0}
   cashSliderGO: {fileID: 0}
   cashTextGO: {fileID: 0}
   targetDepthSlider: {fileID: 0}
