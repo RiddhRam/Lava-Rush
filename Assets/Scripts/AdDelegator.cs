@@ -120,7 +120,7 @@ public class AdDelegator : MonoBehaviour, IDataPersistence
         
         timer++;
 
-        if (timer < 250) {
+        if (timer < 500) {
             return;
         }
         timer = 0;

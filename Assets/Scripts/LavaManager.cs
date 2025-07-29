@@ -86,8 +86,8 @@ public class LavaManager : MonoBehaviour
 
     public float GetSpeedModifier()
     {
-        float t = Mathf.Clamp01(-transform.position.y / 2500f);
-        return 1f + Mathf.SmoothStep(0f, 2.5f, t);
+        float t = Mathf.Clamp01(-transform.position.y / 3000f);
+        return 1f + Mathf.SmoothStep(0f, 2f, t);
     }
 
 }

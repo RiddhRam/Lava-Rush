@@ -63,6 +63,9 @@ public class DrillerController : MonoBehaviour
 
     void Start()
     {
+        Debug.Log("DEFAULT: " + Time.fixedDeltaTime);
+        Time.fixedDeltaTime = 0.01f;
+
         originalPlayerSpeed = playerSpeed;
 
         mineRenderer = MineRenderer.Instance;

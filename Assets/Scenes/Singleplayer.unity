@@ -19384,7 +19384,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a1a68d481d61943acb3fa81a5ae9afd8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  speed: 0.2
+  speed: 0.1
   lava: {fileID: 1594739531}
   throbDuration: 2.5
   driedMagma: {fileID: 696535973}
@@ -26726,7 +26726,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4705971523691027630, guid: 3e0214594aec14f1d92165a785b06ee9, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 0
+      value: 58.39
       objectReference: {fileID: 0}
     - target: {fileID: 4705971523691027630, guid: 3e0214594aec14f1d92165a785b06ee9, type: 3}
       propertyPath: m_AnchoredPosition.x
@@ -30526,7 +30526,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8127730981221341053, guid: 3e0214594aec14f1d92165a785b06ee9, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 0
+      value: 153.58
       objectReference: {fileID: 0}
     - target: {fileID: 8127730981221341053, guid: 3e0214594aec14f1d92165a785b06ee9, type: 3}
       propertyPath: m_AnchoredPosition.x
