@@ -132,7 +132,12 @@ public class DrillerController : MonoBehaviour
             return;
         }
 
-        //tileToDestroy = tilemap.GetTile(currentTilePos);
+        tileToDestroy = tilemap.GetTile(currentTilePos);
+
+        if (MineRenderer.Instance.GetTileIndex(tileToDestroy) == 2)
+        {
+            return;
+        }
 
         currentTilePositions.Add(new(currentTilePos.x, currentTilePos.y));
     }

@@ -1,7 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text.RegularExpressions;
 using UnityEngine;
 using UnityEngine.Tilemaps;
 using UnityEngine.Rendering;
@@ -33,6 +32,7 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
 
     // These are used to reveal which tile is at a position, includes base rock tile, and ores
     public TileBase cashTile;
+    public TileBase obstacleTile;
 
     // MUST BE AN EVEN NUMBER
     private const int maxTilemapsAtOnce = 14;
@@ -83,19 +83,21 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
     // Used to find the count of each ore in a mine
     // search and uncomment everything related to "oresCount"
     //public int[] oresCount;
-    
+
     [SerializeField] ParticleSystem vacuumPrefab;
 
     [Header("Cache")]
     private readonly Queue<ParticleSystem> particlePool = new();
     private List<GameObject> mineTilemaps;
-    private readonly List<Vector2Int> initializeTiles = new() { new(-4, -4), new(-3, -4), new(-2, -4), new(-1, -4), new(0, -4), new(1, -4), new(2, -4), new(3, -4)};
+    private readonly List<Vector2Int> initializeTiles = new() { new(-4, -4), new(-3, -4), new(-2, -4), new(-1, -4), new(0, -4), new(1, -4), new(2, -4), new(3, -4) };
 
     public Volume volume; // Assign in Inspector or find via script
     private Vignette vignette;
 
     // Precompute reusable values
     float invGridHeight; // Precompute inverse for division
+    int mapHalfLength;
+    System.Random rng = new();
 
     GameObject obj;
     private int tilemapPos;
@@ -104,7 +106,6 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
     private int tileValue;
     private bool oreMined;
     private int tilemapRow;
-    private int tilemapColumn;
     readonly List<Tilemap> destroyTilemapsToEdit = new();
     readonly List<List<Vector3Int>> destroyTilesForTilemaps = new();
     readonly HashSet<Vector2Int> tilesToReveal = new();
@@ -142,6 +143,7 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
         volume.profile.TryGet(out vignette);
 
         invGridHeight = 1f / -gridSize.y; // Precompute inverse for division
+        mapHalfLength = gridSize.x / 2;
 
         mineTilemaps = new List<GameObject>();
 
@@ -163,17 +165,17 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
         }
 
         // Create particle object pool
-        for (int i = 0; i != 40; i++) {
+        for (int i = 0; i != 40; i++)
+        {
             var ps = Instantiate(vacuumPrefab, new(), Quaternion.identity);
 
             ps.gameObject.SetActive(false);
             particlePool.Enqueue(ps);
         }
     }
-    
-    void Update()
-    {
-        int playerPos = (int) PlayerMovement.Instance.transform.position.y;
+
+    void Update() {
+        int playerPos = (int)PlayerMovement.Instance.transform.position.y;
         int midway = maxTilemapsAtOnce / 2 - 1;
 
         // Destroy all previous tilemaps no longer needed, and create new ones further down
@@ -327,19 +329,18 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
         mineTilemap = tilemapsDictionary[tileMapName];
 
         // i = the x coordinate of the chunk;
-        // ((chunkRow - 1) * -gridSize.y - y) - 5 = the y coordinate of the chunk
+        // (chunkRow - 1) * -gridSize.y - 5 - y = the y coordinate of the chunk
 
         // y = y coordinate of tile
         // x = x coordinate of tile
-        SerializableDictionary<Vector2Int, int>unplacedTilemapsTileValue = new();
+        SerializableDictionary<Vector2Int, int> unplacedTilemapsTileValue = new();
 
-        int mapHalfLength = gridSize.x / 2;
         // Set the base tiles of the chunk to unknown tile
         for (int y = 0; y < gridSize.y; y++)
         {
             for (int x = 0; x < gridSize.x; x++)
             {
-                Vector3Int tilePosition = new(x - mapHalfLength, (chunkRow - 1) * -gridSize.y - 5 - y, 0);
+                Vector3Int tilePosition = new(x - mapHalfLength, CalculateTileYPos(chunkRow, y), 0);
 
                 // Add this coordinate, use a base tile
                 // Level 1 base tile = 0, level 2 = 4, level 3 = 8
@@ -349,20 +350,30 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
             }
         }
 
-        // Now place ore veins throughout the chunk
-        GenerateOreVeins(ref unplacedTilemapsTileValue, chunkRow, 0);
+        // Now place ore veins and obstacles throughout the chunk
+        GenerateOreVeins(ref unplacedTilemapsTileValue, chunkRow);
 
+        // The obstacles will be revealed to the player, before they even reach it
+        HashSet<Vector2Int> tilesToReveal = GenerateObstacles(ref unplacedTilemapsTileValue, chunkRow);
+
+        // This makes it so frustum culling for the tilemap renderers is accurate and based on the position of the tiles,
+        // not the tilemap
         mineTilemap.CompressBounds();
 
         tilemaps[chunkRow - 1] = mineTilemap;
         unplacedTilemapsTileValues[chunkRow - 1] = unplacedTilemapsTileValue;
         revealedTilemapsTileValues[chunkRow - 1] = new();
         destroyedTilemapsTileValues[chunkRow - 1] = new();
+
+        if (tilesToReveal != null)
+        {
+            RevealTiles(tilesToReveal);
+        }
     }
 
-    private void GenerateOreVeins(ref SerializableDictionary<Vector2Int, int> unplacedTilemapsTileValue, int chunkRow, int level)
+    private void GenerateOreVeins(ref SerializableDictionary<Vector2Int, int> unplacedTilemapsTileValue, int chunkRow)
     {
-        Random.InitState(seedInUse + chunkRow + level);
+        Random.InitState(seedInUse + chunkRow);
         int veinCount = Random.Range(minVeinCount, maxVeinCount);
 
         int count = 0;
@@ -397,15 +408,76 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
                     }
 
                     // Get the position and place the ore in the SerializableDictionary
-                    tilePosition = new(tileX, (chunkRow - 1) * -gridSize.y - 5 - tileY);
+                    tilePosition = new(tileX, CalculateTileYPos(chunkRow, tileY));
 
                     unplacedTilemapsTileValue[tilePosition] = 1;
                     count++;
                 }
             }
         }
-        
-        //Debug.LogFormat("Vein: {0}, Count: {1}", veinCount, count);
+    }
+
+    public HashSet<Vector2Int> GenerateObstacles(ref SerializableDictionary<Vector2Int, int> unplacedTilemapsTileValue, int chunkRow)
+    {
+        // No obstacles for the start, or every 3 third tilemap
+        if (chunkRow < 3 || chunkRow % 3 != 0)
+        {
+            return null;
+        }
+
+        // We will reveal the obstacles before the player even reaches them, so they can plan out a route
+        HashSet<Vector2Int> tilesToReveal = new();
+
+        int y = rng.Next(0, gridSize.y);
+
+        // Fill the entire row with obstacles
+        for (int i = 0; i != gridSize.x; i++)
+        {
+            Vector2Int obstacleTilePos = new(i - mapHalfLength, CalculateTileYPos(chunkRow, y));
+            unplacedTilemapsTileValue[obstacleTilePos] = 2;
+            tilesToReveal.Add(obstacleTilePos);
+        }
+
+        int gaps = 2;
+
+        const int minGapWidth = 8;
+
+        List<int> gapStarts = new();
+
+        // Create gaps that do not overlap
+        for (int i = 0; i != gaps; i++)
+        {
+            int startX = -1;
+            // In case of infinite loop edge cases (not really necessary but still)
+            int attempts = 0;
+
+            do
+            {
+                startX = rng.Next(0, gridSize.x - minGapWidth + 1);
+            }
+            while (gapStarts.Any(existing => startX < existing + minGapWidth && existing < startX + minGapWidth)
+            && attempts < 300);
+
+            if (startX == -1)
+            {
+                continue;
+            }
+
+            gapStarts.Add(startX);
+        }
+
+        // Place gaps in the obstacles
+        foreach (var gapStart in gapStarts)
+        {
+            for (int i = gapStart; i != gapStart + minGapWidth; i++)
+            {
+                Vector2Int gapTilePos = new(i - mapHalfLength, CalculateTileYPos(chunkRow, y));
+                unplacedTilemapsTileValue[gapTilePos] = 0;
+                tilesToReveal.Remove(gapTilePos);
+            }
+        }
+
+        return tilesToReveal;
     }
 
     public void RevealTiles(HashSet<Vector2Int> tilesToReveal) {
@@ -453,7 +525,8 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
         }
 
         // Finally reveal the tiles
-        for (int i = 0; i != revealTilemapsToEdit.Count; i++) {
+        for (int i = 0; i != revealTilemapsToEdit.Count; i++)
+        {
             size = revealTilesForTilemaps[i].Count;
 
             tilesToSet = new Vector3Int[size];
@@ -470,7 +543,8 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
         }
     }
 
-    public void DestroyTiles(List<Vector2Int> tilesToDestroy, bool loading, Vector3 vehiclePos = new(), bool playAudio = false) {
+    public void DestroyTiles(List<Vector2Int> tilesToDestroy, bool loading, Vector3 vehiclePos = new(), bool playAudio = false)
+    {
 
         oresMined = 0;
 
@@ -482,7 +556,8 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
 
         bool generateParticles = false;
         // If its not Vector3.zero, then it was initialized because there needs to be particles generated
-        if (Vector3.Distance(vehiclePos, new()) > 0.1f) {
+        if (Vector3.Distance(vehiclePos, new()) > 0.1f)
+        {
             generateParticles = true;
         }
 
@@ -594,7 +669,8 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
         }
 
         // Finally delete the tiles
-        for (int i = 0; i != destroyTilemapsToEdit.Count; i++) {
+        for (int i = 0; i != destroyTilemapsToEdit.Count; i++)
+        {
 
             size = destroyTilesForTilemaps[i].Count;
 
@@ -602,8 +678,9 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
             TileBase[] tilesBeingChanged = new TileBase[size];
 
             // Set tiles being destroyed
-            for (int j = 0; j != size; j++) {
-                tilesToSet[j] = destroyTilesForTilemaps[i][j];                
+            for (int j = 0; j != size; j++)
+            {
+                tilesToSet[j] = destroyTilesForTilemaps[i][j];
                 // Leave tilesBeingChanged[j] as null since we are destroying it
             }
 
@@ -611,7 +688,8 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
         }
 
         // If not loading
-        if (!loading) {
+        if (!loading)
+        {
             PlayerState.Instance.NewBlockMined(oresMined, tilesToDestroy.Count);
             DailyChallengeDelegator.Instance.MinedOres(quantities);
 
@@ -631,7 +709,7 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
         // Reveal the tiles
         RevealTiles(tilesToReveal);
     }
-    
+
     private Coroutine flashCoroutine;
     private Coroutine speedCoroutine;
 
@@ -736,7 +814,8 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
     }
 
     private ParticleSystem GetParticleFromPool() {
-        if (particlePool.Count > 0) {
+        if (particlePool.Count > 0)
+        {
             return particlePool.Dequeue();
         }
         return null;
@@ -750,21 +829,33 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
     }
 
     // Get the index of the tile
-    private int GetTileIndex(TileBase tileToIdentify)
+    public int GetTileIndex(TileBase tileToIdentify)
     {
+        // Compare the names only because I'm pretty sure its faster, and all the names are unique
+
+        // Obstacle tile
+        if (tileToIdentify.name == obstacleTile.name)
+        {
+            return 2;
+        }
 
         // Cash tile
-        if (tileToIdentify == cashTile)
+        if (tileToIdentify.name == cashTile.name)
         {
             return 1;
         }
 
-        // Non ore tile
+        // Regular rock tile
         return 0;
     }
 
     private TileBase GetTileBase(int tileIndex)
     {
+        if (tileIndex == 2)
+        {
+            return obstacleTile;
+        }
+
         if (tileIndex == 1)
         {
             return cashTile;
@@ -797,7 +888,7 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
 
         // Initialize everything else
         DailyChallengeDelegator.Instance.Initialize();
-        
+
         if (currentCloudLoadState == cloudLoading)
         {
             cloudLoading = true;
@@ -829,7 +920,9 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
         data.currentOresMined = this.currentOresMined;
     }
 
-    public int CalculateTileMapPos(Vector2Int tilePos) {
+    // Get the tilemap's index number
+    public int CalculateTileMapPos(Vector2Int tilePos)
+    {
         // Mine is offset by 5, and factor in the grid height too
         // Calculate row and clamp
 
@@ -838,8 +931,16 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
         return tilemapRow;
     }
 
-    private void SaveGame() {
-        if (!DataPersistenceManager.Instance) {
+    // Gets the world y coordinate of a tile (not tilemap, a specific tile)
+    public int CalculateTileYPos(int chunkRow, int localY)
+    {
+        return (chunkRow - 1) * -gridSize.y - 5 - localY;
+    }
+
+    private void SaveGame()
+    {
+        if (!DataPersistenceManager.Instance)
+        {
             return;
         }
 
@@ -867,11 +968,14 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
 
     public IEnumerator ReturnAllObjectsToPool() {
 
-        if (alreadyBeingReturned) {
+        if (alreadyBeingReturned)
+        {
             // In case this gets called multiple times at once (happens upon reopening game while mine is resetting)
             yield return new WaitUntil(() => !alreadyBeingReturned);
             yield break;
-        } else {
+        }
+        else
+        {
             alreadyBeingReturned = true;
         }
 
@@ -893,17 +997,21 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
             if ((childName.Contains("Row") || childName.Contains("Generation")) && child.activeSelf)
             {
                 // Repool or destroy
-                if (childName.Contains("Row")) {
+                if (childName.Contains("Row"))
+                {
                     ReturnTilemapObject(child);
 
-                } else {
+                }
+                else
+                {
 
                     Destroy(child);
                     i--;
                 }
 
                 // Only delete 84 background tilemap, main tilemap row or random stuff per 0.1s
-                if (counter >= 84) {
+                if (counter >= 84)
+                {
                     yield return new WaitForSecondsRealtime(0.1f);
                     counter = 0;
                 }
@@ -913,14 +1021,16 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
         alreadyBeingReturned = false;
     }
 
-    public void SetVisionRadius(int newRadius) {
+    public void SetVisionRadius(int newRadius)
+    {
         visionRadius = newRadius;
     }
 
-    public int GetVisionRadius() {
+    public int GetVisionRadius()
+    {
         return visionRadius;
     }
-    
+
     public int GetSeed()
     {
         return seed;
