@@ -62,7 +62,7 @@ public class PlayerMovement : MonoBehaviour
         float y = transform.position.y;
         float x = transform.position.x;
 
-        if (x > 20 || x < -20)
+        if (x > 25 || x < -25)
         {
             transform.position = new(0, transform.position.y, 0);
         }
@@ -88,11 +88,13 @@ public class PlayerMovement : MonoBehaviour
             return;
         }
 
+        float speed = playerSpeed * LavaManager.Instance.GetSpeedModifier();
+
         // Translation logic
         // Translate the vehicle position
         rb.linearVelocity = new Vector2(
-            joystickVec.x * playerSpeed,
-            joystickVec.y * playerSpeed
+            joystickVec.x * speed,
+            joystickVec.y * speed
         );
 
         // Rotation logic

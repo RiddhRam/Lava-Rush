@@ -1,6 +1,4 @@
 using UnityEngine;
-using System;
-using UnityEngine.UI;
 using System.Collections;
 
 public class LavaManager : MonoBehaviour
@@ -46,12 +44,13 @@ public class LavaManager : MonoBehaviour
 
         GameCameraController.Instance.cameraShake = throbDuration;
 
-        transform.position -= new Vector3(0f, speed, 0f);
+        transform.position -= new Vector3(0f, speed * GetSpeedModifier(), 0f);
 
-        // Cannot trail the player by more than 48 units
-        if (transform.position.y > playerY + 48 + halfHeight)
+        const int maxFollowDistance = 60;
+        // Cannot trail the player by too far
+        if (transform.position.y > playerY + maxFollowDistance + halfHeight)
         {
-            transform.position = new Vector3(0f, playerY + 48 + halfHeight, 0f);
+            transform.position = new Vector3(0f, playerY + maxFollowDistance + halfHeight, 0f);
         }
 
         // Move magma between -20 and 20
@@ -83,6 +82,12 @@ public class LavaManager : MonoBehaviour
             image.color = Color.Lerp(startColour, endColor, lerp);
             yield return null;
         }
+    }
+
+    public float GetSpeedModifier()
+    {
+        float t = Mathf.Clamp01(-transform.position.y / 1000f);
+        return 1f + Mathf.SmoothStep(0f, 2.5f, t);
     }
 
 }

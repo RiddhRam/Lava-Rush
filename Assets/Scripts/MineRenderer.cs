@@ -360,10 +360,7 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
         revealedTilemapsTileValues[chunkRow - 1] = new();
         destroyedTilemapsTileValues[chunkRow - 1] = new();
 
-        if (tilesToReveal != null)
-        {
-            RevealTiles(tilesToReveal);
-        }
+        RevealTiles(tilesToReveal);
     }
 
     private void GenerateOreVeins(ref SerializableDictionary<Vector2Int, int> unplacedTilemapsTileValue, int chunkRow)
@@ -414,16 +411,36 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
 
     public HashSet<Vector2Int> GenerateObstacles(ref SerializableDictionary<Vector2Int, int> unplacedTilemapsTileValue, int chunkRow)
     {
-        // No obstacles for the start, or every 3 third tilemap
-        if (chunkRow < 6 || chunkRow % 3 != 0)
-        {
-            return null;
-        }
-
         // We will reveal the obstacles before the player even reaches them, so they can plan out a route
         HashSet<Vector2Int> tilesToReveal = new();
 
-        int y = rng.Next(0, gridSize.y);
+        // Add borders to the edge of the map
+        for (int i = CalculateTileYPos(chunkRow, 0); i != CalculateTileYPos(chunkRow, gridSize.y); i--)
+        {
+            Vector2Int leftTilePos = new(-1 - mapHalfLength, i);
+            unplacedTilemapsTileValue[leftTilePos] = 2;
+
+            Vector2Int rightTilePos = new(mapHalfLength, i);
+            unplacedTilemapsTileValue[rightTilePos] = 2;
+
+            tilesToReveal.Add(leftTilePos);
+            tilesToReveal.Add(rightTilePos);
+        }
+
+        // No obstacles for the start, or every 3 third tilemap
+        if (chunkRow < 6 || chunkRow % 3 != 0)
+        {
+            return tilesToReveal;
+        }
+
+        // This ensures that the obstacles aren't too close to the edge
+        // Why?
+        // There is a (very rare) edge where the obstacle of one tilemap is placed at the very last row
+        // and the next tilemap's obstacle is at the very first row. And none of the obstacles overlap
+        // This means that there are no open gaps for the player to fit through, since the first obstacle's gap
+        // will lead directly into the second obstacle
+        // THIS EDGE CASE DOESN'T APPLY ANYMORE BECAUSE NOW NO CONSECUTIVE TILEMAPS HAVE OBSTACLES BUT I'M STILL LEAVING IT HERE
+        int y = rng.Next(0, gridSize.y - 8);
 
         // Fill the entire row with obstacles
         for (int i = 0; i != gridSize.x; i++)
@@ -434,8 +451,21 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
         }
 
         int gaps = 2;
+        const int minGapWidth = 7;
+        const int largeGapWidth = 10;
+        int widthToUse = minGapWidth;
 
-        const int minGapWidth = 8;
+        // When further down, and 33% chance
+        if (chunkRow > 120 && rng.NextDouble() < 0.33)
+        {
+            gaps = 1;
+
+            // Not too far down and 90% chance
+            if (rng.NextDouble() < 0.9 && chunkRow < 220)
+            {
+                widthToUse = largeGapWidth;
+            }
+        }
 
         List<int> gapStarts = new();
 
@@ -448,9 +478,9 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
 
             do
             {
-                startX = rng.Next(0, gridSize.x - minGapWidth + 1);
+                startX = rng.Next(0, gridSize.x - widthToUse + 1);
             }
-            while (gapStarts.Any(existing => startX < existing + minGapWidth && existing < startX + minGapWidth)
+            while (gapStarts.Any(existing => startX < existing + widthToUse && existing < startX + widthToUse)
             && attempts < 300);
 
             if (startX == -1)
@@ -464,7 +494,7 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
         // Place gaps in the obstacles
         foreach (var gapStart in gapStarts)
         {
-            for (int i = gapStart; i != gapStart + minGapWidth; i++)
+            for (int i = gapStart; i != gapStart + widthToUse; i++)
             {
                 Vector2Int gapTilePos = new(i - mapHalfLength, CalculateTileYPos(chunkRow, y));
                 unplacedTilemapsTileValue[gapTilePos] = 0;

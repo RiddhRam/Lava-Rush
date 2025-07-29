@@ -213,8 +213,8 @@ MonoBehaviour:
   currentOresMined: 0
   minVeinRadius: 1
   maxVeinRadius: 2
-  minVeinCount: 3
-  maxVeinCount: 4
+  minVeinCount: 7
+  maxVeinCount: 8
   soloMineLoaded: 0
 --- !u!114 &3812123160642750527
 MonoBehaviour:
@@ -255,8 +255,8 @@ MonoBehaviour:
   - {fileID: 1404689641, guid: cfbedbc78e693489e85f882bf2abb8bc, type: 3}
   - {fileID: 372327173, guid: cfbedbc78e693489e85f882bf2abb8bc, type: 3}
   - {fileID: 761500619, guid: cfbedbc78e693489e85f882bf2abb8bc, type: 3}
-  - {fileID: -494750908, guid: cfbedbc78e693489e85f882bf2abb8bc, type: 3}
   - {fileID: 1520584258, guid: cfbedbc78e693489e85f882bf2abb8bc, type: 3}
+  - {fileID: -494750908, guid: cfbedbc78e693489e85f882bf2abb8bc, type: 3}
   - {fileID: -1454561227, guid: cfbedbc78e693489e85f882bf2abb8bc, type: 3}
   - {fileID: 864381585, guid: cfbedbc78e693489e85f882bf2abb8bc, type: 3}
   - {fileID: -859447470, guid: cfbedbc78e693489e85f882bf2abb8bc, type: 3}
