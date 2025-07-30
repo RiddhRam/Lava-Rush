@@ -31729,6 +31729,7 @@ GameObject:
   - component: {fileID: 2619790282783872444}
   - component: {fileID: 8124808897363280267}
   - component: {fileID: 136524045182599713}
+  - component: {fileID: 3141684637438253680}
   m_Layer: 5
   m_Name: Important Info
   m_TagString: Untagged
@@ -31810,6 +31811,18 @@ MonoBehaviour:
   m_EffectColor: {r: 0, g: 0, b: 0, a: 1}
   m_EffectDistance: {x: 20, y: 20}
   m_UseGraphicAlpha: 1
+--- !u!225 &3141684637438253680
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6779584188671012536}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!1 &6880666617012262919
 GameObject:
   m_ObjectHideFlags: 0

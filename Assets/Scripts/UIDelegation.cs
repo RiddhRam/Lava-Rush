@@ -94,7 +94,7 @@ public class UIDelegation : MonoBehaviour
     {
         AnalyticsDelegator.Instance.OpenUIPanel(element.name);
 
-        if (!element.name.Contains("Game Over"))
+        if (!element.name.Contains("Game Over Panel") && !element.name.Contains("Important Info"))
         {
             ToggleBackgroundDarkness(true);
         }

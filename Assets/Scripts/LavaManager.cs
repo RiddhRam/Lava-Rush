@@ -68,7 +68,7 @@ public class LavaManager : MonoBehaviour
 
         transform.position -= new Vector3(0f, speed * GetSpeedModifier(), 0f);
 
-        const int maxFollowDistance = 60;
+        const int maxFollowDistance = 40;
         // Cannot trail the player by too far
         if (transform.position.y > playerY + maxFollowDistance + halfHeight)
         {
@@ -119,7 +119,7 @@ public class LavaManager : MonoBehaviour
         StartCoroutine(SpinBufferCircle());
         bufferCircle.SetActive(true);
 
-        DataPersistenceManager.Instance.SaveGame();
+        DataPersistenceManager.Instance.SaveGame(false);
 
         SceneManager.LoadSceneAsync("Singleplayer");
     }

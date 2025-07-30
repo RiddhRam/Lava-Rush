@@ -18,6 +18,7 @@ public class MenuManager : MonoBehaviour
     }
 
     public CanvasGroup menuCanvasGroup;
+    public GameObject importantRoundInfoPanel;
     private Coroutine startGamecoroutine;
 
     public void StartGame()
@@ -46,7 +47,8 @@ public class MenuManager : MonoBehaviour
 
         menuCanvasGroup.alpha = 0f;
         menuCanvasGroup.gameObject.SetActive(false);
-        
+
+        UIDelegation.Instance.RevealElement(importantRoundInfoPanel);
         LavaManager.Instance.StartRun();
 
         startGamecoroutine = null; // Reset so it can be triggered again if needed
