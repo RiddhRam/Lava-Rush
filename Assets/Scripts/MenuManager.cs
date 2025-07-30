@@ -19,16 +19,18 @@ public class MenuManager : MonoBehaviour
 
     public CanvasGroup menuCanvasGroup;
     public GameObject importantRoundInfoPanel;
-    private Coroutine startGamecoroutine;
+
+    public bool gameStarted = false;
 
     public void StartGame()
     {
-        if (startGamecoroutine != null)
+        if (gameStarted)
         {
             return;
         }
 
-        startGamecoroutine = StartCoroutine(StartGameCoroutine());
+        gameStarted = true;
+        StartCoroutine(StartGameCoroutine());
     }
 
     private IEnumerator StartGameCoroutine()
@@ -50,8 +52,6 @@ public class MenuManager : MonoBehaviour
 
         UIDelegation.Instance.RevealElement(importantRoundInfoPanel);
         LavaManager.Instance.StartRun();
-
-        startGamecoroutine = null; // Reset so it can be triggered again if needed
     }
 
 }

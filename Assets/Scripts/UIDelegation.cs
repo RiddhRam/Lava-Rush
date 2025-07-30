@@ -47,7 +47,7 @@ public class UIDelegation : MonoBehaviour
 
     public void CloseActiveElement()
     {
-        Transform safeArea = transform.GetChild(2);
+        Transform safeArea = transform.GetChild(3);
 
         for (int i = 0; i != safeArea.childCount; i++)
         {
@@ -83,6 +83,11 @@ public class UIDelegation : MonoBehaviour
             UIButton uiButton = primaryElements[i].GetComponent<UIButton>();
             if (uiButton) {
                 StartCoroutine(uiButton.ResetScale());
+            }
+
+            if (primaryElements[i].name.Contains("Important Info") && !MenuManager.Instance.gameStarted)
+            {
+                continue;
             }
 
             primaryElements[i].SetActive(true);

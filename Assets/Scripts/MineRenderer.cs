@@ -373,7 +373,7 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
                     }
 
                     // Get the position and place the ore in the SerializableDictionary
-                    tilePosition = new(tileX, CalculateTileYPos(chunkRow, tileY));
+                    tilePosition = new(tileX - mapHalfLength, CalculateTileYPos(chunkRow, tileY));
 
                     unplacedTilemapsTileValue[tilePosition] = 1;
                     count++;
