@@ -21,10 +21,10 @@ public class GameCameraController : MonoBehaviour
     public Transform droneToFollow;
 
     [Header("Config")]
-    public float zoomSmoothTime = 0.15f;
+    private const float zoomSmoothTime = 0.45f;
     public float targetOrthographicSize;
     public float cameraShake;
-    public float shakeSpeed = 20f;
+    public const float shakeSpeed = 20f;
     public float verticalAdjustment;
 
     private Vector3 positionVelocity;
@@ -32,7 +32,7 @@ public class GameCameraController : MonoBehaviour
 
     private Vector3 targetPosition;
     const int targetZPos = -10;
-    public float positionSmoothTime = 0.03f;
+    private const float positionSmoothTime = 0.09f;
 
     const float targetAspect = 9f / 16f;
     const float originalOrthographicSize = 35.5f;

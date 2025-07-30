@@ -18065,7 +18065,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a1a68d481d61943acb3fa81a5ae9afd8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  speed: 0.1
+  speed: 0.067
   lava: {fileID: 1594739531}
   throbDuration: 2.5
   driedMagma: {fileID: 696535973}
@@ -18586,12 +18586,9 @@ MonoBehaviour:
     width: 200
     height: 600
   droneToFollow: {fileID: 1012335946}
-  zoomSmoothTime: 0.15
   targetOrthographicSize: 0
   cameraShake: 0
-  shakeSpeed: 20
   verticalAdjustment: 105
-  positionSmoothTime: 0.03
 --- !u!114 &1910334193
 MonoBehaviour:
   m_ObjectHideFlags: 0

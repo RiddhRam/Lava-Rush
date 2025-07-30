@@ -45,7 +45,7 @@ public class LavaManager : MonoBehaviour
     {
         lavaOriginalY = transform.position.y;
 
-        Time.fixedDeltaTime = 0.01f;
+        Time.fixedDeltaTime = 0.0067f;
 
         StartCoroutine(ThrobColours(lava, Color.white, new(0.8f, 0.8f, 0.8f)));
     }
