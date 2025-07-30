@@ -47,8 +47,6 @@ public class LavaManager : MonoBehaviour
 
         Time.fixedDeltaTime = 0.01f;
 
-        StartRun();
-
         StartCoroutine(ThrobColours(lava, Color.white, new(0.8f, 0.8f, 0.8f)));
     }
 
@@ -101,7 +99,8 @@ public class LavaManager : MonoBehaviour
         Transform playerTransform = PlayerMovement.Instance.transform;
         playerTransform.SetPositionAndRotation(new(0, 1.4f, 0), Quaternion.Euler(0, 0, 180));
 
-        roundActive = true;
+        // This is activated in JoystickMovement
+        //roundActive = true;
         JoystickMovement.Instance.disableControls = false;
 
         if (adjustCameraHeight != null)

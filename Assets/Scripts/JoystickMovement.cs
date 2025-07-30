@@ -40,6 +40,8 @@ public class JoystickMovement : MonoBehaviour
             return;
         }
 
+        LavaManager.Instance.roundActive = true;
+
         Vector2 localPoint = Input.mousePosition;
 
         joystick.transform.position = localPoint;
