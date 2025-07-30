@@ -20188,7 +20188,7 @@ Transform:
   m_GameObject: {fileID: 1910334187}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: -10}
+  m_LocalPosition: {x: 0, y: 116.4, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -20213,14 +20213,11 @@ MonoBehaviour:
     width: 200
     height: 600
   droneToFollow: {fileID: 1012335946}
-  zoomOutMin: 20
-  zoomOutMax: 90
-  zoomSpeed: 0.06
-  zoomScrollSpeed: 3.15
   zoomSmoothTime: 0.15
+  targetOrthographicSize: 0
   cameraShake: 0
   shakeSpeed: 20
-  verticalAdjustment: 0
+  verticalAdjustment: 115
   positionSmoothTime: 0.03
 --- !u!114 &1910334193
 MonoBehaviour:

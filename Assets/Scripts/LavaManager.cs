@@ -120,6 +120,8 @@ public class LavaManager : MonoBehaviour
         StartCoroutine(SpinBufferCircle());
         bufferCircle.SetActive(true);
 
+        DataPersistenceManager.Instance.SaveGame();
+
         SceneManager.LoadSceneAsync("Singleplayer");
     }
 

@@ -92,7 +92,6 @@ public class UIDelegation : MonoBehaviour
     // Reveal a single element, typically a secondary element, and only used after HideAll()
     public void RevealElement(GameObject element)
     {
-        GameCameraController.Instance.ToggleMovement(false);
         AnalyticsDelegator.Instance.OpenUIPanel(element.name);
 
         if (!element.name.Contains("Game Over"))
@@ -106,7 +105,6 @@ public class UIDelegation : MonoBehaviour
     // Used when closing a secondary element
     public void HideElement(GameObject element)
     {
-        GameCameraController.Instance.ToggleMovement(true);
         ToggleBackgroundDarkness(false);
 
         StartCoroutine(FadeAndScaleOut(element.GetComponent<CanvasGroup>(), element.GetComponent<RectTransform>()));

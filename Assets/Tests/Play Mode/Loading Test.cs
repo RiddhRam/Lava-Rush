@@ -72,6 +72,11 @@ public class LoadingTest
         Assert.AreEqual(loadingScreenScript.progressBar.name, "Progress Bar");
         Assert.AreEqual(18, loadingScreen.transform.GetChild(2).GetComponent<Slider>().maxValue);
 
+        // This makes sure the lobby looks normal
+        Assert.AreEqual(GameCameraController.Instance.verticalAdjustment, 115);
+        Assert.AreEqual(GameCameraController.Instance.transform.position, new Vector3(0, 116.4f, -10f));
+        Assert.AreEqual(LavaManager.Instance.transform.position, new Vector3(0, 111.4f, 0));
+
         // Player State
         PlayerState playerState = GameObject.Find("PlayerState").GetComponent<PlayerState>();
 

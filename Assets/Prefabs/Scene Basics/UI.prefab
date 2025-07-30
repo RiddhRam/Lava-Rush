@@ -36353,7 +36353,7 @@ MonoBehaviour:
   joystick: {fileID: 4462777752514781999}
   joystickBG: {fileID: 2034625463674395537}
   joystickVec: {x: 0, y: 0}
-  disableControls: 0
+  disableControls: 1
 --- !u!1 &7923595840449480521
 GameObject:
   m_ObjectHideFlags: 0
