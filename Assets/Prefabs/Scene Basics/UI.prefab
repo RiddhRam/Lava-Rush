@@ -1168,7 +1168,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 6.76001, y: -3786}
+  m_AnchoredPosition: {x: 6.76001, y: -786}
   m_SizeDelta: {x: 13, y: 1350}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &8635566002166099045
@@ -7767,7 +7767,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 6.76001, y: -35}
+  m_AnchoredPosition: {x: 6.76001, y: -3030}
   m_SizeDelta: {x: 189.68, y: 129.98}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &6909997167139279283
@@ -8008,7 +8008,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 6.5, y: -3030}
+  m_AnchoredPosition: {x: 6.5, y: -35}
   m_SizeDelta: {x: 189.68, y: 159.18}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &5972572130208121572
@@ -12600,7 +12600,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 6.5, y: -786}
+  m_AnchoredPosition: {x: 6.5, y: -3786}
   m_SizeDelta: {x: 13, y: 1350}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &779065941477207608
@@ -18543,12 +18543,12 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 3202629751166159305}
-  - {fileID: 4369516982333091529}
-  - {fileID: 9203773996643181248}
-  - {fileID: 7884549446497277683}
   - {fileID: 674960216902243214}
   - {fileID: 6805706323685421030}
+  - {fileID: 9203773996643181248}
+  - {fileID: 7884549446497277683}
+  - {fileID: 3202629751166159305}
+  - {fileID: 4369516982333091529}
   m_Father: {fileID: 632249998323988101}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
@@ -43815,7 +43815,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9172976295201745082, guid: d8438c142188a4299b90f44985d756c0, type: 3}
       propertyPath: gems
-      value: 160000
+      value: 15000
       objectReference: {fileID: 0}
     - target: {fileID: 9172976295201745082, guid: d8438c142188a4299b90f44985d756c0, type: 3}
       propertyPath: price
@@ -44161,7 +44161,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9172976295201745082, guid: d8438c142188a4299b90f44985d756c0, type: 3}
       propertyPath: gems
-      value: 70000
+      value: 7000
       objectReference: {fileID: 0}
     - target: {fileID: 9172976295201745082, guid: d8438c142188a4299b90f44985d756c0, type: 3}
       propertyPath: price
@@ -44791,7 +44791,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9172976295201745082, guid: d8438c142188a4299b90f44985d756c0, type: 3}
       propertyPath: gems
-      value: 20000
+      value: 2000
       objectReference: {fileID: 0}
     - target: {fileID: 9172976295201745082, guid: d8438c142188a4299b90f44985d756c0, type: 3}
       propertyPath: price
@@ -44925,7 +44925,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4637941169223996359, guid: 97dfdc57c5de34e07a85f172432b6a42, type: 3}
       propertyPath: gems
-      value: 160000
+      value: 15000
       objectReference: {fileID: 0}
     - target: {fileID: 4637941169223996359, guid: 97dfdc57c5de34e07a85f172432b6a42, type: 3}
       propertyPath: price
@@ -45449,7 +45449,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4637941169223996359, guid: 97dfdc57c5de34e07a85f172432b6a42, type: 3}
       propertyPath: gems
-      value: 70000
+      value: 7000
       objectReference: {fileID: 0}
     - target: {fileID: 4637941169223996359, guid: 97dfdc57c5de34e07a85f172432b6a42, type: 3}
       propertyPath: price
@@ -46103,7 +46103,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4637941169223996359, guid: 97dfdc57c5de34e07a85f172432b6a42, type: 3}
       propertyPath: gems
-      value: 450000
+      value: 35000
       objectReference: {fileID: 0}
     - target: {fileID: 4637941169223996359, guid: 97dfdc57c5de34e07a85f172432b6a42, type: 3}
       propertyPath: price
@@ -46781,7 +46781,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4637941169223996359, guid: 97dfdc57c5de34e07a85f172432b6a42, type: 3}
       propertyPath: gems
-      value: 20000
+      value: 2000
       objectReference: {fileID: 0}
     - target: {fileID: 4637941169223996359, guid: 97dfdc57c5de34e07a85f172432b6a42, type: 3}
       propertyPath: price
@@ -48116,7 +48116,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9172976295201745082, guid: d8438c142188a4299b90f44985d756c0, type: 3}
       propertyPath: gems
-      value: 450000
+      value: 35000
       objectReference: {fileID: 0}
     - target: {fileID: 9172976295201745082, guid: d8438c142188a4299b90f44985d756c0, type: 3}
       propertyPath: price

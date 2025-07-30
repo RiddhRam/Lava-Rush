@@ -40,7 +40,7 @@ public class SupplyCrateDelegator : MonoBehaviour, IDataPersistence
 
     private int cratesAvailable = 1;
     private int progressToNextCrate = 0;
-    private const int blocksNeededToDestroy = 4000;
+    private const int blocksNeededToDestroy = 5000;
 
     public bool adWatchedAlready = false;
 
@@ -156,7 +156,7 @@ public class SupplyCrateDelegator : MonoBehaviour, IDataPersistence
 
         double rawCashReward = minReward + random.NextDouble() * (maxReward - minReward);
         cashRewardAmount = new BigInteger(rawCashReward);
-        gemRewardAmount = random.Next(600, 1200);
+        gemRewardAmount = random.Next(60, 120);
 
         if (openAll) {
             cashRewardAmount *= cratesAvailable;
