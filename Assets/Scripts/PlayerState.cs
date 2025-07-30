@@ -229,7 +229,7 @@ public class PlayerState : MonoBehaviour, IDataPersistence
     {
         // 2000 gems saves you 1 mins by giving you half the amount as the highest mined value you achieved
         // its a float so it doesnt get rounded down if there's a decimal
-        const float mainGemPrice = 2000;
+        const float mainGemPrice = 200;
         double baseCashAmount = highestMined * 0.5;
 
         for (int i = 0; i != gemCashPurchasePanels.Length; i++)
