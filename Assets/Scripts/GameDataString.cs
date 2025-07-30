@@ -22,8 +22,9 @@ public class GameDataString
     public string superChallengeTimer;
     public string userGems;
     public string gemsEarned;
-    public string currentOresMined;
     public string gemRewardsToCollect;
+
+    public string alltimeLowestDepth;
 
     public string tutorialScreenIndex;
 

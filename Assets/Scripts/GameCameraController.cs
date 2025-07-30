@@ -31,6 +31,7 @@ public class GameCameraController : MonoBehaviour
     private float targetOrthographicSize;
     public float cameraShake;
     public float shakeSpeed = 20f;
+    public float verticalAdjustment;
 
     private Vector3 positionVelocity;
     private float zoomVelocity;
@@ -45,21 +46,6 @@ public class GameCameraController : MonoBehaviour
 
     [Header("References")]
     private Camera mainCamera;
-
-    /*private void OnDrawGizmos()
-    {
-        Gizmos.color = Color.green;
-
-        Vector3 topLeft     = new Vector3(cameraBounds.xMin, cameraBounds.yMax, 0);
-        Vector3 topRight    = new Vector3(cameraBounds.xMax, cameraBounds.yMax, 0);
-        Vector3 bottomRight = new Vector3(cameraBounds.xMax, cameraBounds.yMin, 0);
-        Vector3 bottomLeft  = new Vector3(cameraBounds.xMin, cameraBounds.yMin, 0);
-
-        Gizmos.DrawLine(topLeft, topRight);
-        Gizmos.DrawLine(topRight, bottomRight);
-        Gizmos.DrawLine(bottomRight, bottomLeft);
-        Gizmos.DrawLine(bottomLeft, topLeft);
-    }*/
 
     void Awake()
     {
@@ -91,9 +77,14 @@ public class GameCameraController : MonoBehaviour
             return;
         }
 
+        if (LavaManager.Instance.roundActive)
+        {
+            verticalAdjustment = 3;
+        }
+
         // Make the drone be in the lower half of the screen by adding to the cameras y pos.
         // This makes it easier to tap the drone, players finger doesn't need to reach as far
-        targetPosition = new Vector3(0, droneToFollow.position.y + 3, targetZPos);
+        targetPosition = new Vector3(0, droneToFollow.position.y + verticalAdjustment, targetZPos);
 
         // Clamp the target position and size before applying them.
         targetOrthographicSize = Mathf.Clamp(targetOrthographicSize, zoomOutMin, zoomOutMax);
@@ -113,8 +104,8 @@ public class GameCameraController : MonoBehaviour
             return;
         }
 
-            // remap cameraShake ∈ [0.6, 2) → t ∈ [1, 0]
-            float t = Mathf.InverseLerp(2f, 0.6f, cameraShake);
+        // remap cameraShake ∈ [0.6, 2) → t ∈ [1, 0]
+        float t = Mathf.InverseLerp(2f, 0.6f, cameraShake);
         // compute current shake amplitude
         float shakeAmt = Mathf.Lerp(0f, 0.5f, t);
         // add a small, fast noise offset

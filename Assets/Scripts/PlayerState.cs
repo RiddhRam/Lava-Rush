@@ -37,7 +37,6 @@ public class PlayerState : MonoBehaviour, IDataPersistence
     // Use this to verify the amount of money to add or subtract across verifications
     [SerializeField] private BigInteger savedAmountSubtract;
     private BigInteger userXP;
-    private BigInteger blocksMined;
     public BigInteger materialsSold;
     private BigInteger moneyEarned;
     private BigInteger userGems;
@@ -65,6 +64,10 @@ public class PlayerState : MonoBehaviour, IDataPersistence
 
     public bool loaded = false;
     bool specialGameMode = false;
+
+    // Can't constantly be saving the game when an ore is mined so only call it once in a while
+    int miningCount = 0;
+    const int miningSaveInterval = 200;
 
     void Awake()
     {
@@ -106,12 +109,21 @@ public class PlayerState : MonoBehaviour, IDataPersistence
 
         UpdateCashDisplays();
 
+        if (fromMining)
+        {
+            miningCount++;
+            if (miningCount < miningSaveInterval)
+            {
+                return;
+            }
+            miningCount = 0;
+        }
+
         DataPersistenceManager.Instance.SaveGame();
     }
 
     public void AddGems(long gemsToAdd)
     {
-
         userGems += gemsToAdd;
         gemsEarned += gemsToAdd;
 
@@ -283,20 +295,12 @@ public class PlayerState : MonoBehaviour, IDataPersistence
 
     public void NewBlockMined(int oresMined, int amount)
     {
-        int userLevel = (int)GetUserLevel();
         // Gain 1 xp for mining a block, but gain 4 additional for mining an ore
         // Total 5 xp for mining an ore
         userXP += 4 * oresMined + amount;
         supplyCrateDelegator.ChangeProgressToNextCrate(amount);
 
         UpdateXPDisplays();
-
-        blocksMined += amount;
-    }
-
-    public void NewMaterialsSold(int amount)
-    {
-        materialsSold++;
     }
 
     private void UpdateSubtractedAmount(GameObject objectBeingPurchased)
@@ -453,7 +457,6 @@ public class PlayerState : MonoBehaviour, IDataPersistence
 
         this.userCash = BigInteger.Parse(data.userCash);
         this.userXP = BigInteger.Parse(data.userXP);
-        this.blocksMined = BigInteger.Parse(data.blocksMined);
         this.materialsSold = BigInteger.Parse(data.materialsSold);
         this.moneyEarned = BigInteger.Parse(data.moneyEarned);
         this.vehiclesOwned = data.vehiclesOwned;
@@ -476,7 +479,6 @@ public class PlayerState : MonoBehaviour, IDataPersistence
     {
         data.userCash = this.userCash.ToString();
         data.userXP = this.userXP.ToString();
-        data.blocksMined = this.blocksMined.ToString();
         data.materialsSold = this.materialsSold.ToString();
         data.moneyEarned = this.moneyEarned.ToString();
         data.vehiclesOwned = this.vehiclesOwned;
@@ -502,11 +504,6 @@ public class PlayerState : MonoBehaviour, IDataPersistence
         float percentageToNextLevel = (float)((double)remainingXP / (baseXP + currentLevel * increment));
 
         return currentLevel + percentageToNextLevel;
-    }
-
-    public BigInteger GetBlocksMined()
-    {
-        return blocksMined;
     }
 
     public BigInteger GetUserGems()

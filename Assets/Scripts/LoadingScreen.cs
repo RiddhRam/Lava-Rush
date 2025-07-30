@@ -42,8 +42,6 @@ public class LoadingScreen : MonoBehaviour
         Last check: Jul 24 2025
     */
 
-    private float rotationSpeed = 200f; // Speed of buffer rotation in degrees per second
-
     // Update is called once per frame
     void Update()
     {
@@ -54,7 +52,8 @@ public class LoadingScreen : MonoBehaviour
         
         progressBar.value = loadedItems;
         progressBar.maxValue = totalItems;
-        bufferCircle.transform.Rotate(0f, 0f, -rotationSpeed * Time.deltaTime);
+        const float rotationSpeed = -200f; // Speed of buffer rotation in degrees per second
+        bufferCircle.transform.Rotate(0f, 0f, rotationSpeed * Time.deltaTime);
 
         if (loadedItems < totalItems)
         {

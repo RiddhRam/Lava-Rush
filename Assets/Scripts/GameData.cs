@@ -28,9 +28,9 @@ public class GameData
     public int superChallengeTimer;
     public string userGems;
     public string gemsEarned;
-    // Current blocks mined, not ores
-    public int currentOresMined;
     public long gemRewardsToCollect;
+
+    public int alltimeLowestDepth;
 
     public int tutorialScreenIndex;
 
@@ -71,8 +71,10 @@ public class GameData
         this.superChallengeTimer = 1200;
         this.userGems = "0";
         this.gemsEarned = "0";
-        this.currentOresMined = 0;
         this.gemRewardsToCollect = 0;
+
+        this.alltimeLowestDepth = 0;
+
         this.tutorialScreenIndex = 0;
 
         this.cratesAvailable = 0;

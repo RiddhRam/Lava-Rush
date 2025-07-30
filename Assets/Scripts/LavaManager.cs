@@ -1,5 +1,7 @@
 using UnityEngine;
 using System.Collections;
+using TMPro;
+using UnityEngine.SceneManagement;
 
 public class LavaManager : MonoBehaviour
 {
@@ -25,16 +27,38 @@ public class LavaManager : MonoBehaviour
     public float throbDuration = 1f;
     public Transform driedMagma;
 
+    [Header("UI")]
+    public GameObject gameOverScreen;
+    public TextMeshProUGUI cashEarnedText;
+    public TextMeshProUGUI lowestDepthText;
+    public GameObject homeButton;
+    public GameObject bufferCircle;
 
     const int halfHeight = 60;
+    private float lavaOriginalY;
+
+    public bool roundActive = false;
+
+    private Coroutine adjustCameraHeight;
 
     void Awake()
     {
+        lavaOriginalY = transform.position.y;
+
+        Time.fixedDeltaTime = 0.01f;
+
+        StartRun();
+
         StartCoroutine(ThrobColours(lava, Color.white, new(0.8f, 0.8f, 0.8f)));
     }
 
     void FixedUpdate()
     {
+        if (!roundActive)
+        {
+            return;
+        }
+
         float playerY = PlayerMovement.Instance.transform.position.y;
 
         // Lava is 120 units tall
@@ -67,7 +91,93 @@ public class LavaManager : MonoBehaviour
             return;
         }
 
-        Debug.Log("GAME OVER!!!");
+        EndCurrentRun();
+    }
+
+    public void StartRun()
+    {
+        // Reset positions
+        transform.position = new(0, lavaOriginalY, 0);
+        Transform playerTransform = PlayerMovement.Instance.transform;
+        playerTransform.SetPositionAndRotation(new(0, 1.4f, 0), Quaternion.Euler(0, 0, 180));
+
+        roundActive = true;
+        JoystickMovement.Instance.disableControls = false;
+
+        if (adjustCameraHeight != null)
+        {
+            StopCoroutine(adjustCameraHeight);
+        }
+        adjustCameraHeight = StartCoroutine(AdjustCameraHeight(3));
+    }
+
+    public void RestartRun()
+    {
+        StartRun();
+
+        // Reload scene, easier than resetting
+        homeButton.SetActive(false);
+        StartCoroutine(SpinBufferCircle());
+        bufferCircle.SetActive(true);
+
+        SceneManager.LoadSceneAsync("Singleplayer");
+    }
+
+    public void EndCurrentRun()
+    {
+        roundActive = false;
+        JoystickMovement.Instance.disableControls = true;
+
+        StartCoroutine(ShowGameOverScreen());
+    }
+
+    private IEnumerator ShowGameOverScreen()
+    {
+        // Make lava the center of the screen
+        if (adjustCameraHeight != null)
+        {
+            StopCoroutine(adjustCameraHeight);
+        }
+        adjustCameraHeight = StartCoroutine(AdjustCameraHeight(65));
+
+        yield return adjustCameraHeight;
+
+        cashEarnedText.text = MineRenderer.Instance.currentMineValueText.text;
+        lowestDepthText.text = PlayerMovement.Instance.lowestDepthText.text;
+
+        UIDelegation.Instance.HideAll();
+        UIDelegation.Instance.RevealElement(gameOverScreen);
+    }
+
+    private IEnumerator SpinBufferCircle()
+    {
+        const float rotationSpeed = -200f; // Speed of buffer rotation in degrees per second
+
+        while (true)
+        {
+            bufferCircle.transform.Rotate(0f, 0f, -rotationSpeed * Time.deltaTime);
+            yield return null;
+        }
+    }
+
+    private IEnumerator AdjustCameraHeight(float newHeight)
+    {
+        float duration = 1.5f;
+        float elapsed = 0f;
+        float startHeight = GameCameraController.Instance.verticalAdjustment;
+
+        while (elapsed < duration)
+        {
+            elapsed += Time.deltaTime;
+            float t = elapsed / duration;
+            // ease in/out with SmoothStep
+            float easedT = Mathf.SmoothStep(0f, 1f, t);
+            GameCameraController.Instance.verticalAdjustment =
+                Mathf.Lerp(startHeight, newHeight, easedT);
+            yield return null;
+        }
+
+        GameCameraController.Instance.verticalAdjustment = newHeight;
     }
 
     private IEnumerator ThrobColours(SpriteRenderer image, Color startColour, Color endColor)

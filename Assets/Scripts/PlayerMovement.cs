@@ -79,6 +79,7 @@ public class PlayerMovement : MonoBehaviour
         {
             lowestDepthText.text = FormatPositionY(-currentDepth);
             lowestDepth = currentDepth;
+            MineRenderer.Instance.UpdateLowestDepth(lowestDepth);
         }
 
         // Make sure vehicle is trying to move
@@ -173,7 +174,12 @@ public class PlayerMovement : MonoBehaviour
     {
         return playerSpeed;
     }
-    
+
+    public int GetLowestDepth()
+    {
+        return lowestDepth;
+    }
+
     public DrillerController GetDrillerController()
     {
         return drillerController;
@@ -198,4 +204,5 @@ public class PlayerMovement : MonoBehaviour
 
         return positionY + " M";
     }
+
 }

@@ -95,7 +95,7 @@ public class UIDelegation : MonoBehaviour
         GameCameraController.Instance.ToggleMovement(false);
         AnalyticsDelegator.Instance.OpenUIPanel(element.name);
 
-        if (!element.name.Contains("Refinery"))
+        if (!element.name.Contains("Game Over"))
         {
             ToggleBackgroundDarkness(true);
         }

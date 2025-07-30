@@ -21,6 +21,7 @@ public class JoystickMovement : MonoBehaviour
     public GameObject joystick;
     public GameObject joystickBG;
     public Vector2 joystickVec;
+    public bool disableControls;
     private Vector2 joystickTouchPos;
     private Vector2 joystickOriginalPos;
     private float joystickRadius;
@@ -33,7 +34,7 @@ public class JoystickMovement : MonoBehaviour
     }
 
     public void PointerDown() {
-        if (Input.touchCount >= 2) {
+        if (Input.touchCount >= 2 || disableControls) {
             // User is zooming so reset the joystick
             PointerUp();
             return;
@@ -51,9 +52,7 @@ public class JoystickMovement : MonoBehaviour
 
     public void Drag(BaseEventData baseEventData)
     {
-
-        if (Input.touchCount >= 2)
-        {
+        if (Input.touchCount >= 2 || disableControls) {
             // User is zooming so reset the joystick
             PointerUp();
             return;

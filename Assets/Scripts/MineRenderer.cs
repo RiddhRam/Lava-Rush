@@ -60,6 +60,8 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
     public Dictionary<int, Tilemap> tilemaps = new();
     readonly List<int> tilemapsNeeded = new List<int>();
 
+    private int alltimeLowestDepth;
+
     private const string cashTileName = "Cash Tile";
     const int cashPrice = 10;
 
@@ -119,7 +121,7 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
     string childName;
     private bool cloudLoading = false;
     // Actually current blocks mined, not ores. And its lifetime ores, not the current run
-    public int currentOresMined = 0;
+    public System.Numerics.BigInteger blocksMined = 0;
     public System.Numerics.BigInteger currentMineValue = 0;
     public int minVeinRadius;
     public int maxVeinRadius;
@@ -248,24 +250,12 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
     // Called when game first loads, and the RefineryController calls this when it's battery reaches 0
     public void InitializeMine()
     {
-
         // If mineInitialization == 1 then the user already saw the first few blocks before they left the game
         // Don't make a new seed, just use the last one
         if (mineInitialization < 2)
         {
             // My birthday: Dec 8
             System.DateTime epoch = new System.DateTime(2024, 12, 8, 0, 0, 0, System.DateTimeKind.Utc);
-
-            // If this is the first drone, use this specific seed, so there's a smooth start
-            /*if (!RefineryUpgradePad.Instance.BoughtTenUpgrades())
-            {
-                // Limestone close to the surface
-                seed = ;
-            }
-            else
-            {
-                seed = (int)(System.DateTime.UtcNow - epoch).TotalSeconds;
-            }*/
 
             seed = (int)(System.DateTime.UtcNow - epoch).TotalSeconds;
 
@@ -277,26 +267,6 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
         unplacedTilemapsTileValueDictionary.Clear();
         destroyedTilemapsTileValues.Clear();
         revealedTilemapsTileValues.Clear();
-
-        /*for (int i = 0; i != oresCount.Length; i++)
-        {
-            oresCount[i] = 0;
-        }*/
-
-        // Change limit to 5 to create first 4 rows
-        // Change limit to totalRows + 1 to create entire map
-        for (int i = 1; i != 5; i++)
-        {
-            CreateTiles(i);
-        }
-
-        // Uncomment this too to log the quantity of each ores, copy pastable into excel
-        /*string output = oresCount[0].ToString();
-        for (int i = 1; i != oresCount.Length; i++)
-        {
-            output += "\n" + oresCount[i].ToString();
-        }
-        Debug.Log(output);*/
 
         // Reveal the entry blocks, by calling destroy the tiles above the first few surface blocks
         // Even though there's no tiles here, it uses to vision radius to reveal other tiles around it
@@ -317,7 +287,10 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
             return;
         }
 
-        highestRow = chunkRow;
+        if (chunkRow > highestRow)
+        {
+            highestRow = chunkRow;
+        }
 
         // Generate new tilemap
         string tileMapName = GetTilemapObject().name;
@@ -570,7 +543,6 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
 
     public void DestroyTiles(List<Vector2Int> tilesToDestroy, bool loading, Vector3 vehiclePos = new(), bool playAudio = false)
     {
-
         oresMined = 0;
 
         destroyTilemapsToEdit.Clear();
@@ -673,9 +645,6 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
                 oreMined = false;
             }
 
-            // Actually current blocks mined, not ores
-            currentOresMined++;
-
             if (!oreMined)
             {
                 continue;
@@ -716,15 +685,19 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
         // If not loading
         if (!loading)
         {
+            blocksMined += tilesToDestroy.Count;
             PlayerState.Instance.NewBlockMined(oresMined, tilesToDestroy.Count);
             DailyChallengeDelegator.Instance.MinedOres(quantities);
         }
 
-        // Track cash made so far, we will give it to the player after the run ends
+        // Track cash made so far, and pay the player too
         if (quantities.ContainsKey(cashTileName))
         {
             currentMineValue += quantities[cashTileName] * cashPrice;
             currentMineValueText.text = PlayerState.Instance.FormatPrice(currentMineValue);
+
+            // Reward player and update stats
+            PlayerState.Instance.AddCash(quantities[cashTileName] * cashPrice, true);
         }
         
         quantities.Clear();
@@ -890,8 +863,8 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
         // MINE IS INITIALIZED IN REFINERY CONTROLLER
         bool currentCloudLoadState = cloudLoading;
 
-        this.currentOresMined = data.currentOresMined;
-
+        this.blocksMined = System.Numerics.BigInteger.Parse(data.blocksMined);
+        this.alltimeLowestDepth = data.alltimeLowestDepth;
 
         // Initialize everything else
         DailyChallengeDelegator.Instance.Initialize();
@@ -924,7 +897,8 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
             return;
         }
 
-        data.currentOresMined = this.currentOresMined;
+        data.blocksMined = this.blocksMined.ToString();
+        data.alltimeLowestDepth = this.alltimeLowestDepth;
     }
 
     // Get the tilemap's index number
@@ -1022,6 +996,14 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
             }
         }
         alreadyBeingReturned = false;
+    }
+
+    public void UpdateLowestDepth(int newDepth)
+    {
+        if (newDepth < alltimeLowestDepth)
+        {
+            alltimeLowestDepth = newDepth;
+        }
     }
 
     public void SetVisionRadius(int newRadius) {
