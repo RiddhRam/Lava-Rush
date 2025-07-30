@@ -17,8 +17,12 @@ public class MenuManager : MonoBehaviour
         }
     }
 
+    [Header("Gameplay Start")]
     public CanvasGroup menuCanvasGroup;
     public GameObject importantRoundInfoPanel;
+
+    [Header("Menu UI")]
+    
 
     public bool gameStarted = false;
 
@@ -53,5 +57,7 @@ public class MenuManager : MonoBehaviour
         UIDelegation.Instance.RevealElement(importantRoundInfoPanel);
         LavaManager.Instance.StartRun();
     }
+
+
 
 }

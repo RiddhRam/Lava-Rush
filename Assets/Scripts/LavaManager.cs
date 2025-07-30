@@ -172,7 +172,7 @@ public class LavaManager : MonoBehaviour
             elapsed += Time.deltaTime;
             float t = elapsed / duration;
             // ease in/out with SmoothStep
-            float easedT = Mathf.SmoothStep(0f, 1f, t);
+            float easedT = Mathf.SmoothStep(0f, 1.5f, t);
             GameCameraController.Instance.verticalAdjustment =
                 Mathf.Lerp(startHeight, newHeight, easedT);
             yield return null;

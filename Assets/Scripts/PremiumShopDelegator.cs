@@ -44,18 +44,14 @@ public class PremiumShopDelegator : MonoBehaviour
 
         var productDefinitions = new List<ProductDefinition>
         {
-            new ProductDefinition("gems20k", ProductType.Consumable),
-            new ProductDefinition("gems70k.", ProductType.Consumable),
-            new ProductDefinition("gems160k.", ProductType.Consumable),
-            new ProductDefinition("gems450k.", ProductType.Consumable),
-            new ProductDefinition("crates30", ProductType.Consumable),
-            new ProductDefinition("crates110.", ProductType.Consumable),
-            new ProductDefinition("crates275.", ProductType.Consumable),
-            new ProductDefinition("crates800.", ProductType.Consumable),
-            new ProductDefinition("gems20kcrates90", ProductType.Consumable),
-            new ProductDefinition("gems70kcrates300", ProductType.Consumable),
-            new ProductDefinition("gems160kcrates500", ProductType.Consumable),
-            new ProductDefinition("gems450kcrates1000", ProductType.Consumable),
+            new ProductDefinition("pileOfGems", ProductType.Consumable),
+            new ProductDefinition("bagOfGems", ProductType.Consumable),
+            new ProductDefinition("chestOfGems", ProductType.Consumable),
+            new ProductDefinition("vaultOfGems", ProductType.Consumable),
+            new ProductDefinition("emberBundle", ProductType.Consumable),
+            new ProductDefinition("blazingBundle", ProductType.Consumable),
+            new ProductDefinition("infernoBundle", ProductType.Consumable),
+            new ProductDefinition("lavaBundle", ProductType.Consumable),
         };
 
         productService.FetchProducts(productDefinitions);
@@ -117,16 +113,9 @@ public class PremiumShopDelegator : MonoBehaviour
             {
                 // Grant gem rewards based on the panel's configuration
                 int gemReward = gemIAPPanels[i].gems;
-                if (productId.Contains("crates"))
-                {
-                    supplyCrateDelegator.ChangeCrateCount(gemReward);
-                    Debug.Log("Added " + gemReward + " crates from bundle");
-                }
-                else
-                {
-                    playerState.AddGems(gemReward);
-                    Debug.Log("Added " + gemReward + " gems to player");
-                }
+
+                playerState.AddGems(gemReward);
+                Debug.Log("Added " + gemReward + " gems to player");
 
                 // Log analytics
                 AnalyticsDelegator.Instance.IAPPurchase(productId);
@@ -203,8 +192,19 @@ public class PremiumShopDelegator : MonoBehaviour
         AnalyticsDelegator.Instance.PurchaseCashWithGems((float)gemCashPurchasePanel.cashAmount);
     }
 
-    public void PurchaseGemProduct(string productId)
+    public void PurchaseShopIAP(GameObject iapParent)
     {
+        string productId;
+
+        if (iapParent.TryGetComponent<BundleIAPPanel>(out BundleIAPPanel bundleIAPPanel))
+        {
+            productId = bundleIAPPanel.productId;
+        }
+        else
+        {
+            productId = iapParent.GetComponent<GemIAPPanel>().productId;
+        }
+        
         Debug.Log($"Attempting to purchase: {productId}");
 
         Product product = availableProducts[productId];
