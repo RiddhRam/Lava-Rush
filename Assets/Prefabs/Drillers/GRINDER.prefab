@@ -132,7 +132,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 2.8, y: 2.8}
+  m_Size: {x: 2.5, y: 2.5}
   m_EdgeRadius: 0
 --- !u!1 &2638658903114079042
 GameObject:
@@ -361,11 +361,6 @@ MonoBehaviour:
   profitMultiplier: 0
   drillerIndex: 0
   drillTypeIndex: 0
-  sliderImage: {fileID: 0}
-  slider: {fileID: 0}
-  sliderTransform: {fileID: 0}
-  sliderText: {fileID: 0}
-  initialScale: {x: 0, y: 0, z: 0}
 --- !u!61 &7150747408986875578
 BoxCollider2D:
   m_ObjectHideFlags: 0

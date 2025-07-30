@@ -38,19 +38,6 @@ public class DrillerController : MonoBehaviour
     Vector2 rotatedOffset;
     private int radius;
 
-
-    [Header("Overheat progress bar")]
-    public Image sliderImage;
-    public Slider slider;
-    public RectTransform sliderTransform;
-    public TextMeshProUGUI sliderText;
-    public Vector3 initialScale;
-    static readonly Color hotColor = new(217f / 255f, 0f / 255f, 0f / 255f);
-    static readonly Color coldColor = new(0f / 255f, 235f / 255f, 0f / 255f);
-    static readonly Color mid = new Color(1f, 146f/255f, 0f);
-    static readonly Color pulseColor = new Color(150f / 255f, 0f, 0f, 1f);
-    Color baseColor;
-
     [Header("Cache")]
     // 40 should be more enough for drilling
     private readonly Collider2D[] colliders = new Collider2D[40];
@@ -81,7 +68,6 @@ public class DrillerController : MonoBehaviour
     // Can't use OverlapBoxNonAlloc anymore in Unity 6 and higher
     void FixedUpdate()
     {
-
         size = boxCollider2D.bounds.size;
 
         // Calculate the corrected offset

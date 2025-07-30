@@ -105,8 +105,9 @@ public class PlayerMovement : MonoBehaviour
         targetAngle = (targetAngle + 360) % 360;
 
         // Smoothly rotate towards the target angle over time (0.3 second)
-        currentAngle = transform.eulerAngles.z;
-        newAngle = Mathf.LerpAngle(currentAngle, targetAngle, 8f * Time.deltaTime); // 8f = sharpness, higher is snappier
+        //currentAngle = transform.eulerAngles.z;
+        //newAngle = Mathf.LerpAngle(currentAngle, targetAngle, 8f * Time.deltaTime); // 8f = sharpness, higher is snappier
+        newAngle = targetAngle;
         
         transform.rotation = Quaternion.Euler(0, 0, newAngle);
 

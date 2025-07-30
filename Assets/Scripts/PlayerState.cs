@@ -58,7 +58,6 @@ public class PlayerState : MonoBehaviour, IDataPersistence
     [Header("Other")]
     private Slider[] xpDisplaysSliders;
     private TextMeshProUGUI[] xpDisplaysText;
-    [SerializeField] private GameObject betaScreen;
 
     string levelString;
 
@@ -440,21 +439,6 @@ public class PlayerState : MonoBehaviour, IDataPersistence
 
     public void LoadData(GameData data)
     {
-        // Only players from the beta will have this (this was one of the defaults, along with GRINDER I)
-        if (data.vehiclesOwned.Contains("STUBBY"))
-        {
-            // Set this so we know when the game restarts
-            PlayerPrefs.SetInt("Beta", 200);
-            DataPersistenceManager.Instance.ResetBetaPlayer();
-            return;
-        }
-
-        // We previously found this was a beta player
-        if (PlayerPrefs.GetInt("Beta") == 200)
-        {
-            betaScreen.SetActive(true);
-        }
-
         this.userCash = BigInteger.Parse(data.userCash);
         this.userXP = BigInteger.Parse(data.userXP);
         this.materialsSold = BigInteger.Parse(data.materialsSold);
@@ -524,15 +508,6 @@ public class PlayerState : MonoBehaviour, IDataPersistence
     public BigInteger GetUserCredits()
     {
         return userCredits;
-    }
-
-    public void CollectBetaReward()
-    {
-        // Cannot be used again
-        PlayerPrefs.SetInt("Beta", 0);
-        AddGems(800_000);
-
-        betaScreen.SetActive(false);
     }
 
     // For development only

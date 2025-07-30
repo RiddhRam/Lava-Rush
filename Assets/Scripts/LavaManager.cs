@@ -45,8 +45,6 @@ public class LavaManager : MonoBehaviour
     {
         lavaOriginalY = transform.position.y;
 
-        Time.fixedDeltaTime = 0.0067f;
-
         StartCoroutine(ThrobColours(lava, Color.white, new(0.8f, 0.8f, 0.8f)));
     }
 
@@ -197,7 +195,8 @@ public class LavaManager : MonoBehaviour
 
     public float GetSpeedModifier()
     {
-        float t = Mathf.Clamp01(-transform.position.y / 3000f);
+        float t = Mathf.Clamp01(-transform.position.y / 6000f);
+        // 3x total boost
         return 1f + Mathf.SmoothStep(0f, 2f, t);
     }
 

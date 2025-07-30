@@ -83,19 +83,6 @@ public class DataPersistenceManager : MonoBehaviour
         this.gameData = new GameData();
     }
 
-    public async void ResetBetaPlayer() {
-        // Reset game
-        NewGame();
-
-        // Recognize as beta player
-        this.gameData.bp = 2;
-
-        DirectlyWriteSave();
-
-        // Restart game
-        SceneManager.LoadScene("Loading Screen");
-    }
-
     public void LoadGame() {
         // If no file, create a new game
         if (this.gameData == null) {
@@ -216,25 +203,6 @@ public class DataPersistenceManager : MonoBehaviour
     public bool CompareGameData(GameData gameData) {
         // true = use new save (cloud save or something else)
         // false = use current save
-        
-        // If player is from the beta and has not collected their reward, don't load data from the cloud
-
-        // Keep the game save with the older stuff. STUBBY was from the beta, so the player will receive a reward
-        // The current save has to go first for this one, otherwise it gets stuck in a loop
-        // If Beta key == 200, then the player already was recognized so just reward them with the current save
-        // If bp == 2, then the player was previously recognized as a beta player
-
-        if (this.gameData.vehiclesOwned.Contains("STUBBY") || this.gameData.bp == 2 || PlayerPrefs.GetInt("Beta") == 200) {
-
-            // Case: Other game data is also from the beta, just like the current one
-            // If the other one has more xp, use that, otherwise use this.
-            if (gameData.bp == 2 && BigInteger.Parse(gameData.userXP) > BigInteger.Parse(this.gameData.userXP)) {
-                this.gameData = gameData;
-                return true;
-            }
-            this.gameData.bp = 2;
-            return false;
-        }
         if (gameData.vehiclesOwned.Contains("STUBBY") || gameData.bp == 2) {
             this.gameData = gameData;
             return true;
