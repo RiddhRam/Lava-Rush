@@ -18,12 +18,15 @@ Material:
   m_DoubleSidedGI: 0
   m_CustomRenderQueue: -1
   stringTagMap: {}
-  disabledShaderPasses:
-  - MOTIONVECTORS
+  disabledShaderPasses: []
   m_LockedProperties: 
   m_SavedProperties:
     serializedVersion: 3
     m_TexEnvs:
+    - _BaseMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
     - unity_Lightmaps:
         m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
@@ -39,15 +42,14 @@ Material:
     m_Ints: []
     m_Floats:
     - _HighlightsSpread: 2.5
-    - _QueueControl: 0
-    - _QueueOffset: 0
-    - _XRMotionVectorsPass: 1
+    - _MovementSpeed: 1.5
+    - _StartTime: 40
     m_Colors:
-    - _BaseColor: {r: 0.8773585, g: 0.1088467, b: 0, a: 1}
+    - _BaseColor: {r: 1, g: 0.4313726, b: 0.09019608, a: 1}
     - _HighlightsColor: {r: 1.498039, g: 0.8458521, b: 0.445172, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
---- !u!114 &2571864716828936152
+--- !u!114 &9030195281903321571
 MonoBehaviour:
   m_ObjectHideFlags: 11
   m_CorrespondingSourceObject: {fileID: 0}
