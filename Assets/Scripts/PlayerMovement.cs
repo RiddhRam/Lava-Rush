@@ -79,7 +79,7 @@ public class PlayerMovement : MonoBehaviour
         {
             lowestDepthText.text = FormatPositionY(-currentDepth);
 
-            MineRenderer.Instance.UpdateLowestDepth(lowestDepth);
+            MineRenderer.Instance.UpdateLowestDepth(currentDepth);
 
             // Reward tracking
             int distanceTraveled = lowestDepth - currentDepth;

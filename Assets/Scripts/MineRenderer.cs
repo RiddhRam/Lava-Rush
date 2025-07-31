@@ -73,6 +73,9 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
 
     [Header("Displays")]
     public TextMeshProUGUI currentMineValueText;
+    public TextMeshProUGUI bestScoreMenuText;
+    public TextMeshProUGUI bestScoreGameText;
+    public Transform bestScoreTransform;
 
     [Header("Cameras")]
     // For culling
@@ -849,6 +852,14 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
 
         this.blocksMined = System.Numerics.BigInteger.Parse(data.blocksMined);
         this.alltimeLowestDepth = data.alltimeLowestDepth;
+
+        // Display highest score
+        bestScoreMenuText.text = PlayerState.Instance.GetLocalizedValue("BEST: {0}M", -alltimeLowestDepth);
+        bestScoreGameText.text = PlayerState.Instance.GetLocalizedValue("BEST: {0}M", -alltimeLowestDepth);
+        if (alltimeLowestDepth < 0)
+        {
+            bestScoreTransform.transform.position = new(0, alltimeLowestDepth, 0);
+        }
 
         // Initialize everything else
         DailyChallengeDelegator.Instance.Initialize();
