@@ -296,7 +296,6 @@ public class PlayerState : MonoBehaviour, IDataPersistence
         // Gain 1 xp for mining a block, but gain 4 additional for mining an ore
         // Total 5 xp for mining an ore
         userXP += 4 * oresMined + amount;
-        supplyCrateDelegator.ChangeProgressToNextCrate(amount);
 
         UpdateXPDisplays();
     }

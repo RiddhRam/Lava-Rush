@@ -160,11 +160,11 @@ public class DailyChallengeDelegator : MonoBehaviour, IDataPersistence
         {
             dailyChallengeAllTimeLowestDepth = -MineRenderer.Instance.GetAllTimeLowestDepth();
             dailyChallengeHighestMined = PlayerState.Instance.GetHighestMined();
+        }
 
-            if (dailyChallengeAllTimeLowestDepth <= 0)
-            {
-                dailyChallengeAllTimeLowestDepth = 10000;
-            }
+        if (dailyChallengeAllTimeLowestDepth <= 0)
+        {
+            dailyChallengeAllTimeLowestDepth = 10000;
         }
 
         // Don't set the last one
@@ -209,7 +209,6 @@ public class DailyChallengeDelegator : MonoBehaviour, IDataPersistence
             else
             {
                 goalAmount = rng.Next((int)(dailyChallengeAllTimeLowestDepth * 1), (int)(dailyChallengeAllTimeLowestDepth * 3));
-
                 goalAmount = Math.Clamp(goalAmount, 0, 1_000_000);
             }
 

@@ -61,7 +61,7 @@ public class UpgradesDelegator : MonoBehaviour, IDataPersistence
 
     // Length: 20
     // Sum: 8,151,000
-    private readonly int[] upgradeCashPrices = {
+    /*private readonly int[] upgradeCashPrices = {
         30000,
         55000,
         96000,
@@ -82,16 +82,34 @@ public class UpgradesDelegator : MonoBehaviour, IDataPersistence
         720000,
         760000,
         800000
+    };*/
+    private readonly int[] upgradeCashPrices = {
+        15000,
+        23000,
+        32000,
+        42000,
+        53000,
+        65000,
+        78000,
+        92000,
+        110000,
+        130000,
+        150000,
+        170000,
+        200000,
+        230000,
+        260000,
+        290000,
+        320000,
+        350000,
+        380000,
+        400000
     };
 
     void Start()
     {
         mineRenderer = MineRenderer.Instance;
         playerVehicle = PlayerMovement.Instance.transform;
-
-        /*powers.Add(new(() => SurveyRadar(), "SURVEY RADAR", "REVEALS NEARBY ORES", 0, upgradeCashPrices, powerIconsWhite[0], false, false, "{0} BLOCKS", 12, 1, () => UpdateRadar()));
-        powers.Add(new(() => ExplosiveCharge(), "EXPLOSIVE CHARGE", "DESTROYS NEARBY ORES", 1, upgradeCashPrices, powerIconsWhite[1], false, false, "{0} BLOCKS", 12, 1, () => UpdateExplosive()));
-        powers.Add(new(() => { }, "INCREASE REWARD", "EARN MORE FROM SUPPLY CRATES", 4, upgradeCashPrices, null, false, true, "{0}X", 0, 0.05f, () => UpdateRewardBoost()));*/
 
         //GameObject explosionEffectGO = Instantiate(explosionEffect, playerVehicle.position, new());
         //explosionController = explosionEffectGO.GetComponent<ExplosionController>();

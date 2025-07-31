@@ -165,7 +165,7 @@ public class LavaManager : MonoBehaviour
 
     private IEnumerator AdjustCameraHeight(float newHeight)
     {
-        float duration = 1.5f;
+        float duration = 2.5f;
         float elapsed = 0f;
         float startHeight = GameCameraController.Instance.verticalAdjustment;
 

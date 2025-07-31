@@ -4,11 +4,24 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.Localization.Settings;
 using UnityEngine.Localization.Tables;
-using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 public class SupplyCrateDelegator : MonoBehaviour, IDataPersistence
 {
+    private static SupplyCrateDelegator _instance;
+    public static SupplyCrateDelegator Instance 
+    {
+        get  
+        {
+            if (_instance == null)
+            {
+                // Try to find an existing one in the scene
+                _instance = FindFirstObjectByType<SupplyCrateDelegator>();
+            }
+            return _instance;
+        }
+    }
+
     [Header("UI")]
     public GameObject openCratePanel;
     public GameObject extractingSuppliesPanel;
@@ -22,9 +35,9 @@ public class SupplyCrateDelegator : MonoBehaviour, IDataPersistence
     public TextMeshProUGUI cashReward;
     public TextMeshProUGUI gemReward;
 
-    public Slider[] blocksNeededBars;
-    public TextMeshProUGUI blocksNeededMiniBarText;
-    public TextMeshProUGUI blocksNeededMainBarText;
+    public Slider[] metersNeededBars;
+    public TextMeshProUGUI metersNeededMiniBarText;
+    public TextMeshProUGUI metersNeededMainBarText;
 
     public GameObject crateNoticeIcon;
 
@@ -37,24 +50,24 @@ public class SupplyCrateDelegator : MonoBehaviour, IDataPersistence
 
     private int cratesAvailable = 1;
     private int progressToNextCrate = 0;
-    private const int blocksNeededToDestroy = 5000;
+    private const int metersNeededToDestroy = 3000;
 
     PlayerState playerState;
 
     private bool disableAds = false;
     private bool adWatchedAlready = false;
 
-    public void UpdateBlocksNeededBars()
+    public void UpdateMetersNeededBars()
     {
-        int blocksLeft = blocksNeededToDestroy - progressToNextCrate;
+        int metersLeft = metersNeededToDestroy - progressToNextCrate;
 
-        for (int i = 0; i != blocksNeededBars.Length; i++)
+        for (int i = 0; i != metersNeededBars.Length; i++)
         {
-            blocksNeededBars[i].value = (float)progressToNextCrate / blocksNeededToDestroy;
+            metersNeededBars[i].value = (float)progressToNextCrate / metersNeededToDestroy;
         }
 
-        blocksNeededMiniBarText.text = blocksLeft.ToString();
-        blocksNeededMainBarText.text = GetLocalizedValue("{0} BLOCKS LEFT", blocksLeft);
+        metersNeededMiniBarText.text = metersLeft.ToString();
+        metersNeededMainBarText.text = GetLocalizedValue("{0}M LEFT", metersLeft);
     }
 
     public void UpdateProgressToNextCrate(int amount) {
@@ -68,8 +81,10 @@ public class SupplyCrateDelegator : MonoBehaviour, IDataPersistence
     }
 
     public void CheckIfEarnedNewCrate() {
-        if (progressToNextCrate < blocksNeededToDestroy) {
-            UpdateBlocksNeededBars();
+        // If we haven't earned a crate yet
+        if (progressToNextCrate < metersNeededToDestroy)
+        {
+            UpdateMetersNeededBars();
             return;
         }
 
@@ -242,9 +257,9 @@ public class SupplyCrateDelegator : MonoBehaviour, IDataPersistence
         this.cratesAvailable = data.cratesAvailable;
         this.progressToNextCrate = data.progressToNextCrate;
 
-        if (progressToNextCrate > blocksNeededToDestroy)
+        if (progressToNextCrate > metersNeededToDestroy)
         {
-            progressToNextCrate = blocksNeededToDestroy;
+            progressToNextCrate = metersNeededToDestroy;
         }
 
         UpdateCrateCount(cratesAvailable);

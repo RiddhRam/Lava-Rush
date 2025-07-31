@@ -18757,7 +18757,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 189687992607421781, guid: 3e0214594aec14f1d92165a785b06ee9, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 200616873353170899, guid: 3e0214594aec14f1d92165a785b06ee9, type: 3}
       propertyPath: m_Layer
@@ -23529,7 +23529,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4627469716431030605, guid: 3e0214594aec14f1d92165a785b06ee9, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4628469353043849470, guid: 3e0214594aec14f1d92165a785b06ee9, type: 3}
       propertyPath: m_AnchorMax.y
@@ -29459,6 +29459,14 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1607356634}
     - target: {fileID: 6168990366809500150, guid: e7a7215a1dd5b44a2baadd8898cf2d7f, type: 3}
+      propertyPath: metersNeededMainBarText
+      value: 
+      objectReference: {fileID: 1378204342}
+    - target: {fileID: 6168990366809500150, guid: e7a7215a1dd5b44a2baadd8898cf2d7f, type: 3}
+      propertyPath: metersNeededMiniBarText
+      value: 
+      objectReference: {fileID: 1468706748}
+    - target: {fileID: 6168990366809500150, guid: e7a7215a1dd5b44a2baadd8898cf2d7f, type: 3}
       propertyPath: crateExtractionProgressBar
       value: 
       objectReference: {fileID: 1946218343}
@@ -29471,6 +29479,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1170403919}
     - target: {fileID: 6168990366809500150, guid: e7a7215a1dd5b44a2baadd8898cf2d7f, type: 3}
+      propertyPath: metersNeededBars.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6168990366809500150, guid: e7a7215a1dd5b44a2baadd8898cf2d7f, type: 3}
       propertyPath: crateExtractionPercentageText
       value: 
       objectReference: {fileID: 1917517345}
@@ -29480,6 +29492,14 @@ PrefabInstance:
       objectReference: {fileID: 1343987192}
     - target: {fileID: 6168990366809500150, guid: e7a7215a1dd5b44a2baadd8898cf2d7f, type: 3}
       propertyPath: 'blocksNeededBars.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2028692983}
+    - target: {fileID: 6168990366809500150, guid: e7a7215a1dd5b44a2baadd8898cf2d7f, type: 3}
+      propertyPath: 'metersNeededBars.Array.data[0]'
+      value: 
+      objectReference: {fileID: 1343987192}
+    - target: {fileID: 6168990366809500150, guid: e7a7215a1dd5b44a2baadd8898cf2d7f, type: 3}
+      propertyPath: 'metersNeededBars.Array.data[1]'
       value: 
       objectReference: {fileID: 2028692983}
     m_RemovedComponents: []

@@ -78,10 +78,15 @@ public class PlayerMovement : MonoBehaviour
         if (currentDepth < lowestDepth)
         {
             lowestDepthText.text = FormatPositionY(-currentDepth);
+
             MineRenderer.Instance.UpdateLowestDepth(lowestDepth);
+
+            // Reward tracking
             int distanceTraveled = lowestDepth - currentDepth;
             DailyChallengeDelegator.Instance.DepthTraveled(distanceTraveled);
+            SupplyCrateDelegator.Instance.ChangeProgressToNextCrate(distanceTraveled);
             DailyChallengeDelegator.Instance.NewDepthReached(-lowestDepth);
+
             lowestDepth = currentDepth;
         }
 
