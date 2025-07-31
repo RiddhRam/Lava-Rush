@@ -156,7 +156,7 @@ public class SupplyCrateDelegator : MonoBehaviour, IDataPersistence
 
         double rawCashReward = minReward + random.NextDouble() * (maxReward - minReward);
         cashRewardAmount = new BigInteger(rawCashReward);
-        gemRewardAmount = random.Next(60, 120);
+        gemRewardAmount = random.Next(6, 12);
 
         if (openAll) {
             cashRewardAmount *= cratesAvailable;

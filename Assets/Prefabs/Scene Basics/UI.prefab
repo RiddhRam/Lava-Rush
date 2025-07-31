@@ -45586,7 +45586,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9172976295201745082, guid: d8438c142188a4299b90f44985d756c0, type: 3}
       propertyPath: gems
-      value: 15000
+      value: 1500
       objectReference: {fileID: 0}
     - target: {fileID: 9172976295201745082, guid: d8438c142188a4299b90f44985d756c0, type: 3}
       propertyPath: price
@@ -45594,7 +45594,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9172976295201745082, guid: d8438c142188a4299b90f44985d756c0, type: 3}
       propertyPath: crates
-      value: 500
+      value: 350
       objectReference: {fileID: 0}
     - target: {fileID: 9172976295201745082, guid: d8438c142188a4299b90f44985d756c0, type: 3}
       propertyPath: productId
@@ -45932,7 +45932,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9172976295201745082, guid: d8438c142188a4299b90f44985d756c0, type: 3}
       propertyPath: gems
-      value: 7000
+      value: 700
       objectReference: {fileID: 0}
     - target: {fileID: 9172976295201745082, guid: d8438c142188a4299b90f44985d756c0, type: 3}
       propertyPath: price
@@ -45940,7 +45940,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9172976295201745082, guid: d8438c142188a4299b90f44985d756c0, type: 3}
       propertyPath: crates
-      value: 300
+      value: 150
       objectReference: {fileID: 0}
     - target: {fileID: 9172976295201745082, guid: d8438c142188a4299b90f44985d756c0, type: 3}
       propertyPath: productId
@@ -46402,7 +46402,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6355105594900968161, guid: a2e08dd8944eb4006956bca63fe94a96, type: 3}
       propertyPath: gemPrice
-      value: 2000
+      value: 200
       objectReference: {fileID: 0}
     - target: {fileID: 7339204823213729252, guid: a2e08dd8944eb4006956bca63fe94a96, type: 3}
       propertyPath: m_Layer
@@ -46930,7 +46930,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9172976295201745082, guid: d8438c142188a4299b90f44985d756c0, type: 3}
       propertyPath: gems
-      value: 2000
+      value: 200
       objectReference: {fileID: 0}
     - target: {fileID: 9172976295201745082, guid: d8438c142188a4299b90f44985d756c0, type: 3}
       propertyPath: price
@@ -46938,7 +46938,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9172976295201745082, guid: d8438c142188a4299b90f44985d756c0, type: 3}
       propertyPath: crates
-      value: 90
+      value: 45
       objectReference: {fileID: 0}
     - target: {fileID: 9172976295201745082, guid: d8438c142188a4299b90f44985d756c0, type: 3}
       propertyPath: productId
@@ -47064,7 +47064,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4637941169223996359, guid: 97dfdc57c5de34e07a85f172432b6a42, type: 3}
       propertyPath: gems
-      value: 15000
+      value: 1500
       objectReference: {fileID: 0}
     - target: {fileID: 4637941169223996359, guid: 97dfdc57c5de34e07a85f172432b6a42, type: 3}
       propertyPath: price
@@ -47588,7 +47588,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4637941169223996359, guid: 97dfdc57c5de34e07a85f172432b6a42, type: 3}
       propertyPath: gems
-      value: 7000
+      value: 700
       objectReference: {fileID: 0}
     - target: {fileID: 4637941169223996359, guid: 97dfdc57c5de34e07a85f172432b6a42, type: 3}
       propertyPath: price
@@ -48274,7 +48274,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4637941169223996359, guid: 97dfdc57c5de34e07a85f172432b6a42, type: 3}
       propertyPath: gems
-      value: 35000
+      value: 3500
       objectReference: {fileID: 0}
     - target: {fileID: 4637941169223996359, guid: 97dfdc57c5de34e07a85f172432b6a42, type: 3}
       propertyPath: price
@@ -48556,7 +48556,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6355105594900968161, guid: a2e08dd8944eb4006956bca63fe94a96, type: 3}
       propertyPath: gemPrice
-      value: 1000
+      value: 100
       objectReference: {fileID: 0}
     - target: {fileID: 7339204823213729252, guid: a2e08dd8944eb4006956bca63fe94a96, type: 3}
       propertyPath: m_Layer
@@ -48952,7 +48952,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4637941169223996359, guid: 97dfdc57c5de34e07a85f172432b6a42, type: 3}
       propertyPath: gems
-      value: 2000
+      value: 200
       objectReference: {fileID: 0}
     - target: {fileID: 4637941169223996359, guid: 97dfdc57c5de34e07a85f172432b6a42, type: 3}
       propertyPath: price
@@ -49427,7 +49427,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6355105594900968161, guid: a2e08dd8944eb4006956bca63fe94a96, type: 3}
       propertyPath: gemPrice
-      value: 5000
+      value: 500
       objectReference: {fileID: 0}
     - target: {fileID: 7339204823213729252, guid: a2e08dd8944eb4006956bca63fe94a96, type: 3}
       propertyPath: m_Layer
@@ -49989,7 +49989,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6355105594900968161, guid: a2e08dd8944eb4006956bca63fe94a96, type: 3}
       propertyPath: gemPrice
-      value: 10000
+      value: 1000
       objectReference: {fileID: 0}
     - target: {fileID: 7339204823213729252, guid: a2e08dd8944eb4006956bca63fe94a96, type: 3}
       propertyPath: m_Layer
@@ -50497,7 +50497,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9172976295201745082, guid: d8438c142188a4299b90f44985d756c0, type: 3}
       propertyPath: gems
-      value: 35000
+      value: 3500
       objectReference: {fileID: 0}
     - target: {fileID: 9172976295201745082, guid: d8438c142188a4299b90f44985d756c0, type: 3}
       propertyPath: price
@@ -50505,7 +50505,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9172976295201745082, guid: d8438c142188a4299b90f44985d756c0, type: 3}
       propertyPath: crates
-      value: 1000
+      value: 800
       objectReference: {fileID: 0}
     - target: {fileID: 9172976295201745082, guid: d8438c142188a4299b90f44985d756c0, type: 3}
       propertyPath: productId
