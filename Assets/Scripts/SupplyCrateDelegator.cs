@@ -9,14 +9,13 @@ using UnityEngine.UI;
 
 public class SupplyCrateDelegator : MonoBehaviour, IDataPersistence
 {
-    
+    [Header("UI")]
     public GameObject openCratePanel;
     public GameObject extractingSuppliesPanel;
     public GameObject collectRewardPanel;
     public GameObject doubleRewardsButtons;
 
     public TextMeshProUGUI[] crateDisplays;
-    public PlayerState playerState;
     public Slider crateExtractionProgressBar;
     public TextMeshProUGUI crateExtractionPercentageText;
 
@@ -27,28 +26,31 @@ public class SupplyCrateDelegator : MonoBehaviour, IDataPersistence
     public TextMeshProUGUI blocksNeededMiniBarText;
     public TextMeshProUGUI blocksNeededMainBarText;
 
+    public GameObject crateNoticeIcon;
+
+    [Header("Audio")]
     public AudioClip crateUnlockSoundEffect;
     public AudioSource UISoundEffects;
 
     private BigInteger cashRewardAmount;
     private BigInteger gemRewardAmount;
 
-    public Image supplyCrateButtonIcon;
-    public GameObject crateNoticeIcon;
-
-    public bool disableAds = false;
-
     private int cratesAvailable = 1;
     private int progressToNextCrate = 0;
     private const int blocksNeededToDestroy = 5000;
 
-    public bool adWatchedAlready = false;
+    PlayerState playerState;
 
-    public void UpdateBlocksNeededBars() {
+    private bool disableAds = false;
+    private bool adWatchedAlready = false;
+
+    public void UpdateBlocksNeededBars()
+    {
         int blocksLeft = blocksNeededToDestroy - progressToNextCrate;
 
-        for (int i = 0; i != blocksNeededBars.Length; i++) {
-            blocksNeededBars[i].value = (float) progressToNextCrate / blocksNeededToDestroy;
+        for (int i = 0; i != blocksNeededBars.Length; i++)
+        {
+            blocksNeededBars[i].value = (float)progressToNextCrate / blocksNeededToDestroy;
         }
 
         blocksNeededMiniBarText.text = blocksLeft.ToString();
@@ -209,17 +211,17 @@ public class SupplyCrateDelegator : MonoBehaviour, IDataPersistence
         if (!disableAds) {
             doubleRewardsButtons.SetActive(false);
         }
-        
     }
-
+    
     private string GetLocalizedValue(string key, params object[] args)
     {
         var table = LocalizationSettings.StringDatabase.GetTable("UI Tables");
 
-        StringTableEntry entry = table.GetEntry(key);;
+        StringTableEntry entry = table.GetEntry(key); ;
 
         // If no translation, just return the key
-        if (entry == null) {
+        if (entry == null)
+        {
             return string.Format(key, args);
         }
 
@@ -233,10 +235,9 @@ public class SupplyCrateDelegator : MonoBehaviour, IDataPersistence
     
     public void LoadData(GameData data)
     {
+        playerState = PlayerState.Instance;
 
-        if (SceneManager.GetActiveScene().name.ToLower().Contains("co-op")) {
-            disableAds = true;
-        }
+        disableAds = true;
         
         this.cratesAvailable = data.cratesAvailable;
         this.progressToNextCrate = data.progressToNextCrate;

@@ -435,7 +435,8 @@ public class DailyChallengeDelegator : MonoBehaviour, IDataPersistence
             }
         }
 
-        if (superChallengeTimer < superChallengeStartTimer)
+        // If challenge timer is running, and the reward was not collected yet
+        if (superChallengeTimer < superChallengeStartTimer && !challengeCollection[0])
         {
             StartCoroutine(CountdownSuperChallengeTimer(superChallengeTimer));
         }

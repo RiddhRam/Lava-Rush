@@ -99,7 +99,7 @@ public class AdDelegator : MonoBehaviour, IDataPersistence
         });
     }
 
-    void FixedUpdate() {
+    /*void FixedUpdate() {
 
         // ADMOB DISABLE
         // If no internet
@@ -128,8 +128,7 @@ public class AdDelegator : MonoBehaviour, IDataPersistence
         if (!disableAds) {
             FillEmptyAdSlots();
         }
-    
-    }
+    }*/
 
     // Choose the right ad unit before doing anything with ads
     private void SetAdUnitId()
@@ -478,7 +477,7 @@ public class AdDelegator : MonoBehaviour, IDataPersistence
     }
 
     // Flip between showing ad buttons and Ad Opt Out text, or internet error depending on internet reachability
-    private void ToggleDisplay() {
+    /*private void ToggleDisplay() {
         // Enable
         if (internetReachable && !displayStatus) {
             signupNoWifi.SetActive(false);
@@ -531,7 +530,7 @@ public class AdDelegator : MonoBehaviour, IDataPersistence
         lobbyRewardTimer = 0;
 
         displayStatus = false;
-    }
+    }*/
 
     private void RewardBoost(int? totalTime = 300) {
 

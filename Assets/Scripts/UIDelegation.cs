@@ -85,7 +85,14 @@ public class UIDelegation : MonoBehaviour
                 StartCoroutine(uiButton.ResetScale());
             }
 
+            // Don't show round details while in menu
             if (primaryElements[i].name.Contains("Important Info") && !MenuManager.Instance.gameStarted)
+            {
+                continue;
+            }
+
+            // Don't show supply crates while game running
+            if (primaryElements[i].name.Contains("Supply Crate") && MenuManager.Instance.gameStarted)
             {
                 continue;
             }
@@ -200,7 +207,6 @@ public class UIDelegation : MonoBehaviour
         }
 
         canvasGroup.gameObject.SetActive(false);
-
 
         // Final values
         if (rt)
