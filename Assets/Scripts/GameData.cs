@@ -23,7 +23,7 @@ public class GameData
     public bool finishedTutorial;
     public bool askedForReview;
     public int lastChallengeDate;
-    public int[] challengeProgress;
+    public double[] challengeProgress;
     public bool[] challengeCollection;
     public int superChallengeTimer;
     public string userGems;
@@ -68,7 +68,7 @@ public class GameData
         this.finishedTutorial = false;
         this.askedForReview = false;
         this.lastChallengeDate = (int) (DateTime.UtcNow.Date - new DateTime(2024, 12, 8, 0, 0, 0, DateTimeKind.Utc)).TotalSeconds;
-        this.challengeProgress = new int[6];
+        this.challengeProgress = new double[6];
         this.challengeCollection = new bool[6];
         this.superChallengeTimer = 1200;
         this.userGems = "0";

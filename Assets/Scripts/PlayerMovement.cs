@@ -45,7 +45,7 @@ public class PlayerMovement : MonoBehaviour
     // Only for recording
     public bool freezeCamera = false;
 
-    int lowestDepth = 10;
+    int lowestDepth = 0;
 
     // Start is called before the first frame update
     void Start()
@@ -78,8 +78,11 @@ public class PlayerMovement : MonoBehaviour
         if (currentDepth < lowestDepth)
         {
             lowestDepthText.text = FormatPositionY(-currentDepth);
-            lowestDepth = currentDepth;
             MineRenderer.Instance.UpdateLowestDepth(lowestDepth);
+            int distanceTraveled = lowestDepth - currentDepth;
+            DailyChallengeDelegator.Instance.DepthTraveled(distanceTraveled);
+            DailyChallengeDelegator.Instance.NewDepthReached(-lowestDepth);
+            lowestDepth = currentDepth;
         }
 
         // Make sure vehicle is trying to move

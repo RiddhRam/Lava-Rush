@@ -221,6 +221,11 @@ public class FileDataHandler
                         int[] deserializedValue = JsonConvert.DeserializeObject<int[]>(strValue);
                         correspondingField.SetValue(tempData, deserializedValue);
                     }
+                    else if (fieldType == typeof(double[]))
+                    {
+                        double[] deserializedValue = JsonConvert.DeserializeObject<double[]>(strValue);
+                        correspondingField.SetValue(tempData, deserializedValue);
+                    }
                     else if (fieldType == typeof(float[]))
                     {
                         float[] deserializedValue = JsonConvert.DeserializeObject<float[]>(strValue);
@@ -467,6 +472,19 @@ public class FileDataHandler
             else if (fieldValue is int[])
             {
                 int[] value = (int[])fieldValue;
+
+                string result = JsonConvert.SerializeObject(value);
+
+                if (useEncryption)
+                {
+                    result = EncryptDecrypt(result, true);
+                }
+
+                jsonBuilder.Append($"  \"{field.Name}\": \"{result}\",\n");
+            }
+            else if (fieldValue is double[])
+            {
+                double[] value = (double[])fieldValue;
 
                 string result = JsonConvert.SerializeObject(value);
 

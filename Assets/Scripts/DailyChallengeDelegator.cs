@@ -32,24 +32,25 @@ public class DailyChallengeDelegator : MonoBehaviour, IDataPersistence
     public TextMeshProUGUI superChallengeStartButtonText;
     public Slider superChallengeSlider;
     public TextMeshProUGUI superChallengeTimerText;
+    public TextMeshProUGUI superChallengeProgressText;
     [Header("Extra")]
     public GameObject challengeNoticeIcon;
     
     // Generating challenges
     // Used to check index
-    private readonly string[] challengeTypes = { "COLLECT ALL DAILY CHALLENGES", "REACH {0}M", "MINE {0} ORES" };
-    // This one is not related to challenge types, just order of challenges display
-    private readonly int[] difficulty = {8, 2, 3, 6, 4, 3};
-    private const int baseGemReward = 3;
+    private readonly string[] challengeTypes = { "COLLECT ALL DAILY CHALLENGES", "REACH {0}M", "COLLECT {0} CASH", "TRAVEL {0}M" };
     // Related to the above challenge types
     // This will be multiplied to determine the goal the player needs to reach, 
     // then multiplied by the difficulty to determine the reward
-    private int[] baseGoalAmount = {5, 250, 90};
+    private readonly int[] baseGoalAmount = {5, 250, 90, 33};
+    // This one is not related to challenge types, just order of challenges display
+    private readonly int[] difficulty = { 8, 2, 3, 6, 4, 3 };
+    private const int baseGemReward = 3;
 
     // Save these
     // Time user generated challenges in seconds, since last period
     private int lastChallengeDate;
-    private int[] challengeProgress = new int[6];
+    private double[] challengeProgress = new double[6];
     private bool[] challengeCollection = new bool[6];
     private readonly int superChallengeStartTimer = 1200;
     public int superChallengeTimer = 1200;
@@ -161,7 +162,7 @@ public class DailyChallengeDelegator : MonoBehaviour, IDataPersistence
 
             // If its a super challenge, it can only be certain challenges
             if (i == 0) {
-                int[] possibleValues = { 2 };
+                int[] possibleValues = { 2, 3 };
                 selectedChallenges[i] = possibleValues[rng.Next(0, possibleValues.Length)];
             }
 
@@ -192,93 +193,156 @@ public class DailyChallengeDelegator : MonoBehaviour, IDataPersistence
         UpdateDisplay();
     }
 
-    public void UpdateDisplay() {
+    public void UpdateDisplay()
+    {
         // Wait for everything to be initialized
         if (challengeTextMeshes[0] == null || initializeCount < minimumInitializeCount)
         {
             return;
         }
 
-        Debug.Log("Display");
-
-        int oreNeededCounter = 0;
         string oreName = "";
 
         bool uncollectedReward = false;
 
-        for (int i = 0; i != selectedChallenges.Length; i++) {
-            if (selectedChallenges[i] == 2) {
-                // For using the required ore to move to next level
-                oreNeededCounter++;
+        for (int i = 0; i != selectedChallenges.Length; i++)
+        {
+            // Clamp
+            if (challengeProgress[i] > challengeValues[i])
+            {
+                challengeProgress[i] = challengeValues[i];
             }
 
-            challengeProgress[i] = Math.Clamp(challengeProgress[i], 0, challengeValues[i]);
-
+            // Update the panel
             challengeTextMeshes[i].text = GetLocalizedValue(challengeTypes[selectedChallenges[i]], challengeValues[i], oreName);
             rewardTextMeshes[i].text = rewardAmounts[i].ToString();
-
             challengeProgressSliders[i].value = (float)challengeProgress[i] / challengeValues[i];
             challengeProgressSlidersText[i].text = challengeProgress[i].ToString();
 
+            // Determine whether to notify player or not
             if (challengeProgress[i] >= challengeValues[i] && !challengeCollection[i])
             {
                 uncollectedReward = true;
             }
 
-            if (challengeProgress[i] != challengeValues[i]) {
-                challengeStatusIcons[i].color = new(255/255, 0, 0);
-            } else {
-                challengeStatusIcons[i].color = new(42/255f, 153/255f, 21/255f);
+            if (challengeProgress[i] != challengeValues[i])
+            {
+                challengeStatusIcons[i].color = new(255 / 255, 0, 0);
+            }
+            else
+            {
+                challengeStatusIcons[i].color = new(42 / 255f, 153 / 255f, 21 / 255f);
             }
         }
 
-        if (uncollectedReward) {
+        if (uncollectedReward)
+        {
             challengeNoticeIcon.SetActive(true);
-        } else {
+        }
+        else
+        {
             challengeNoticeIcon.SetActive(false);
         }
 
-        superChallengeSlider.value = (float) challengeProgress[0] / challengeValues[0];
+        // These are not in the panel, these are in the menu
+        superChallengeSlider.value = (float)challengeProgress[0] / challengeValues[0];
+        superChallengeProgressText.text = challengeProgress[0].ToString();
     }
 
     public void MinedOres(Dictionary<string, int> quantities) {
 
-        int oreNeededCounter = 0;
-        foreach (string key in quantities.Keys) {
-
-            for (int i = 0; i != selectedChallenges.Length; i++) {
-                if (i == 0 && (superChallengeTimer == superChallengeStartTimer || superChallengeTimer == 0)) {
-                    continue;
-                }
-                if (selectedChallenges[i] != 1 && selectedChallenges[i] != 2) {
-                    continue;
-                }
-                if (selectedChallenges[i] == 1) {
-                    challengeProgress[i] += quantities[key];
+        foreach (string key in quantities.Keys)
+        {
+            // Find all challenges which ask for mining ores
+            for (int i = 0; i != selectedChallenges.Length; i++)
+            {
+                // If super challenge index, and super challenge is not active, skip
+                if (i == 0 && (superChallengeTimer == superChallengeStartTimer || superChallengeTimer == 0))
+                {
                     continue;
                 }
 
-                /*if (selectedChallenges[i] == 2 && RefineryUpgradePad.Instance.GetRequiredOreName() == key)
+                // Make sure its the collect cash challenge
+                /*if (selectedChallenges[i] != 1 && selectedChallenges[i] != 2)
+                {
+                    continue;
+                }
+                if (selectedChallenges[i] == 1)
                 {
                     challengeProgress[i] += quantities[key];
-                    oreNeededCounter++;
-                }
-                else if (selectedChallenges[i] == 2)
-                {
-                    oreNeededCounter++;
                 }*/
             }
         }
-
-        UpdateDisplay();
     }
 
-    public void CollectReward(int challengeIndex) {
-        if (challengeProgress[challengeIndex] != challengeValues[challengeIndex]) {
+    public void DepthTraveled(int depthTraveled)
+    {
+        if (depthTraveled < 1)
+        {
             return;
         }
 
-        PlayerState.Instance.AddGems((long) rewardAmounts[challengeIndex]);
+        // Find all challenges which ask for traveling a certain distance
+        for (int i = 0; i != selectedChallenges.Length; i++)
+        {
+            // Make sure its the travel depth challenge
+            if (selectedChallenges[i] != 3)
+            {
+                continue;
+            }
+
+            challengeProgress[i] += depthTraveled;
+        }
+    }
+
+    public void NewDepthReached(int newDepth)
+    {
+        // Find all challenges which ask for reaching a certain depth
+        for (int i = 0; i != selectedChallenges.Length; i++)
+        {
+            // Make sure its the reach depth challenge
+            if (selectedChallenges[i] != 1)
+            {
+                continue;
+            }
+
+            // If new depth is better
+            if (newDepth > challengeProgress[i])
+            {
+                challengeProgress[i] = newDepth;
+            }
+        }
+    }
+
+    public void CollectedCash(double cashEarned)
+    {
+        // Find all challenges which ask for collecting cash
+        for (int i = 0; i != selectedChallenges.Length; i++)
+        {
+            // If super challenge index, and super challenge is not active, skip
+            if (i == 0 && (superChallengeTimer == superChallengeStartTimer || superChallengeTimer == 0))
+            {
+                continue;
+            }
+
+            // Make sure its the collect cash challenge
+            if (selectedChallenges[i] != 2)
+            {
+                continue;
+            }
+
+            challengeProgress[i] += cashEarned;
+        }
+    }
+
+    public void CollectReward(int challengeIndex)
+    {
+        if (challengeProgress[challengeIndex] != challengeValues[challengeIndex])
+        {
+            return;
+        }
+
+        PlayerState.Instance.AddGems((long)rewardAmounts[challengeIndex]);
         DisableChallengeButton(challengeIndex);
         challengeProgress[5]++;
         AnalyticsDelegator.Instance.CollectChallengeReward(selectedChallenges[challengeIndex]);

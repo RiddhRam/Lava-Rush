@@ -6792,6 +6792,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &718527836 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7601332944821651074, guid: 3e0214594aec14f1d92165a785b06ee9, type: 3}
+  m_PrefabInstance: {fileID: 5893465902896828829}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &747137286 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 5217491054775320900, guid: 3e0214594aec14f1d92165a785b06ee9, type: 3}
@@ -17939,6 +17950,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1399797367}
     - target: {fileID: 2979408765284337763, guid: eb98f7397794642eca54e27c7eb53661, type: 3}
+      propertyPath: superChallengeProgressText
+      value: 
+      objectReference: {fileID: 718527836}
+    - target: {fileID: 2979408765284337763, guid: eb98f7397794642eca54e27c7eb53661, type: 3}
       propertyPath: challengeButtons.Array.size
       value: 6
       objectReference: {fileID: 0}
@@ -20488,6 +20503,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 5
       objectReference: {fileID: 0}
+    - target: {fileID: 1847336986699325556, guid: 3e0214594aec14f1d92165a785b06ee9, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Target
+      value: 
+      objectReference: {fileID: 875091222}
     - target: {fileID: 1865899406863879071, guid: 3e0214594aec14f1d92165a785b06ee9, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0

@@ -668,19 +668,20 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
         {
             blocksMined += tilesToDestroy.Count;
             PlayerState.Instance.NewBlockMined(oresMined, tilesToDestroy.Count);
-            DailyChallengeDelegator.Instance.MinedOres(quantities);
         }
 
         // Track cash made so far, and pay the player too
         if (quantities.ContainsKey(cashTileName))
         {
             float currentPrice = GetCashPrice();
+            double cashEarned = quantities[cashTileName] * currentPrice;
 
-            currentMineValue += (System.Numerics.BigInteger)(quantities[cashTileName] * currentPrice);
+            currentMineValue += (System.Numerics.BigInteger) cashEarned;
             currentMineValueText.text = PlayerState.Instance.FormatPrice(currentMineValue);
 
             // Reward player and update stats
-            PlayerState.Instance.AddCash(quantities[cashTileName] * currentPrice, true);
+            PlayerState.Instance.AddCash(cashEarned, true);
+            DailyChallengeDelegator.Instance.CollectedCash(cashEarned);
         }
         
         quantities.Clear();
