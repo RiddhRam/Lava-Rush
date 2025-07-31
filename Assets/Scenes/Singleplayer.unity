@@ -6642,6 +6642,17 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 7835687881839405446, guid: 3e0214594aec14f1d92165a785b06ee9, type: 3}
   m_PrefabInstance: {fileID: 5893465902896828829}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &647092717 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2146572125243857336, guid: 3e0214594aec14f1d92165a785b06ee9, type: 3}
+  m_PrefabInstance: {fileID: 5893465902896828829}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 647092715}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &659432133
 GameObject:
   m_ObjectHideFlags: 0
@@ -6770,6 +6781,17 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 6621355948723104100, guid: 3e0214594aec14f1d92165a785b06ee9, type: 3}
   m_PrefabInstance: {fileID: 5893465902896828829}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &716016732 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6830925588355422824, guid: 3e0214594aec14f1d92165a785b06ee9, type: 3}
+  m_PrefabInstance: {fileID: 5893465902896828829}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 716016731}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &747137286 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 5217491054775320900, guid: 3e0214594aec14f1d92165a785b06ee9, type: 3}
@@ -11406,6 +11428,17 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 7369763915859008467, guid: 3e0214594aec14f1d92165a785b06ee9, type: 3}
   m_PrefabInstance: {fileID: 5893465902896828829}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1399797370 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2017190716506451744, guid: 3e0214594aec14f1d92165a785b06ee9, type: 3}
+  m_PrefabInstance: {fileID: 5893465902896828829}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1399797367}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1415535078 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 4472315100087394464, guid: 3e0214594aec14f1d92165a785b06ee9, type: 3}
@@ -17307,6 +17340,17 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 2596794872603443776, guid: 3e0214594aec14f1d92165a785b06ee9, type: 3}
   m_PrefabInstance: {fileID: 5893465902896828829}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1932869606 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 322012460887544301, guid: 3e0214594aec14f1d92165a785b06ee9, type: 3}
+  m_PrefabInstance: {fileID: 5893465902896828829}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1932869604}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 67db9e8f0e2ae9c40bc1e2b64352a6b4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1945687780 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 1750626344499212120, guid: 3e0214594aec14f1d92165a785b06ee9, type: 3}
@@ -17847,13 +17891,25 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1571751672}
     - target: {fileID: 2979408765284337763, guid: eb98f7397794642eca54e27c7eb53661, type: 3}
+      propertyPath: dailyTimerText
+      value: 
+      objectReference: {fileID: 716016732}
+    - target: {fileID: 2979408765284337763, guid: eb98f7397794642eca54e27c7eb53661, type: 3}
       propertyPath: challengeNoticeIcon
       value: 
       objectReference: {fileID: 5893465902896828831}
     - target: {fileID: 2979408765284337763, guid: eb98f7397794642eca54e27c7eb53661, type: 3}
+      propertyPath: superChallengeSlider
+      value: 
+      objectReference: {fileID: 1932869606}
+    - target: {fileID: 2979408765284337763, guid: eb98f7397794642eca54e27c7eb53661, type: 3}
       propertyPath: superChallengeSliderGO
       value: 
       objectReference: {fileID: 1932869604}
+    - target: {fileID: 2979408765284337763, guid: eb98f7397794642eca54e27c7eb53661, type: 3}
+      propertyPath: superChallengeTimerText
+      value: 
+      objectReference: {fileID: 1399797370}
     - target: {fileID: 2979408765284337763, guid: eb98f7397794642eca54e27c7eb53661, type: 3}
       propertyPath: 'rewardTexts.Array.data[0]'
       value: 
@@ -17890,6 +17946,10 @@ PrefabInstance:
       propertyPath: superChallengeStartButtonGO
       value: 
       objectReference: {fileID: 865414926}
+    - target: {fileID: 2979408765284337763, guid: eb98f7397794642eca54e27c7eb53661, type: 3}
+      propertyPath: superChallengeStartButtonText
+      value: 
+      objectReference: {fileID: 647092717}
     - target: {fileID: 2979408765284337763, guid: eb98f7397794642eca54e27c7eb53661, type: 3}
       propertyPath: 'challengeButtons.Array.data[0]'
       value: 

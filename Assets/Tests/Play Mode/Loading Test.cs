@@ -159,8 +159,7 @@ public class LoadingTest
         // Daily Challenge Delegator
         DailyChallengeDelegator dailyChallengeDelegator = DailyChallengeDelegator.Instance;
 
-        Assert.AreEqual(dailyChallengeDelegator.dailyTimer.name, "Daily Timer");
-        Assert.AreEqual(dailyChallengeDelegator.challengePanel.name, "Daily Challenges Panel");
+        Assert.AreEqual(dailyChallengeDelegator.dailyTimerText.name, "Daily Timer");
 
         int challengeLengths = 6;
         Assert.AreEqual(challengeLengths, dailyChallengeDelegator.challengeButtons.Length);
@@ -171,9 +170,9 @@ public class LoadingTest
         }
 
         Assert.AreEqual(dailyChallengeDelegator.superChallengeStartButtonGO.name, "Start");
-        Assert.AreEqual(dailyChallengeDelegator.superChallengeStartButtonTextGO.name, "START");
-        Assert.AreEqual(dailyChallengeDelegator.superChallengeSliderGO.name, "Super Challenge Progress");
-        Assert.AreEqual(dailyChallengeDelegator.superChallengeTimerTextGO.name, "Super Challenge Timer");
+        Assert.AreEqual(dailyChallengeDelegator.superChallengeStartButtonText.name, "START");
+        Assert.AreEqual(dailyChallengeDelegator.superChallengeSlider.name, "Super Challenge Progress");
+        Assert.AreEqual(dailyChallengeDelegator.superChallengeTimerText.name, "Super Challenge Timer");
 
         Assert.AreEqual(dailyChallengeDelegator.challengeNoticeIcon.name, "Challenge Notice Icon");
         

@@ -24,31 +24,20 @@ public class DailyChallengeDelegator : MonoBehaviour, IDataPersistence
         }
     }
 
-    public GameObject dailyTimer;
-    public GameObject challengePanel;
+    [Header("UI")]
+    public TextMeshProUGUI dailyTimerText;
     public GameObject[] challengeButtons;
+    [Header("Super Challenge Only")]
     public GameObject superChallengeStartButtonGO;
-    public GameObject superChallengeStartButtonTextGO;
-    public GameObject superChallengeSliderGO;
-    public GameObject superChallengeTimerTextGO;
-
-    private System.Random rng;
-    private TextMeshProUGUI dailyTimerText;
-
+    public TextMeshProUGUI superChallengeStartButtonText;
+    public Slider superChallengeSlider;
+    public TextMeshProUGUI superChallengeTimerText;
+    [Header("Extra")]
     public GameObject challengeNoticeIcon;
-    private Image[] challengeStatusIcons = new Image[6];
-    private TextMeshProUGUI[] challengeTextMeshes = new TextMeshProUGUI[6];
-    private TextMeshProUGUI[] rewardTextMeshes = new TextMeshProUGUI[6];
-    private Slider[] challengeProgressSliders = new Slider[6];
-    private TextMeshProUGUI[] challengeProgressSlidersText = new TextMeshProUGUI[6];
-    private Slider superChallengeSlider;
-    private TextMeshProUGUI superChallengeTimerText;
-    private TextMeshProUGUI superChallengeStartButtonText;
-    private DateTime endTime;
-    private TimeSpan timeRemaining;
-    private string timeString;
+    
+    // Generating challenges
     // Used to check index
-    private readonly string[] challengeTypes = {"COLLECT ALL DAILY CHALLENGES", "MINE {0} ORES", "MINE {0} ORES OF {1}"};
+    private readonly string[] challengeTypes = { "COLLECT ALL DAILY CHALLENGES", "REACH {0}M", "MINE {0} ORES" };
     // This one is not related to challenge types, just order of challenges display
     private readonly int[] difficulty = {8, 2, 3, 6, 4, 3};
     private const int baseGemReward = 3;
@@ -56,33 +45,35 @@ public class DailyChallengeDelegator : MonoBehaviour, IDataPersistence
     // This will be multiplied to determine the goal the player needs to reach, 
     // then multiplied by the difficulty to determine the reward
     private int[] baseGoalAmount = {5, 250, 90};
-    // Can be retrieved through seed generation
-    private int[] selectedChallenges = new int[6];
-    private int[] challengeValues = new int[6];
-    private int[] rewardAmounts = new int[6];
-    private readonly List<string> oreNeeded = new();
+
     // Save these
-    // Last time user generated challenges, in seconds since last point (birthday)
+    // Time user generated challenges in seconds, since last period
     private int lastChallengeDate;
     private int[] challengeProgress = new int[6];
     private bool[] challengeCollection = new bool[6];
     private readonly int superChallengeStartTimer = 1200;
     public int superChallengeTimer = 1200;
+    private DateTime endTime;
+    private TimeSpan timeRemaining;
+    private string timeString;
 
     private int initializeCount = 0;
     // initializeCount must be at least this number in order for daily challenges to initialize
     private const int minimumInitializeCount = 2;
 
-    // Listen for language changes
-    private void OnEnable()
-    {
-        // Subscribe to the locale change event
-        LocalizationSettings.SelectedLocaleChanged += OnLocaleChanged;
-    }
+    // Cache
+    private Image[] challengeStatusIcons = new Image[6];
+    private TextMeshProUGUI[] challengeTextMeshes = new TextMeshProUGUI[6];
+    private TextMeshProUGUI[] rewardTextMeshes = new TextMeshProUGUI[6];
+    private Slider[] challengeProgressSliders = new Slider[6];
+    private TextMeshProUGUI[] challengeProgressSlidersText = new TextMeshProUGUI[6];
+    // Can be retrieved through seed generation
+    private int[] selectedChallenges = new int[6];
+    private int[] challengeValues = new int[6];
+    private int[] rewardAmounts = new int[6];
+    private System.Random rng;
 
     void Awake() {
-        dailyTimerText = dailyTimer.GetComponent<TextMeshProUGUI>();
-
         for (int i = 0; i != challengeButtons.Length; i++) {
             challengeStatusIcons[i] = challengeButtons[i].transform.GetChild(0).GetChild(0).GetComponent<Image>();
             challengeTextMeshes[i] = challengeButtons[i].transform.GetChild(0).GetChild(1).GetChild(0).GetComponent<TextMeshProUGUI>();
@@ -90,10 +81,6 @@ public class DailyChallengeDelegator : MonoBehaviour, IDataPersistence
             challengeProgressSliders[i] = challengeButtons[i].transform.GetChild(0).GetChild(1).GetChild(1).GetComponent<Slider>();
             challengeProgressSlidersText[i] = challengeButtons[i].transform.GetChild(0).GetChild(1).GetChild(1).GetChild(2).GetComponent<TextMeshProUGUI>();
         }
-
-        superChallengeSlider = superChallengeSliderGO.GetComponent<Slider>();
-        superChallengeTimerText = superChallengeTimerTextGO.GetComponent<TextMeshProUGUI>();
-        superChallengeStartButtonText = superChallengeStartButtonTextGO.GetComponent<TextMeshProUGUI>();
     }
 
     public void Initialize() {
@@ -104,8 +91,6 @@ public class DailyChallengeDelegator : MonoBehaviour, IDataPersistence
         {
             return;
         }
-
-        Debug.Log("Load");
         
         // Load user's progress for today
         if (lastChallengeDate == TimeSinceBirthday())
@@ -119,7 +104,6 @@ public class DailyChallengeDelegator : MonoBehaviour, IDataPersistence
         }
 
         SetDailyTimer();
-        ScaleAllTiers();
         StartCoroutine(TimerController());
     }
 
@@ -177,7 +161,7 @@ public class DailyChallengeDelegator : MonoBehaviour, IDataPersistence
 
             // If its a super challenge, it can only be certain challenges
             if (i == 0) {
-                int[] possibleValues = { 1, 2 };
+                int[] possibleValues = { 2 };
                 selectedChallenges[i] = possibleValues[rng.Next(0, possibleValues.Length)];
             }
 
@@ -196,11 +180,6 @@ public class DailyChallengeDelegator : MonoBehaviour, IDataPersistence
 
             // Determine reward
             rewardAmounts[i] = difficulty[i] * baseGemReward;
-
-            // This option needs 2 variables
-            if (selectedChallenges[i] == 2 && i != 5) {
-                AddOreBasedOnTier(i);
-            }
         }
 
         // Super challenge has increased rewards and difficulty (higher goal and limited time)
@@ -220,6 +199,8 @@ public class DailyChallengeDelegator : MonoBehaviour, IDataPersistence
             return;
         }
 
+        Debug.Log("Display");
+
         int oreNeededCounter = 0;
         string oreName = "";
 
@@ -227,24 +208,20 @@ public class DailyChallengeDelegator : MonoBehaviour, IDataPersistence
 
         for (int i = 0; i != selectedChallenges.Length; i++) {
             if (selectedChallenges[i] == 2) {
-                // For using random ores (set in AddOreBasedOnTier)
-                //oreName = oreNeeded[oreNeededCounter];
                 // For using the required ore to move to next level
                 oreNeededCounter++;
             }
 
             challengeProgress[i] = Math.Clamp(challengeProgress[i], 0, challengeValues[i]);
 
-            if (challengePanel.activeSelf)
+            challengeTextMeshes[i].text = GetLocalizedValue(challengeTypes[selectedChallenges[i]], challengeValues[i], oreName);
+            rewardTextMeshes[i].text = rewardAmounts[i].ToString();
+
+            challengeProgressSliders[i].value = (float)challengeProgress[i] / challengeValues[i];
+            challengeProgressSlidersText[i].text = challengeProgress[i].ToString();
+
+            if (challengeProgress[i] >= challengeValues[i] && !challengeCollection[i])
             {
-                challengeTextMeshes[i].text = GetLocalizedValue(challengeTypes[selectedChallenges[i]], challengeValues[i], oreName);
-                rewardTextMeshes[i].text = rewardAmounts[i].ToString();
-
-                challengeProgressSliders[i].value = (float) challengeProgress[i] / challengeValues[i];
-                challengeProgressSlidersText[i].text = challengeProgress[i].ToString();
-            }
-
-            if (challengeProgress[i] >= challengeValues[i] && !challengeCollection[i]) {
                 uncollectedReward = true;
             }
 
@@ -319,40 +296,6 @@ public class DailyChallengeDelegator : MonoBehaviour, IDataPersistence
         return (int)(DateTime.UtcNow.Date - new DateTime(2024, 12, 8, 0, 0, 0, DateTimeKind.Utc)).TotalSeconds;
     }
 
-    public void AddOreBasedOnTier(int challengeIndex) {
-        string[] oreList;
-
-        /*if (playerState.GetRecommendedDrillTier() == 1)
-        {
-            oreList = mineRenderer.GetTier1OreNames();
-        }
-        else if (playerState.GetRecommendedDrillTier() == 2)
-        {
-            oreList = mineRenderer.GetTier2OreNames();
-        }
-        else
-        {
-            oreList = mineRenderer.GetTier3OreNames();
-        }*/
-
-        // Always use tier 2 for now
-        oreList = new string[] { "Cash Tile" };
-
-        rng = new System.Random(lastChallengeDate + challengeIndex);
-
-        oreNeeded.Add(oreList[rng.Next(oreList.Length)]);
-    }
- 
-    public void ScaleAllTiers() {
-        oreNeeded.Clear();
-
-        for (int i = 0; i != selectedChallenges.Length; i++) {
-            if (selectedChallenges[i] == 2) {
-                AddOreBasedOnTier(i);
-            } 
-        }
-    }
-
     public void StartSuperChallenge() {
         StartCoroutine(CountdownSuperChallengeTimer(superChallengeStartTimer));
         AnalyticsDelegator.Instance.StartSuperChallenge(selectedChallenges[0]);
@@ -364,8 +307,8 @@ public class DailyChallengeDelegator : MonoBehaviour, IDataPersistence
         int seconds;
 
         superChallengeStartButtonGO.GetComponent<Button>().interactable = false;
-        superChallengeSliderGO.SetActive(true);
-        superChallengeTimerTextGO.SetActive(true);
+        superChallengeSlider.gameObject.SetActive(true);
+        superChallengeTimerText.gameObject.SetActive(true);
 
         // Wait for initialization
         while (initializeCount < minimumInitializeCount)
@@ -384,8 +327,8 @@ public class DailyChallengeDelegator : MonoBehaviour, IDataPersistence
             yield return new WaitForSeconds(1f);
         }
 
-        superChallengeSliderGO.SetActive(false);
-        superChallengeTimerTextGO.SetActive(false);
+        superChallengeSlider.gameObject.SetActive(false);
+        superChallengeTimerText.gameObject.SetActive(false);
         
         if (challengeProgress[0] < challengeValues[0]) {
             challengeProgress[0] = 0;
@@ -442,11 +385,5 @@ public class DailyChallengeDelegator : MonoBehaviour, IDataPersistence
         data.challengeProgress = this.challengeProgress;
         data.challengeCollection = this.challengeCollection;
         data.superChallengeTimer = this.superChallengeTimer;
-    }
-
-    // Method that is called when the locale changes
-    private void OnLocaleChanged(Locale newLocale)
-    {
-        UpdateDisplay();
     }
 }
