@@ -377,11 +377,16 @@ public class UpgradesDelegator : MonoBehaviour, IDataPersistence
 
             upgradeButton.GetChild(0).GetChild(0).gameObject.SetActive(false);
             upgradeButton.GetChild(0).GetChild(1).GetComponent<TextMeshProUGUI>().text = "MAX";
+
+            if (upgradeButton.TryGetComponent<ButtonAffordability>(out ButtonAffordability buttonAffordability)) {
+                Destroy(buttonAffordability);
+            }
         }
         else
         {
             // Update price
             upgradeButton.GetChild(0).GetChild(1).GetComponent<TextMeshProUGUI>().text = PlayerState.Instance.FormatPrice(power.Prices[powerLevel]);
+            upgradeButton.GetComponent<ButtonAffordability>().price = power.Prices[powerLevel];
         }
     }
     

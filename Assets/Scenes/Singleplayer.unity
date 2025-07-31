@@ -17004,6 +17004,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ac617615a8f0e4656aaf5a32fa2f7193, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!1 &1764065540 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2122138784837991817, guid: 3e0214594aec14f1d92165a785b06ee9, type: 3}
+  m_PrefabInstance: {fileID: 5893465902896828829}
+  m_PrefabAsset: {fileID: 0}
 --- !u!114 &1778432573 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 2535970946520581584, guid: 3e0214594aec14f1d92165a785b06ee9, type: 3}
@@ -17671,6 +17676,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 244266721}
     - target: {fileID: 233449230909227957, guid: 17c8fdcaf7ed8457ca284bc97ec59484, type: 3}
+      propertyPath: cashDisplays.Array.size
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 233449230909227957, guid: 17c8fdcaf7ed8457ca284bc97ec59484, type: 3}
       propertyPath: dailyChallengeDelegator
       value: 
       objectReference: {fileID: 875091222}
@@ -17725,7 +17734,7 @@ PrefabInstance:
     - target: {fileID: 233449230909227957, guid: 17c8fdcaf7ed8457ca284bc97ec59484, type: 3}
       propertyPath: 'cashDisplays.Array.data[2]'
       value: 
-      objectReference: {fileID: 101124713}
+      objectReference: {fileID: 1764065540}
     - target: {fileID: 233449230909227957, guid: 17c8fdcaf7ed8457ca284bc97ec59484, type: 3}
       propertyPath: 'cashDisplays.Array.data[3]'
       value: 
@@ -20303,6 +20312,10 @@ PrefabInstance:
       propertyPath: 'm_ActiveFontFeatures.Array.data[0]'
       value: 1801810542
       objectReference: {fileID: 0}
+    - target: {fileID: 1740089314191833459, guid: 3e0214594aec14f1d92165a785b06ee9, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 7309128887152460827}
     - target: {fileID: 1746860683426246361, guid: 3e0214594aec14f1d92165a785b06ee9, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -20851,6 +20864,10 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: -28.5
       objectReference: {fileID: 0}
+    - target: {fileID: 2216973003214912777, guid: 3e0214594aec14f1d92165a785b06ee9, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 7309128887152460827}
     - target: {fileID: 2240717071676869417, guid: 3e0214594aec14f1d92165a785b06ee9, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
@@ -23943,6 +23960,10 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5079681870376382063, guid: 3e0214594aec14f1d92165a785b06ee9, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 7309128887152460827}
     - target: {fileID: 5105450051780676560, guid: 3e0214594aec14f1d92165a785b06ee9, type: 3}
       propertyPath: m_AnchorMax.y
       value: 1
@@ -26884,9 +26905,9 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 0}
     - target: {fileID: 7617968233392269001, guid: 3e0214594aec14f1d92165a785b06ee9, type: 3}
-      propertyPath: m_Material
+      propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: 2100000, guid: dabed674a18e44c9f9dae3aa22a27e99, type: 2}
+      objectReference: {fileID: 21300000, guid: 8846a34d2e38942c282e16953cac985e, type: 3}
     - target: {fileID: 7619502161886637303, guid: 3e0214594aec14f1d92165a785b06ee9, type: 3}
       propertyPath: m_AnchorMax.y
       value: 1

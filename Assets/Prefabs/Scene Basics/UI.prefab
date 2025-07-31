@@ -46064,6 +46064,26 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: -85
       objectReference: {fileID: 0}
+    - target: {fileID: 4416144286408425518, guid: 2821a612e714c435ebf9de2786df0045, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 4416144286408425518, guid: 2821a612e714c435ebf9de2786df0045, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: UpgradePower
+      objectReference: {fileID: 0}
+    - target: {fileID: 4416144286408425518, guid: 2821a612e714c435ebf9de2786df0045, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: UpgradesDelegator, Scripts
+      objectReference: {fileID: 0}
+    - target: {fileID: 4416144286408425518, guid: 2821a612e714c435ebf9de2786df0045, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_StringArgument
+      value: INCREASE PROFIT
+      objectReference: {fileID: 0}
+    - target: {fileID: 4416144286408425518, guid: 2821a612e714c435ebf9de2786df0045, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     - target: {fileID: 6673844350566617738, guid: 2821a612e714c435ebf9de2786df0045, type: 3}
       propertyPath: m_AnchorMax.y
       value: 1
@@ -46201,6 +46221,26 @@ PrefabInstance:
     - target: {fileID: 1673538789637774005, guid: 2821a612e714c435ebf9de2786df0045, type: 3}
       propertyPath: m_AnchoredPosition.y
       value: -85
+      objectReference: {fileID: 0}
+    - target: {fileID: 4416144286408425518, guid: 2821a612e714c435ebf9de2786df0045, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 4416144286408425518, guid: 2821a612e714c435ebf9de2786df0045, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: UpgradePower
+      objectReference: {fileID: 0}
+    - target: {fileID: 4416144286408425518, guid: 2821a612e714c435ebf9de2786df0045, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: UpgradesDelegator, Scripts
+      objectReference: {fileID: 0}
+    - target: {fileID: 4416144286408425518, guid: 2821a612e714c435ebf9de2786df0045, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_StringArgument
+      value: SPEED DURATION
+      objectReference: {fileID: 0}
+    - target: {fileID: 4416144286408425518, guid: 2821a612e714c435ebf9de2786df0045, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
     - target: {fileID: 6673844350566617738, guid: 2821a612e714c435ebf9de2786df0045, type: 3}
       propertyPath: m_AnchorMax.y
@@ -50084,6 +50124,26 @@ PrefabInstance:
     - target: {fileID: 1673538789637774005, guid: 2821a612e714c435ebf9de2786df0045, type: 3}
       propertyPath: m_AnchoredPosition.y
       value: -85
+      objectReference: {fileID: 0}
+    - target: {fileID: 4416144286408425518, guid: 2821a612e714c435ebf9de2786df0045, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 4416144286408425518, guid: 2821a612e714c435ebf9de2786df0045, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: UpgradePower
+      objectReference: {fileID: 0}
+    - target: {fileID: 4416144286408425518, guid: 2821a612e714c435ebf9de2786df0045, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: UpgradesDelegator, Scripts
+      objectReference: {fileID: 0}
+    - target: {fileID: 4416144286408425518, guid: 2821a612e714c435ebf9de2786df0045, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_StringArgument
+      value: SLOW LAVA
+      objectReference: {fileID: 0}
+    - target: {fileID: 4416144286408425518, guid: 2821a612e714c435ebf9de2786df0045, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
     - target: {fileID: 6673844350566617738, guid: 2821a612e714c435ebf9de2786df0045, type: 3}
       propertyPath: m_AnchorMax.y
