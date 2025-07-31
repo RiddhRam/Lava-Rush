@@ -76,6 +76,7 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
     public TextMeshProUGUI bestScoreMenuText;
     public TextMeshProUGUI bestScoreGameText;
     public Transform bestScoreTransform;
+    public GameObject askForReviewScreen;
 
     [Header("Cameras")]
     // For culling
@@ -861,6 +862,11 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
             bestScoreTransform.transform.position = new(0, alltimeLowestDepth, 0);
         }
 
+        if (alltimeLowestDepth <= -5000 && !data.askedForReview)
+        {
+            StartCoroutine(AskForReview());
+        }
+
         // Initialize everything else
         DailyChallengeDelegator.Instance.Initialize();
 
@@ -896,8 +902,24 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
         data.alltimeLowestDepth = this.alltimeLowestDepth;
     }
 
+    private IEnumerator AskForReview()
+    {
+        yield return new WaitUntil(() => LoadingScreen.Instance.loadedItems >= LoadingScreen.Instance.totalItems);
+
+        // Only ask after tutorial
+        if (!TutorialManager.Instance.finishedTutorial)
+        {
+            yield break;
+        }
+
+        DataPersistenceManager.Instance.GetGameDataRef().askedForReview = true;
+        askForReviewScreen.SetActive(true);
+        AnalyticsDelegator.Instance.ContinuedAfterTutorial();
+    }
+
     // Get the tilemap's index number
-    public int CalculateTileMapPos(Vector2Int tilePos) {
+    public int CalculateTileMapPos(Vector2Int tilePos)
+    {
         // Mine is offset by 5, and factor in the grid height too
         // Calculate row and clamp
 

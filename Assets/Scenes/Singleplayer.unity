@@ -14713,6 +14713,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9f400fc1095f44f979c1e167d23b691b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!1 &2075380848 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4224124997795548194, guid: 3e0214594aec14f1d92165a785b06ee9, type: 3}
+  m_PrefabInstance: {fileID: 5893465902896828829}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &2076487414 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 6779584188671012536, guid: 3e0214594aec14f1d92165a785b06ee9, type: 3}
@@ -17969,6 +17974,10 @@ PrefabInstance:
     - target: {fileID: 2051721265030066836, guid: 3e0214594aec14f1d92165a785b06ee9, type: 3}
       propertyPath: m_AnchoredPosition.y
       value: -51.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2056037082210602915, guid: 3e0214594aec14f1d92165a785b06ee9, type: 3}
+      propertyPath: m_fontSizeBase
+      value: 70
       objectReference: {fileID: 0}
     - target: {fileID: 2088560067940487643, guid: 3e0214594aec14f1d92165a785b06ee9, type: 3}
       propertyPath: m_AnchorMax.y
@@ -26476,6 +26485,10 @@ PrefabInstance:
       propertyPath: analyticsDelegator
       value: 
       objectReference: {fileID: 1743240306}
+    - target: {fileID: 5397357773619342391, guid: 2e3dd66bf204b45619262a39fe382750, type: 3}
+      propertyPath: askForReviewScreen
+      value: 
+      objectReference: {fileID: 2075380848}
     - target: {fileID: 5397357773619342391, guid: 2e3dd66bf204b45619262a39fe382750, type: 3}
       propertyPath: refineryController
       value: 
