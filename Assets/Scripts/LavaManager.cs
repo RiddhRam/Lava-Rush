@@ -66,7 +66,7 @@ public class LavaManager : MonoBehaviour
 
         GameCameraController.Instance.cameraShake = throbDuration;
 
-        transform.position -= new Vector3(0f, speed * GetSpeedModifier(), 0f);
+        transform.position -= new Vector3(0f, speed * GetSpeedModifier() * (1 - UpgradesDelegator.Instance.lavaBoost/100), 0f);
 
         const int maxFollowDistance = 40;
         // Cannot trail the player by too far

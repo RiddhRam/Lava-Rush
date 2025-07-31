@@ -693,11 +693,13 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
         // Track cash made so far, and pay the player too
         if (quantities.ContainsKey(cashTileName))
         {
-            currentMineValue += quantities[cashTileName] * cashPrice;
+            float currentPrice = GetCashPrice();
+
+            currentMineValue += (System.Numerics.BigInteger)(quantities[cashTileName] * currentPrice);
             currentMineValueText.text = PlayerState.Instance.FormatPrice(currentMineValue);
 
             // Reward player and update stats
-            PlayerState.Instance.AddCash(quantities[cashTileName] * cashPrice, true);
+            PlayerState.Instance.AddCash(quantities[cashTileName] * currentPrice, true);
         }
         
         quantities.Clear();
@@ -754,7 +756,7 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
     {
         PlayerMovement playerMovement = PlayerMovement.Instance;
 
-        float duration = 1f; // Wait duration
+        float duration = UpgradesDelegator.Instance.speedBoost; // Wait duration
         float t = 0f;
 
         playerMovement.SetSpeed(playerMovement.GetOriginalSpeed() * 1.5f);
@@ -998,6 +1000,11 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
         alreadyBeingReturned = false;
     }
 
+    public float GetCashPrice()
+    {
+        return cashPrice * (1 + UpgradesDelegator.Instance.profitMultiplier/100);
+    }
+
     public void UpdateLowestDepth(int newDepth)
     {
         if (newDepth < alltimeLowestDepth)
@@ -1017,4 +1024,5 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
     public int GetSeed() {
         return seed;
     }
+
 }

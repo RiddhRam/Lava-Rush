@@ -10,6 +10,20 @@ using UnityEngine.UI;
 
 public class UpgradesDelegator : MonoBehaviour, IDataPersistence
 {
+    private static UpgradesDelegator _instance;
+    public static UpgradesDelegator Instance
+    {
+        get
+        {
+            if (_instance == null)
+            {
+                // Try to find an existing one in the scene
+                _instance = FindFirstObjectByType<UpgradesDelegator>();
+            }
+            return _instance;
+        }
+    }
+
     private Transform playerVehicle;
     private MineRenderer mineRenderer;
     [SerializeField] private GameObject explosionEffect;
@@ -31,7 +45,7 @@ public class UpgradesDelegator : MonoBehaviour, IDataPersistence
 
     private List<Powers> powers = new();
 
-    // Upgrades
+    [Header("Upgrades")]
     [SerializeField] private SerializableDictionary<string, int> powerUpgradeLevels;
 
     // Increase Rewards
@@ -364,8 +378,10 @@ public class UpgradesDelegator : MonoBehaviour, IDataPersistence
 
         // Level
         powerPanels[powerIndex].transform.GetChild(2).GetComponent<TextMeshProUGUI>().text = GetLocalizedValue("LEVEL {0}", powerLevel);
-        // Power value
-        powerPanels[powerIndex].transform.GetChild(3).GetComponent<TextMeshProUGUI>().text = GetLocalizedValue(power.MainValueKey, power.Level0Value + power.UpgradeValue * powerLevel);
+        // Upgrade Progress Slider
+        Transform slider = powerPanels[powerIndex].transform.GetChild(3);
+        slider.GetComponent<Slider>().value = (float)powerLevel / power.Prices.Length;
+        slider.GetChild(2).GetComponent<TextMeshProUGUI>().text = GetLocalizedValue(power.MainValueKey, power.Level0Value + power.UpgradeValue * powerLevel);
 
         // Upgrade button
         Transform upgradeButton = powerPanels[powerIndex].transform.GetChild(7);
@@ -417,9 +433,9 @@ public class UpgradesDelegator : MonoBehaviour, IDataPersistence
 
     public void LoadData(GameData data)
     {
-        powers.Add(new(() => { }, "SLOW LAVA", "LAVA MOVES SLOWER", 0, upgradeCashPrices, null, false, true, "{0}%", 0, 0.01f, () => UpdateLavaBoost()));
-        powers.Add(new(() => { }, "INCREASE PROFIT", "EXTRA PROFIT BOOST", 1, upgradeCashPrices, null, false, true, "{0}X", 0, 0.05f, () => UpdateProfitBoost()));
-        powers.Add(new(() => { }, "SPEED DURATION", "SPEED BOOST LASTS LONGER", 2, upgradeCashPrices, null, false, true, "{0}%", 0, 0.01f, () => UpdateSpeedBoost()));
+        powers.Add(new(() => { }, "SLOW LAVA", "LAVA MOVES SLOWER", 0, upgradeCashPrices, false, true, "{0}%", 0, 2.5f, () => UpdateLavaBoost()));
+        powers.Add(new(() => { }, "INCREASE PROFIT", "EXTRA PROFIT BOOST", 1, upgradeCashPrices, false, true, "{0}%", 0, 5f, () => UpdateProfitBoost()));
+        powers.Add(new(() => { }, "SPEED DURATION", "SPEED BOOST LASTS LONGER", 2, upgradeCashPrices, false, true, "{0}s", 1, 0.1f, () => UpdateSpeedBoost()));
 
         this.powerUpgradeLevels = data.powerUpgradeLevels;
 
