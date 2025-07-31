@@ -24,6 +24,8 @@ public class GameDataString
     public string gemsEarned;
     public string gemRewardsToCollect;
 
+    public string powerUpgradeLevels;
+
     public string alltimeLowestDepth;
 
     public string tutorialScreenIndex;

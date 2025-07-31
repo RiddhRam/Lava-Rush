@@ -30,6 +30,8 @@ public class GameData
     public string gemsEarned;
     public long gemRewardsToCollect;
 
+    public SerializableDictionary<string, int> powerUpgradeLevels;
+
     public int alltimeLowestDepth;
 
     public int tutorialScreenIndex;
@@ -72,6 +74,8 @@ public class GameData
         this.userGems = "0";
         this.gemsEarned = "0";
         this.gemRewardsToCollect = 0;
+
+        this.powerUpgradeLevels = new();
 
         this.alltimeLowestDepth = 0;
 

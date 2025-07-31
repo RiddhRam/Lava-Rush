@@ -8,26 +8,15 @@ using UnityEngine.Localization.Tables;
 using UnityEngine.Tilemaps;
 using UnityEngine.UI;
 
-public class UpgradesDelegator : MonoBehaviour
+public class UpgradesDelegator : MonoBehaviour, IDataPersistence
 {
-    [SerializeField] private Transform playerVehicle;
-    [SerializeField] private MineRenderer mineRenderer;
-    [SerializeField] private PlayerState playerState;
+    private Transform playerVehicle;
+    private MineRenderer mineRenderer;
     [SerializeField] private GameObject explosionEffect;
-    [SerializeField] private GameObject teleportPanel;
-    [SerializeField] private Image powerIconImage;
     [SerializeField] private GameObject[] powerPanels;
-
-
-    [SerializeField] private AudioSource powerUpAudioSource;
-    [SerializeField] private AudioClip[] powerUpAudioClips;
-    [SerializeField] private float[] audioVolumes;
 
     [SerializeField] private Material defaultMaterial;
     [SerializeField] private Color surveyRadarColor;
-    [SerializeField] private Sprite[] powerIconsWhite;
-
-    private OreDelegation oreDelegation;
 
     readonly HashSet<Vector2Int> tilesToDestroy = new();
     readonly HashSet<Vector2Int> tilesToReveal = new();
@@ -42,19 +31,19 @@ public class UpgradesDelegator : MonoBehaviour
 
     private List<Powers> powers = new();
 
+    // Upgrades
     [SerializeField] private SerializableDictionary<string, int> powerUpgradeLevels;
+
     // Increase Rewards
     public float crateMultiplier;
-
     // Survey Radar
     public int surveyVisionRadius;
     // Explosive Charge
     public int destroyRadius;
     // Increase Profits
     public float profitMultiplier;
-    // Increase Vision
-    public int visionBoost;
-
+    public float lavaBoost;
+    public float speedBoost;
 
     // Length: 20
     // Sum: 578,800
@@ -83,20 +72,15 @@ public class UpgradesDelegator : MonoBehaviour
 
     void Start()
     {
-        oreDelegation = OreDelegation.Instance;
+        mineRenderer = MineRenderer.Instance;
+        playerVehicle = PlayerMovement.Instance.transform;
 
-        powers.Add(new(() => SurveyRadar(), "SURVEY RADAR", "REVEALS NEARBY ORES", 0, upgradeCashPrices, powerIconsWhite[0], false, false, "{0} BLOCKS", 12, 1, () => UpdateRadar()));
+        /*powers.Add(new(() => SurveyRadar(), "SURVEY RADAR", "REVEALS NEARBY ORES", 0, upgradeCashPrices, powerIconsWhite[0], false, false, "{0} BLOCKS", 12, 1, () => UpdateRadar()));
         powers.Add(new(() => ExplosiveCharge(), "EXPLOSIVE CHARGE", "DESTROYS NEARBY ORES", 1, upgradeCashPrices, powerIconsWhite[1], false, false, "{0} BLOCKS", 12, 1, () => UpdateExplosive()));
-        powers.Add(new(() => { }, "INCREASE REWARD", "EARN MORE FROM SUPPLY CRATES", 4, upgradeCashPrices, null, false, true, "{0}X", 0, 0.05f, () => UpdateRewardBoost()));
-        powers.Add(new(() => { }, "INCREASE PROFIT", "EXTRA PROFIT BOOST", 5, upgradeCashPrices, null, false, true, "{0}X", 0, 0.05f, () => UpdateProfitBoost()));
-        powers.Add(new(() => { }, "INCREASE VISION", "SEE FURTHER WHEN MINING", 6, new int[7] { 2000, 4700, 11000, 26000, 61000, 140000, 340000 }, null, false, true, "{0} BLOCKS", 3, 1, () => UpdateVisionBoost()));
+        powers.Add(new(() => { }, "INCREASE REWARD", "EARN MORE FROM SUPPLY CRATES", 4, upgradeCashPrices, null, false, true, "{0}X", 0, 0.05f, () => UpdateRewardBoost()));*/
 
-        GameObject explosionEffectGO = Instantiate(explosionEffect, playerVehicle.position, new());
-        explosionController = explosionEffectGO.GetComponent<ExplosionController>();
-    }
-
-    public void UsePower() {        
-        
+        //GameObject explosionEffectGO = Instantiate(explosionEffect, playerVehicle.position, new());
+        //explosionController = explosionEffectGO.GetComponent<ExplosionController>();
     }
 
     // Reveal surrounding ores, no rocks, just ores
@@ -119,8 +103,6 @@ public class UpgradesDelegator : MonoBehaviour
         }
 
         mineRenderer.RevealTiles(tilesToReveal);
-        
-        AudioDelegator.Instance.PlayAudio(powerUpAudioSource, powerUpAudioClips[0], audioVolumes[0]);
     }
 
     private void AddTileIfOre(Vector2Int newTileToReveal) {
@@ -272,8 +254,6 @@ public class UpgradesDelegator : MonoBehaviour
 
         tileWorldPositions.Clear();
         tileBasesToDestroy.Clear();
-
-        AudioDelegator.Instance.PlayAudio(powerUpAudioSource, powerUpAudioClips[1], audioVolumes[1]);
     }
 
     private IEnumerator DestroyGroundCollider(GameObject colliderGameObject) {
@@ -315,12 +295,12 @@ public class UpgradesDelegator : MonoBehaviour
 
         int powerLevel = GetPowerLevel(powerName);
 
-        if (!playerState.VerifyEnoughGems(powers[powerIndex].Prices[powerLevel])) {
-            UIDelegation.Instance.ShowError("NOT ENOUGH GEMS!");
+        if (!PlayerState.Instance.VerifyEnoughCash(powers[powerIndex].Prices[powerLevel])) {
+            UIDelegation.Instance.ShowError("NOT ENOUGH CASH!");
             return;
         }
 
-        playerState.SubtractGems(powers[powerIndex].Prices[powerLevel]);
+        PlayerState.Instance.SubtractCash(powers[powerIndex].Prices[powerLevel]);
         powerUpgradeLevels[powerName] = powerLevel + 1;
         SetUpgradePriceAndLevel(powerIndex);
 
@@ -328,36 +308,45 @@ public class UpgradesDelegator : MonoBehaviour
 
         AnalyticsDelegator.Instance.TechLabUpgrade(powerName);
     }
+    /*
+        public void UpdateRadar() {
+            Powers power = powers[0];
+            surveyVisionRadius = (int)(power.Level0Value + power.UpgradeValue * GetPowerLevel(power.Name));
+        }
 
-    public void UpdateRadar() {
-        Powers power = powers[0];
-        surveyVisionRadius = (int)(power.Level0Value + power.UpgradeValue * GetPowerLevel(power.Name));
-    }
+        public void UpdateExplosive() {
+            Powers power = powers[1];
+            destroyRadius = (int)(power.Level0Value + power.UpgradeValue * GetPowerLevel(power.Name));
+        }
+    
 
-    public void UpdateExplosive() {
-        Powers power = powers[1];
-        destroyRadius = (int)(power.Level0Value + power.UpgradeValue * GetPowerLevel(power.Name));
-    }
-
-    public void UpdateRewardBoost() {
+    public void UpdateRewardBoost()
+    {
         Powers power = powers[4];
         crateMultiplier = power.Level0Value + power.UpgradeValue * GetPowerLevel(power.Name);
-    }
+    }*/
 
+    public void UpdateLavaBoost() {
+        Powers power = powers[0];
+        lavaBoost = power.Level0Value + power.UpgradeValue * GetPowerLevel(power.Name);
+    }
+    
     public void UpdateProfitBoost() {
-        Powers power = powers[5];
+        Powers power = powers[1];
         profitMultiplier = power.Level0Value + power.UpgradeValue * GetPowerLevel(power.Name);
     }
 
-    public void UpdateVisionBoost() {
-        Powers power = powers[6];
-        visionBoost = (int)(power.Level0Value + power.UpgradeValue * GetPowerLevel(power.Name));
+    public void UpdateSpeedBoost() {
+        Powers power = powers[2];
+        speedBoost = power.Level0Value + power.UpgradeValue * GetPowerLevel(power.Name);
     }
 
-    public int GetPowerLevel(string powerName) {
+    public int GetPowerLevel(string powerName)
+    {
         int powerLevel = 0;
 
-        if (powerUpgradeLevels.ContainsKey(powerName)) {
+        if (powerUpgradeLevels.ContainsKey(powerName))
+        {
             powerLevel = powerUpgradeLevels[powerName];
         }
 
@@ -368,6 +357,10 @@ public class UpgradesDelegator : MonoBehaviour
         Powers power = powers[powerIndex];
 
         int powerLevel = GetPowerLevel(power.Name);
+
+        // Name and description
+        powerPanels[powerIndex].transform.GetChild(0).GetComponent<TextMeshProUGUI>().text = GetLocalizedValue(power.Name);
+        powerPanels[powerIndex].transform.GetChild(1).GetComponent<TextMeshProUGUI>().text = GetLocalizedValue(power.Description);
 
         // Level
         powerPanels[powerIndex].transform.GetChild(2).GetComponent<TextMeshProUGUI>().text = GetLocalizedValue("LEVEL {0}", powerLevel);
@@ -388,7 +381,7 @@ public class UpgradesDelegator : MonoBehaviour
         else
         {
             // Update price
-            upgradeButton.GetChild(0).GetChild(1).GetComponent<TextMeshProUGUI>().text = playerState.FormatPrice(power.Prices[powerLevel]);
+            upgradeButton.GetChild(0).GetChild(1).GetComponent<TextMeshProUGUI>().text = PlayerState.Instance.FormatPrice(power.Prices[powerLevel]);
         }
     }
     
@@ -408,9 +401,28 @@ public class UpgradesDelegator : MonoBehaviour
         return string.Format(entry.LocalizedValue, args);
     }
 
-    public void UpdateAllPowerPanels() {
-        foreach (var power in powers) {
+    public void UpdateAllPowerPanels()
+    {
+        foreach (var power in powers)
+        {
+            power.UpdatePower();
             SetUpgradePriceAndLevel(power.Index);
         }
+    }
+
+    public void LoadData(GameData data)
+    {
+        powers.Add(new(() => { }, "SLOW LAVA", "LAVA MOVES SLOWER", 0, upgradeCashPrices, null, false, true, "{0}%", 0, 0.01f, () => UpdateLavaBoost()));
+        powers.Add(new(() => { }, "INCREASE PROFIT", "EXTRA PROFIT BOOST", 1, upgradeCashPrices, null, false, true, "{0}X", 0, 0.05f, () => UpdateProfitBoost()));
+        powers.Add(new(() => { }, "SPEED DURATION", "SPEED BOOST LASTS LONGER", 2, upgradeCashPrices, null, false, true, "{0}%", 0, 0.01f, () => UpdateSpeedBoost()));
+
+        this.powerUpgradeLevels = data.powerUpgradeLevels;
+
+        UpdateAllPowerPanels();
+    }
+
+    public void SaveData(ref GameData data)
+    {
+        data.powerUpgradeLevels = this.powerUpgradeLevels;
     }
 }

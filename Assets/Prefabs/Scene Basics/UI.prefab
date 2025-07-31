@@ -8360,18 +8360,6 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-      - m_Target: {fileID: 2957347648782921089}
-        m_TargetAssemblyTypeName: UIDelegation, Assembly-CSharp
-        m_MethodName: RevealAll
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
 --- !u!114 &2356705511247376324
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -9953,8 +9941,8 @@ RectTransform:
   m_Children:
   - {fileID: 5809071689092861920}
   - {fileID: 4266052526027841191}
-  - {fileID: 7625664101225772397}
   - {fileID: 1049235745643763238}
+  - {fileID: 7625664101225772397}
   - {fileID: 1752556871371217062}
   m_Father: {fileID: 5995885103889452158}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -33771,7 +33759,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
   m_AnchoredPosition: {x: 399.5, y: -28.5}
-  m_SizeDelta: {x: 0, y: 103}
+  m_SizeDelta: {x: 58.39, y: 103}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &550198293326265248
 CanvasRenderer:
@@ -40930,7 +40918,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
   m_AnchoredPosition: {x: 325.79, y: -28.5}
-  m_SizeDelta: {x: 0, y: 103}
+  m_SizeDelta: {x: 153.58, y: 103}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &4443122626674252306
 CanvasRenderer:
@@ -44437,7 +44425,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5907061732356393512, guid: 5e57f6b44361d4ddcaa2ba147929961a, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -511
+      value: -759
       objectReference: {fileID: 0}
     - target: {fileID: 5907061732356393512, guid: 5e57f6b44361d4ddcaa2ba147929961a, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -46996,6 +46984,54 @@ PrefabInstance:
       propertyPath: m_Name
       value: Challenges Button
       objectReference: {fileID: 0}
+    - target: {fileID: 5104465348463328378, guid: 5e57f6b44361d4ddcaa2ba147929961a, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5104465348463328378, guid: 5e57f6b44361d4ddcaa2ba147929961a, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5104465348463328378, guid: 5e57f6b44361d4ddcaa2ba147929961a, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Mode
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5104465348463328378, guid: 5e57f6b44361d4ddcaa2ba147929961a, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Target
+      value: 
+      objectReference: {fileID: 2957347648782921089}
+    - target: {fileID: 5104465348463328378, guid: 5e57f6b44361d4ddcaa2ba147929961a, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5104465348463328378, guid: 5e57f6b44361d4ddcaa2ba147929961a, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5104465348463328378, guid: 5e57f6b44361d4ddcaa2ba147929961a, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: UpdateAllPowerPanels
+      objectReference: {fileID: 0}
+    - target: {fileID: 5104465348463328378, guid: 5e57f6b44361d4ddcaa2ba147929961a, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_MethodName
+      value: RevealElement
+      objectReference: {fileID: 0}
+    - target: {fileID: 5104465348463328378, guid: 5e57f6b44361d4ddcaa2ba147929961a, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: UpgradesDelegator, Scripts
+      objectReference: {fileID: 0}
+    - target: {fileID: 5104465348463328378, guid: 5e57f6b44361d4ddcaa2ba147929961a, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_TargetAssemblyTypeName
+      value: UIDelegation, Scripts
+      objectReference: {fileID: 0}
+    - target: {fileID: 5104465348463328378, guid: 5e57f6b44361d4ddcaa2ba147929961a, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 5104465348463328378, guid: 5e57f6b44361d4ddcaa2ba147929961a, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.GameObject, UnityEngine
+      objectReference: {fileID: 0}
     - target: {fileID: 5907061732356393512, guid: 5e57f6b44361d4ddcaa2ba147929961a, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -47074,7 +47110,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5907061732356393512, guid: 5e57f6b44361d4ddcaa2ba147929961a, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -759.00006
+      value: -511
       objectReference: {fileID: 0}
     - target: {fileID: 5907061732356393512, guid: 5e57f6b44361d4ddcaa2ba147929961a, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
