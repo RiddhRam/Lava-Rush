@@ -129,6 +129,8 @@ public class LavaManager : MonoBehaviour
         roundActive = false;
         JoystickMovement.Instance.disableControls = true;
 
+        PlayerState.Instance.UpdateHighestMined(MineRenderer.Instance.currentMineValue);
+
         StartCoroutine(ShowGameOverScreen());
     }
 

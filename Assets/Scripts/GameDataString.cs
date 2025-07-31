@@ -20,6 +20,9 @@ public class GameDataString
     public string challengeProgress;
     public string challengeCollection;
     public string superChallengeTimer;
+    public string dailyChallengeAllTimeLowestDepth;
+    public string dailyChallengeHighestMined;
+
     public string userGems;
     public string gemsEarned;
     public string gemRewardsToCollect;

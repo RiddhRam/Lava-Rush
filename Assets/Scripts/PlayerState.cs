@@ -66,7 +66,7 @@ public class PlayerState : MonoBehaviour, IDataPersistence
 
     // Can't constantly be saving the game when an ore is mined so only call it once in a while
     int miningCount = 0;
-    const int miningSaveInterval = 200;
+    const int miningSaveInterval = 600;
 
     void Awake()
     {

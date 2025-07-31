@@ -35,17 +35,14 @@ public class DailyChallengeDelegator : MonoBehaviour, IDataPersistence
     public TextMeshProUGUI superChallengeProgressText;
     [Header("Extra")]
     public GameObject challengeNoticeIcon;
-    
+
     // Generating challenges
     // Used to check index
+    // THERES AN AVERAGE OF 2.7 ORES MINED PER CHUNK ROW
     private readonly string[] challengeTypes = { "COLLECT ALL DAILY CHALLENGES", "REACH {0}M", "COLLECT {0} CASH", "TRAVEL {0}M" };
-    // Related to the above challenge types
-    // This will be multiplied to determine the goal the player needs to reach, 
-    // then multiplied by the difficulty to determine the reward
-    private readonly int[] baseGoalAmount = {5, 250, 90, 33};
     // This one is not related to challenge types, just order of challenges display
     private readonly int[] difficulty = { 8, 2, 3, 6, 4, 3 };
-    private const int baseGemReward = 3;
+    private const int baseGemReward = 20;
 
     // Save these
     // Time user generated challenges in seconds, since last period
@@ -54,6 +51,10 @@ public class DailyChallengeDelegator : MonoBehaviour, IDataPersistence
     private bool[] challengeCollection = new bool[6];
     private readonly int superChallengeStartTimer = 1200;
     public int superChallengeTimer = 1200;
+    // We save these at the start of each day that way the difficulties don't increase as the day goes on and the player plays more
+    public int dailyChallengeAllTimeLowestDepth;
+    public double dailyChallengeHighestMined;
+
     private DateTime endTime;
     private TimeSpan timeRemaining;
     private string timeString;
@@ -154,20 +155,68 @@ public class DailyChallengeDelegator : MonoBehaviour, IDataPersistence
 
         lastChallengeDate = TimeSinceBirthday();
 
+        // New day, new targets
+        if (!loading)
+        {
+            dailyChallengeAllTimeLowestDepth = -MineRenderer.Instance.GetAllTimeLowestDepth();
+            dailyChallengeHighestMined = PlayerState.Instance.GetHighestMined();
+
+            if (dailyChallengeAllTimeLowestDepth <= 0)
+            {
+                dailyChallengeAllTimeLowestDepth = 10000;
+            }
+        }
+
         // Don't set the last one
-        for (int i = 0; i != selectedChallenges.Length; i++) {
+        for (int i = 0; i != selectedChallenges.Length; i++)
+        {
             // Put seed inside brackets
             rng = new System.Random(lastChallengeDate + i);
             selectedChallenges[i] = rng.Next(1, challengeTypes.Length);
 
             // If its a super challenge, it can only be certain challenges
-            if (i == 0) {
+            if (i == 0)
+            {
                 int[] possibleValues = { 2, 3 };
                 selectedChallenges[i] = possibleValues[rng.Next(0, possibleValues.Length)];
             }
 
+            int goalAmount;
+
+            // COLLECT ALL DAILY CHALLENGES
+            if (selectedChallenges[i] == 0)
+            {
+                goalAmount = 5;
+            }
+            // REACH {0}M
+            else if (selectedChallenges[i] == 1)
+            {
+                goalAmount = rng.Next((int)(dailyChallengeAllTimeLowestDepth * 0.1), (int)(dailyChallengeAllTimeLowestDepth * 0.25));
+                goalAmount = Math.Clamp(goalAmount, 0, 100_000);
+            }
+            // COLLECT {0} CASH
+            else if (selectedChallenges[i] == 2)
+            {
+                goalAmount = rng.Next((int)(dailyChallengeHighestMined * 1), (int)(dailyChallengeHighestMined * 3));
+                // Number may flip around to the negative if player reached a high number
+                if (goalAmount < 0)
+                {
+                    goalAmount = int.MaxValue;
+                }
+                goalAmount = Math.Clamp(goalAmount, 0, 7_500_000);
+            }
+            // TRAVEL {0}M
+            else
+            {
+                goalAmount = rng.Next((int)(dailyChallengeAllTimeLowestDepth * 1), (int)(dailyChallengeAllTimeLowestDepth * 3));
+
+                goalAmount = Math.Clamp(goalAmount, 0, 1_000_000);
+            }
+
+            goalAmount = RoundTo2SigDigs(goalAmount);
+
             // Determine goal
-            challengeValues[i] = difficulty[i] * baseGoalAmount[selectedChallenges[i]];
+            challengeValues[i] = difficulty[i] * goalAmount;
 
             // Set value to 0 if new and show as uncollected
             if (!loading)
@@ -413,6 +462,15 @@ public class DailyChallengeDelegator : MonoBehaviour, IDataPersistence
         GenerateChallenges(false);
     }
 
+    private int RoundTo2SigDigs(int number)
+    {
+        if (number == 0) return 0;
+
+        int digits = (int)Math.Floor(Math.Log10(Math.Abs(number))) + 1;
+        int factor = (int)Math.Pow(10, digits - 2);
+        return Math.Sign(number) * ((Math.Abs(number) + factor / 2) / factor) * factor;
+    }
+
     public void LoadData(GameData data)
     {
         // Initialization happens in mine renderer, this just loads the data
@@ -420,6 +478,8 @@ public class DailyChallengeDelegator : MonoBehaviour, IDataPersistence
         this.challengeProgress = data.challengeProgress;
         this.challengeCollection = data.challengeCollection;
         this.superChallengeTimer = data.superChallengeTimer;
+        this.dailyChallengeAllTimeLowestDepth = data.dailyChallengeAllTimeLowestDepth;
+        this.dailyChallengeHighestMined = data.dailyChallengeHighestMined;
 
         // Don't let players collect a reward if already collected
         for (int i = 0; i != challengeCollection.Length; i++)
@@ -450,5 +510,7 @@ public class DailyChallengeDelegator : MonoBehaviour, IDataPersistence
         data.challengeProgress = this.challengeProgress;
         data.challengeCollection = this.challengeCollection;
         data.superChallengeTimer = this.superChallengeTimer;
+        data.dailyChallengeAllTimeLowestDepth = this.dailyChallengeAllTimeLowestDepth;
+        data.dailyChallengeHighestMined = this.dailyChallengeHighestMined;
     }
 }

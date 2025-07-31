@@ -120,7 +120,7 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
     private bool cloudLoading = false;
     // Actually current blocks mined, not ores. And its lifetime ores, not the current run
     public System.Numerics.BigInteger blocksMined = 0;
-    public System.Numerics.BigInteger currentMineValue = 0;
+    public double currentMineValue = 0;
     public int minVeinRadius;
     public int maxVeinRadius;
     public int minVeinCount;
@@ -676,8 +676,8 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
             float currentPrice = GetCashPrice();
             double cashEarned = quantities[cashTileName] * currentPrice;
 
-            currentMineValue += (System.Numerics.BigInteger) cashEarned;
-            currentMineValueText.text = PlayerState.Instance.FormatPrice(currentMineValue);
+            currentMineValue += cashEarned;
+            currentMineValueText.text = PlayerState.Instance.FormatPrice((System.Numerics.BigInteger) currentMineValue);
 
             // Reward player and update stats
             PlayerState.Instance.AddCash(cashEarned, true);
@@ -995,7 +995,13 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
         }
     }
 
-    public void SetVisionRadius(int newRadius) {
+    public int GetAllTimeLowestDepth()
+    {
+        return alltimeLowestDepth;
+    }
+
+    public void SetVisionRadius(int newRadius)
+    {
         visionRadius = newRadius;
     }
 

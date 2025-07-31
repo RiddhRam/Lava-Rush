@@ -22,10 +22,14 @@ public class GameData
 
     public bool finishedTutorial;
     public bool askedForReview;
+
     public int lastChallengeDate;
     public double[] challengeProgress;
     public bool[] challengeCollection;
     public int superChallengeTimer;
+    public int dailyChallengeAllTimeLowestDepth;
+    public double dailyChallengeHighestMined;
+
     public string userGems;
     public string gemsEarned;
     public long gemRewardsToCollect;
@@ -52,14 +56,14 @@ public class GameData
 
     public GameData() {
         // Starter cash
-        this.userCash = "5";
+        this.userCash = "30000";
         this.userXP = "0";
         this.blocksMined = "0";
         this.materialsSold = "0";
         this.moneyEarned = "0";
 
         // This is just so the supply crates rewards and other things aren't too low
-        this.highestMined = 50_000;
+        this.highestMined = 10_000;
         
         this.vehiclesOwned = new List<string> { "GRINDER" };
         this.currentVehicle = "GRINDER";
@@ -71,6 +75,9 @@ public class GameData
         this.challengeProgress = new double[6];
         this.challengeCollection = new bool[6];
         this.superChallengeTimer = 1200;
+        this.dailyChallengeAllTimeLowestDepth = this.alltimeLowestDepth;
+        this.dailyChallengeHighestMined = this.highestMined;
+
         this.userGems = "0";
         this.gemsEarned = "0";
         this.gemRewardsToCollect = 0;
