@@ -36,7 +36,7 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
     public TileBase obstacleTile;
 
     // MUST BE AN EVEN NUMBER
-    private const int maxTilemapsAtOnce = 14;
+    private const int maxTilemapsAtOnce = 10;
     // Half the width of the map, measured in tiles
     private readonly Vector2Int gridSize = new(40, 12);
     // Array of tile values for each chunk in each tilemap (row)
@@ -54,8 +54,6 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
     // string = tilemap gameobject name
     // public so DrillerController can easily use it
     public Dictionary<string, Tilemap> tilemapsDictionary = new();
-    // Used for manual frustum culling
-    public Dictionary<int, TilemapRenderer> tilemapRenderers = new();
     // Array of the tilemap Game objects, same as above, but in a 2d array rather than a dictionary with the string as the key
     public Dictionary<int, Tilemap> tilemaps = new();
     readonly List<int> tilemapsNeeded = new List<int>();
@@ -156,7 +154,6 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
             // Get the component once, then no need to do it again later
             Tilemap mineTilemap = mineTilemapGameObject.GetComponent<Tilemap>();
             tilemapsDictionary.Add(mineTilemapGameObject.name, mineTilemap);
-            tilemapRenderers.Add(i, mineTilemapGameObject.GetComponent<TilemapRenderer>());
 
             tilemapsNeeded.Add(-1);
         }
@@ -179,7 +176,7 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
         for (int i = 0; i != maxTilemapsAtOnce; i++)
         {
             int modifier = 0;
-            // 5 tilemaps below, 6 tilemaps above and 1 that the player is on
+            // 4 tilemaps below, 5 tilemaps above and 1 that the player is on
             if (i < midway)
             {
                 modifier = gridSize.y * (midway - i);
@@ -227,22 +224,6 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
             if (!tilemaps.ContainsKey(tilemapsNeeded[i]))
             {
                 CreateTiles(tilemapsNeeded[i] + 1);
-            }
-        }
-
-        // Frustum cull tilemap
-        foreach (var camera in cameras)
-        {
-            if (!camera.isActiveAndEnabled)
-            {
-                return;
-            }
-
-            var planes = GeometryUtility.CalculateFrustumPlanes(camera);
-            foreach (var tm in tilemapRenderers.Keys)
-            {
-                bool visible = GeometryUtility.TestPlanesAABB(planes, tilemapRenderers[tm].bounds);
-                tilemapRenderers[tm].enabled = visible;
             }
         }
     }
