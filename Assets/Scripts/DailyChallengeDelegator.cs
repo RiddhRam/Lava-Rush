@@ -34,8 +34,6 @@ public class DailyChallengeDelegator : MonoBehaviour, IDataPersistence
 
     private System.Random rng;
     private TextMeshProUGUI dailyTimerText;
-    public MineRenderer mineRenderer;
-    public PlayerState playerState;
 
     public GameObject challengeNoticeIcon;
     private Image[] challengeStatusIcons = new Image[6];
@@ -50,10 +48,10 @@ public class DailyChallengeDelegator : MonoBehaviour, IDataPersistence
     private TimeSpan timeRemaining;
     private string timeString;
     // Used to check index
-    private string[] challengeTypes = {"COLLECT ALL DAILY CHALLENGES", "MINE {0} ORES", "MINE {0} ORES OF {1}"};
+    private readonly string[] challengeTypes = {"COLLECT ALL DAILY CHALLENGES", "MINE {0} ORES", "MINE {0} ORES OF {1}"};
     // This one is not related to challenge types, just order of challenges display
-    private int[] difficulty = {8, 2, 3, 6, 4, 3};
-    private int baseGemReward = 180;
+    private readonly int[] difficulty = {8, 2, 3, 6, 4, 3};
+    private const int baseGemReward = 3;
     // Related to the above challenge types
     // This will be multiplied to determine the goal the player needs to reach, 
     // then multiplied by the difficulty to determine the reward
@@ -106,6 +104,8 @@ public class DailyChallengeDelegator : MonoBehaviour, IDataPersistence
         {
             return;
         }
+
+        Debug.Log("Load");
         
         // Load user's progress for today
         if (lastChallengeDate == TimeSinceBirthday())
@@ -240,8 +240,7 @@ public class DailyChallengeDelegator : MonoBehaviour, IDataPersistence
                 challengeTextMeshes[i].text = GetLocalizedValue(challengeTypes[selectedChallenges[i]], challengeValues[i], oreName);
                 rewardTextMeshes[i].text = rewardAmounts[i].ToString();
 
-                challengeProgressSliders[i].maxValue = challengeValues[i];
-                challengeProgressSliders[i].value = challengeProgress[i];
+                challengeProgressSliders[i].value = (float) challengeProgress[i] / challengeValues[i];
                 challengeProgressSlidersText[i].text = challengeProgress[i].ToString();
             }
 
@@ -262,8 +261,7 @@ public class DailyChallengeDelegator : MonoBehaviour, IDataPersistence
             challengeNoticeIcon.SetActive(false);
         }
 
-        superChallengeSlider.maxValue = challengeValues[0];
-        superChallengeSlider.value = challengeProgress[0];
+        superChallengeSlider.value = (float) challengeProgress[0] / challengeValues[0];
     }
 
     public void MinedOres(Dictionary<string, int> quantities) {
@@ -303,7 +301,7 @@ public class DailyChallengeDelegator : MonoBehaviour, IDataPersistence
             return;
         }
 
-        playerState.AddGems((long) rewardAmounts[challengeIndex]);
+        PlayerState.Instance.AddGems((long) rewardAmounts[challengeIndex]);
         DisableChallengeButton(challengeIndex);
         challengeProgress[5]++;
         AnalyticsDelegator.Instance.CollectChallengeReward(selectedChallenges[challengeIndex]);

@@ -159,8 +159,6 @@ public class LoadingTest
         // Daily Challenge Delegator
         DailyChallengeDelegator dailyChallengeDelegator = DailyChallengeDelegator.Instance;
 
-        Assert.AreEqual(dailyChallengeDelegator.mineRenderer.gameObject.name, "Mine");
-        Assert.AreEqual(dailyChallengeDelegator.playerState.gameObject.name, "PlayerState");
         Assert.AreEqual(dailyChallengeDelegator.dailyTimer.name, "Daily Timer");
         Assert.AreEqual(dailyChallengeDelegator.challengePanel.name, "Daily Challenges Panel");
 
