@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
-using GoogleMobileAds.Mediation.UnityAds.Api;
-using GoogleMobileAds.Ump.Api;
+//using GoogleMobileAds.Mediation.UnityAds.Api;
+//using GoogleMobileAds.Ump.Api;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -11,7 +11,7 @@ public class AdConsent : MonoBehaviour
 
     void Awake()
     {
-        #if UNITY_IPHONE || UNITY_IOS
+        #if UNITY_IPHONE || UNITY_IOS || UNITY_EDITOR
 
         try {
             // Reset everything
@@ -71,23 +71,27 @@ public class AdConsent : MonoBehaviour
 
     public void UpdatePlayerStatus(bool doneTutorialStatus)
     {
+        // Ads disabled for now
+        SceneManager.LoadScene("Loading Screen");
+        return;
+
         if (doneTutorialStatus)
         {
-            GetAdConsent();
+            //GetAdConsent();
             return;
         }
 
         SceneManager.LoadScene("Loading Screen");
     }
 
-    public void GetAdConsent() {
+    /*public void GetAdConsent() {
         
         Debug.Log("GETTING AD CONSENT");
         try {
             // Only uncomment when debugging user consent settings
-            /*var debugSettings = new ConsentDebugSettings
+            var debugSettings = new ConsentDebugSettings
             {
-                DebugGeography = DebugGeography.Other,
+                DebugGeography = DebugGeography.EEA,
                 TestDeviceHashedIds =
                 new List<string>
                 {
@@ -99,10 +103,10 @@ public class AdConsent : MonoBehaviour
             ConsentRequestParameters request = new ConsentRequestParameters
             {
                 ConsentDebugSettings = debugSettings,
-            };*/
+            };
             
             // Create a ConsentRequestParameters object.
-            ConsentRequestParameters request = new();
+            //ConsentRequestParameters request = new();
             // Check the current consent information status.
             ConsentInformation.Update(request, OnConsentInfoUpdated);
         } catch (Exception ex) {
@@ -175,6 +179,6 @@ public class AdConsent : MonoBehaviour
             Debug.LogError("Consent info error: " + ex.Message);
             RunOnMainThread(() => SceneManager.LoadScene("Loading Screen"));
         }
-    }
+    }*/
 
 }

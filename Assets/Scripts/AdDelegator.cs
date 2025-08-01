@@ -4,7 +4,7 @@ using System;
 using System.Collections;
 using UnityEngine.UI;
 using TMPro;
-using GoogleMobileAds.Mediation.UnityAds.Api;
+//using GoogleMobileAds.Mediation.UnityAds.Api;
 
 public class AdDelegator : MonoBehaviour, IDataPersistence
 {
@@ -79,7 +79,7 @@ public class AdDelegator : MonoBehaviour, IDataPersistence
     {
         adPermissionGiven = PlayerPrefs.GetString("APG");
 
-        if (adPermissionGiven == "Not Allowed") {   
+        /*if (adPermissionGiven == "Not Allowed") {   
             UnityAds.SetConsentMetaData("gdpr.consent", false);
             UnityAds.SetConsentMetaData("privacy.consent", false);
         } else {
@@ -96,7 +96,7 @@ public class AdDelegator : MonoBehaviour, IDataPersistence
         {
             adsInitialized = true;
             FillEmptyAdSlots();
-        });
+        });*/
     }
 
     /*void FixedUpdate() {
@@ -611,7 +611,7 @@ public class AdDelegator : MonoBehaviour, IDataPersistence
             return;
         }
 
-        if (disableAds) {
+        if (disableAds || !adsInitialized) {
             return;
         }
 
