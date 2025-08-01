@@ -12,8 +12,6 @@ public class GameDataString
     public string vehiclesOwned;
     public string currentVehicle;
 
-    public string highestLevelReached;
-
     public string finishedTutorial;
     public string askedForReview;
     public string lastChallengeDate;

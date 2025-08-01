@@ -58,6 +58,4 @@ public class MenuManager : MonoBehaviour
         LavaManager.Instance.StartRun();
     }
 
-
-
 }

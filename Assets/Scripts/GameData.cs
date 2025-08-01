@@ -16,9 +16,6 @@ public class GameData
     public double highestMined;
     public List<string> vehiclesOwned;
     public string currentVehicle;
-    
-    // Helps with onboarding, we can track if its the first time a player reaches a new mine
-    public int highestLevelReached;
 
     public bool finishedTutorial;
     public bool askedForReview;
@@ -67,7 +64,6 @@ public class GameData
         
         this.vehiclesOwned = new List<string> { "GRINDER" };
         this.currentVehicle = "GRINDER";
-        this.highestLevelReached = 0;
 
         this.finishedTutorial = false;
         this.askedForReview = false;

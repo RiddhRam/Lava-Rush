@@ -308,17 +308,11 @@ public class LoadingTest
 
         yield return new WaitForSeconds(0.3f);
 
-        TutorialManager tutorialManager = GameObject.Find("Tutorial Manager").GetComponent<TutorialManager>();
-        GameObject tutorialUIParent = tutorialManager.TutorialUIParent;
-        
-        Assert.False(tutorialManager.premiumShopNoticeIcon.gameObject.activeSelf);
-        Assert.False(tutorialManager.supplyCrateDelegator.crateNoticeIcon.gameObject.activeSelf);
+        TutorialManager tutorialManager = TutorialManager.Instance;
 
         yield return null;
 
-        Assert.False(tutorialUIParent.activeSelf);
-
-        MineRenderer mineRenderer = GameObject.Find("Mine").GetComponent<MineRenderer>();
+        MineRenderer mineRenderer = MineRenderer.Instance;
         yield return new WaitUntil(() => mineRenderer.mineInitialization == 2);
 
         Transform playerVehicle = GameObject.Find("Player Vehicle").transform;
@@ -354,9 +348,6 @@ public class LoadingTest
 
         Assert.AreEqual(1, tutorialManager.tutorialScreenIndex);
 
-
-        Assert.False(tutorialUIParent.activeSelf);
-
         GameObject garagePanel = GameObject.Find("Garage Panel");
         garagePanel.transform.GetChild(3).GetComponent<Button>().onClick.Invoke();
         yield return null;
@@ -371,8 +362,6 @@ public class LoadingTest
 
         Assert.AreEqual(2, tutorialManager.tutorialScreenIndex);
         Assert.False(garagePanel.activeSelf);
-
-        Assert.False(tutorialUIParent.activeSelf);
 
         yield return null;
 
@@ -408,10 +397,6 @@ public class LoadingTest
         Assert.False(rewardMessage.transform.parent.gameObject.activeSelf);
         Assert.AreEqual(new System.Numerics.BigInteger(1000), playerState.GetUserGems());
         Assert.AreEqual(new System.Numerics.BigInteger(600), playerState.GetUserCash());
-        Assert.AreEqual(1, tutorialManager.supplyCrateDelegator.GetCratesAvailable());
-        Assert.True(tutorialManager.premiumShopNoticeIcon.gameObject.activeSelf);
-        Assert.True(tutorialManager.supplyCrateDelegator.crateNoticeIcon.gameObject.activeSelf);
-
 
         Assert.True(DataPersistenceManager.Instance.GetGameData().finishedTutorial);
 
