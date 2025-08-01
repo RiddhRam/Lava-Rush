@@ -342,7 +342,7 @@ public class UpgradesDelegator : MonoBehaviour, IDataPersistence
 
         powers[powerIndex].UpdatePower();
 
-        AudioDelegator.Instance.PlayAudio(audioSource, audioClip, 0.25f);
+        AudioDelegator.Instance.PlayAudio(audioSource, audioClip, 0.5f);
 
         AnalyticsDelegator.Instance.TechLabUpgrade(powerName);
     }

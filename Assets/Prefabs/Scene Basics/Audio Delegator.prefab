@@ -148,10 +148,10 @@ MonoBehaviour:
   - {fileID: 8300000, guid: efab0d4920f07440ea017194013b5779, type: 3}
   - {fileID: 8300000, guid: 1cd5966cfed3048d8845503adbe78859, type: 3}
   backgroundSongVolumes:
-  - 0.2
-  - 0.3
-  - 0.2
-  - 0.1
+  - 0.5
+  - 0.6
+  - 0.4
+  - 0.24
 --- !u!1 &3775891092986871421
 GameObject:
   m_ObjectHideFlags: 0

@@ -295,10 +295,9 @@ MonoBehaviour:
   currentMineValue: 0
   minVeinRadius: 1
   maxVeinRadius: 2
-  minVeinCount: 7
-  maxVeinCount: 8
+  minVeinCount: 6
+  maxVeinCount: 7
   soloMineLoaded: 0
-  soundVolume: 1
 --- !u!114 &3812123160642750527
 MonoBehaviour:
   m_ObjectHideFlags: 0

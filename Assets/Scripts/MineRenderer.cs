@@ -954,7 +954,7 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
         if (audioSource.isPlaying)
             return;
 
-        AudioDelegator.Instance.PlayAudio(audioSource, audioClip, 0.25f);
+        AudioDelegator.Instance.PlayAudio(audioSource, audioClip, 0.5f);
     }
 
     private void SaveGame()

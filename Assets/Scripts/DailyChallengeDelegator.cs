@@ -399,7 +399,7 @@ public class DailyChallengeDelegator : MonoBehaviour, IDataPersistence
         DisableChallengeButton(challengeIndex);
         challengeProgress[5]++;
 
-        AudioDelegator.Instance.PlayAudio(audioSource, audioClip, 0.25f);
+        AudioDelegator.Instance.PlayAudio(audioSource, audioClip, 0.5f);
 
         AnalyticsDelegator.Instance.CollectChallengeReward(selectedChallenges[challengeIndex]);
 
