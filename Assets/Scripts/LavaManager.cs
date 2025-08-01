@@ -28,6 +28,7 @@ public class LavaManager : MonoBehaviour
     public Transform driedMagma;
 
     [Header("Audio")]
+    public AudioSource lavaAudioSource;
     public AudioSource audioSource;
     public AudioClip audioClip;
 
@@ -56,23 +57,32 @@ public class LavaManager : MonoBehaviour
 
     void FixedUpdate()
     {
+    
         if (!roundActive)
         {
             return;
         }
 
         float playerY = PlayerMovement.Instance.transform.position.y;
-
         // Lava is 120 units tall
         float distance = Mathf.Abs((transform.position.y - halfHeight) - playerY);
+        const int maxFollowDistance = 40;
 
-        throbDuration = Mathf.Lerp(0.6f, 2.5f, Mathf.InverseLerp(0f, 50f, distance));
+        if (AudioDelegator.Instance.soundFXEnabled && roundActive)
+        {
+            lavaAudioSource.volume = Mathf.Lerp(1, 0, Mathf.InverseLerp(0f, maxFollowDistance, distance));
+        }
+        else
+        {
+            lavaAudioSource.volume = 0;
+        }
+        
+        throbDuration = Mathf.Lerp(0.6f, 2.5f, Mathf.InverseLerp(0f, maxFollowDistance + 10, distance));
 
         GameCameraController.Instance.cameraShake = throbDuration;
 
         transform.position -= new Vector3(0f, speed * GetSpeedModifier() * (1 - UpgradesDelegator.Instance.lavaBoost/100), 0f);
-
-        const int maxFollowDistance = 40;
+        
         // Cannot trail the player by too far
         if (transform.position.y > playerY + maxFollowDistance + halfHeight)
         {

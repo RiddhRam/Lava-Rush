@@ -14100,6 +14100,7 @@ MonoBehaviour:
   lava: {fileID: 1594739531}
   throbDuration: 2.5
   driedMagma: {fileID: 696535973}
+  lavaAudioSource: {fileID: 1731446192}
   audioSource: {fileID: 421432858}
   audioClip: {fileID: 8300000, guid: 423070bcc934d4d4ca81d21c4d758fd8, type: 3}
   gameOverScreen: {fileID: 1325544304}
@@ -14254,6 +14255,11 @@ GameObject:
 GameObject:
   m_CorrespondingSourceObject: {fileID: 870826322358720155, guid: 3e0214594aec14f1d92165a785b06ee9, type: 3}
   m_PrefabInstance: {fileID: 5893465902896828829}
+  m_PrefabAsset: {fileID: 0}
+--- !u!82 &1731446192 stripped
+AudioSource:
+  m_CorrespondingSourceObject: {fileID: 3729938236079401387, guid: 92a8ed77f944b4a2ab5dcb16c6847972, type: 3}
+  m_PrefabInstance: {fileID: 7087937064856202617}
   m_PrefabAsset: {fileID: 0}
 --- !u!114 &1743240306 stripped
 MonoBehaviour:
