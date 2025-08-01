@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>API_KEY</key>
+	<string>AIzaSyDsv0nHJoCUdHmWA-hiayNAdCjCyx-R7xY</string>
+	<key>GCM_SENDER_ID</key>
+	<string>678234789702</string>
+	<key>PLIST_VERSION</key>
+	<string>1</string>
+	<key>BUNDLE_ID</key>
+	<string>com.rydstudios.lavarush</string>
+	<key>PROJECT_ID</key>
+	<string>lava-rush-eaffb</string>
+	<key>STORAGE_BUCKET</key>
+	<string>lava-rush-eaffb.firebasestorage.app</string>
+	<key>IS_ADS_ENABLED</key>
+	<false></false>
+	<key>IS_ANALYTICS_ENABLED</key>
+	<false></false>
+	<key>IS_APPINVITE_ENABLED</key>
+	<true></true>
+	<key>IS_GCM_ENABLED</key>
+	<true></true>
+	<key>IS_SIGNIN_ENABLED</key>
+	<true></true>
+	<key>GOOGLE_APP_ID</key>
+	<string>1:678234789702:ios:e62220dc19162c2674f747</string>
+</dict>
+</plist>

@@ -7,20 +7,22 @@
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:678234789702:android:41fb1481561a68ef74f747",
+        "mobilesdk_app_id": "1:678234789702:ios:e62220dc19162c2674f747",
         "android_client_info": {
           "package_name": "com.rydstudios.lavarush"
         }
       },
-      "oauth_client": [],
       "api_key": [
         {
-          "current_key": "AIzaSyBooRcs6mv5yWh4Df3mOye0ipzlW7K_pdI"
+          "current_key": "AIzaSyDsv0nHJoCUdHmWA-hiayNAdCjCyx-R7xY"
         }
       ],
       "services": {
+        "analytics_service": {
+          "status": 0
+        },
         "appinvite_service": {
-          "other_platform_oauth_client": []
+          "status": 1
         }
       }
     }
