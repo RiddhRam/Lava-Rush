@@ -22,9 +22,8 @@ public class MenuManager : MonoBehaviour
     public GameObject importantRoundInfoPanel;
 
     [Header("Menu UI")]
-    
-
     public bool gameStarted = false;
+    public GameObject seizureWarning;
 
     public void StartGame()
     {
@@ -34,6 +33,12 @@ public class MenuManager : MonoBehaviour
         }
 
         gameStarted = true;
+
+        if (TutorialManager.Instance.tutorialScreenIndex <= 1 && !TutorialManager.Instance.finishedTutorial)
+        {
+            seizureWarning.SetActive(true);
+        }
+
         StartCoroutine(StartGameCoroutine());
     }
 

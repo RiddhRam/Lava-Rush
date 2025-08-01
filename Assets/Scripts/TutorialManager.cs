@@ -63,6 +63,13 @@ public class TutorialManager : MonoBehaviour, IDataPersistence
             // Wait for game to end
             else if (tutorialScreenIndex == 1)
             {
+                // If player left before finishing first run properly
+                if (!MenuManager.Instance.gameStarted)
+                {
+                    playButton.onClick.Invoke();
+                }
+                
+                yield return new WaitUntil(() => LavaManager.Instance.roundActive);
                 // Signifies end of round
                 yield return new WaitUntil(() => !LavaManager.Instance.roundActive);
             }
