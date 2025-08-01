@@ -854,13 +854,7 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
         this.blocksMined = System.Numerics.BigInteger.Parse(data.blocksMined);
         this.alltimeLowestDepth = data.alltimeLowestDepth;
 
-        // Display highest score
-        bestScoreMenuText.text = PlayerState.Instance.GetLocalizedValue("BEST: {0}M", -alltimeLowestDepth);
-        bestScoreGameText.text = PlayerState.Instance.GetLocalizedValue("BEST: {0}M", -alltimeLowestDepth);
-        if (alltimeLowestDepth < 0)
-        {
-            bestScoreTransform.transform.position = new(0, alltimeLowestDepth, 0);
-        }
+        StartCoroutine(DisplayHighScore());
 
         if (alltimeLowestDepth <= -5000 && !data.askedForReview)
         {
@@ -900,6 +894,19 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
 
         data.blocksMined = this.blocksMined.ToString();
         data.alltimeLowestDepth = this.alltimeLowestDepth;
+    }
+
+    private IEnumerator DisplayHighScore()
+    {
+        // Wait for language and everything to load
+        yield return new WaitUntil(() => LoadingScreen.Instance.loadedItems >= LoadingScreen.Instance.totalItems);
+
+        bestScoreMenuText.text = PlayerState.Instance.GetLocalizedValue("BEST: {0}M", -alltimeLowestDepth);
+        bestScoreGameText.text = PlayerState.Instance.GetLocalizedValue("BEST: {0}M", -alltimeLowestDepth);
+        if (alltimeLowestDepth < 0)
+        {
+            bestScoreTransform.transform.position = new(0, alltimeLowestDepth, 0);
+        }
     }
 
     private IEnumerator AskForReview()

@@ -1,13 +1,13 @@
 {
   "project_info": {
-    "project_number": "980009759956",
-    "project_id": "martian-frontier-7f01a",
-    "storage_bucket": "martian-frontier-7f01a.firebasestorage.app"
+    "project_number": "678234789702",
+    "project_id": "lava-rush-eaffb",
+    "storage_bucket": "lava-rush-eaffb.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:980009759956:android:89025971f376e821e53741",
+        "mobilesdk_app_id": "1:678234789702:android:41fb1481561a68ef74f747",
         "android_client_info": {
           "package_name": "com.rydstudios.lavarush"
         }
@@ -15,7 +15,7 @@
       "oauth_client": [],
       "api_key": [
         {
-          "current_key": "AIzaSyC2tPIMqkq1bANNRVvPYdrINDJjX5jtpUQ"
+          "current_key": "AIzaSyBooRcs6mv5yWh4Df3mOye0ipzlW7K_pdI"
         }
       ],
       "services": {

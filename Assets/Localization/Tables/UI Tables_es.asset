@@ -996,6 +996,88 @@ MonoBehaviour:
     m_Localized: "\xA1TUS DRONES MINARON ESTO MIENTRAS NO ESTABAS!"
     m_Metadata:
       m_Items: []
+  - m_Id: 80699996226183168
+    m_Localized: LAVA LENTA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 80699996242960384
+    m_Localized: "DURACI\xD3N DE LA VELOCIDAD"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 80699996242960385
+    m_Localized: "LA LAVA SE MUEVE M\xC1S DESPACIO"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 80699996242960386
+    m_Localized: "EL IMPULSO DE VELOCIDAD DURA M\xC1S"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 80699996242960387
+    m_Localized: JUGAR
+    m_Metadata:
+      m_Items: []
+  - m_Id: 80699996242960388
+    m_Localized: TIENDA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 80699996242960389
+    m_Localized: DETALLES DE LA RONDA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 80699996242960390
+    m_Localized: HAS ALCANZADO
+    m_Metadata:
+      m_Items: []
+  - m_Id: 80699996242960391
+    m_Localized: HAS RECIBIDO
+    m_Metadata:
+      m_Items: []
+  - m_Id: 80699996242960392
+    m_Localized: INICIO
+    m_Metadata:
+      m_Items: []
+  - m_Id: 80699996242960393
+    m_Localized: ALCANZA LOS {0}M
+    m_Metadata:
+      m_Items: []
+  - m_Id: 80699996242960394
+    m_Localized: RECOGE {0} EN EFECTIVO
+    m_Metadata:
+      m_Items: []
+  - m_Id: 80699996242960395
+    m_Localized: VIAJA {0}M
+    m_Metadata:
+      m_Items: []
+  - m_Id: 80699996242960396
+    m_Localized: GANA RECOMPENSAS GRATIS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 80699996242960397
+    m_Localized: QUEDAN {0}M
+    m_Metadata:
+      m_Items: []
+  - m_Id: 80699996242960398
+    m_Localized: 'MEJOR: {0}M'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 80699996242960399
+    m_Localized: BETA ABIERTA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 80699996247154688
+    m_Localized: "ESTE JUEGO CONTIENE LUCES INTERMITENTES Y MOVIMIENTOS R\xC1PIDOS
+      QUE PUEDEN PROVOCAR CONVULSIONES EN PERSONAS CON EPILEPSIA FOTOSENSIBLE. SE
+      ACONSEJA DISCRECI\xD3N DEL JUGADOR."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 80699996247154689
+    m_Localized: "\xBFHAS VUELTO? \xA1LA LAVA TE DEJ\xD3 UN REGALO!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 80701663755624448
+    m_Localized: AUMENTAR GANANCIA
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

@@ -599,10 +599,6 @@ MonoBehaviour:
     m_Key: Come claim your free rewards!
     m_Metadata:
       m_Items: []
-  - m_Id: 22121283280953345
-    m_Key: YOU RECIEVED
-    m_Metadata:
-      m_Items: []
   - m_Id: 1575224336392
     m_Key: TOTAL
     m_Metadata:
@@ -969,6 +965,99 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 75331677813989376
     m_Key: YOUR DRONES MINED THIS WHILE YOU WERE GONE!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 80699996226183168
+    m_Key: SLOW LAVA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 80699996242960384
+    m_Key: SPEED DURATION
+    m_Metadata:
+      m_Items: []
+  - m_Id: 80699996242960385
+    m_Key: LAVA MOVES SLOWER
+    m_Metadata:
+      m_Items: []
+  - m_Id: 80699996242960386
+    m_Key: SPEED BOOST LASTS LONGER
+    m_Metadata:
+      m_Items: []
+  - m_Id: 80699996242960387
+    m_Key: PLAY
+    m_Metadata:
+      m_Items: []
+  - m_Id: 572918714064896
+    m_Key: UPGRADES
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47444969168822272
+    m_Key: CHALLENGES
+    m_Metadata:
+      m_Items: []
+  - m_Id: 80699996242960388
+    m_Key: SHOP
+    m_Metadata:
+      m_Items: []
+  - m_Id: 80699996242960389
+    m_Key: ROUND DETAILS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 80699996242960390
+    m_Key: YOU REACHED
+    m_Metadata:
+      m_Items: []
+  - m_Id: 80699996242960391
+    m_Key: YOU RECEIVED
+    m_Metadata:
+      m_Items: []
+  - m_Id: 80699996242960392
+    m_Key: HOME
+    m_Metadata:
+      m_Items: []
+  - m_Id: 80699996242960393
+    m_Key: REACH {0}M
+    m_Metadata:
+      m_Items: []
+  - m_Id: 80699996242960394
+    m_Key: COLLECT {0} CASH
+    m_Metadata:
+      m_Items: []
+  - m_Id: 80699996242960395
+    m_Key: TRAVEL {0}M
+    m_Metadata:
+      m_Items: []
+  - m_Id: 80699996242960396
+    m_Key: EARN FREE REWARDS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 80699996242960397
+    m_Key: '{0}M LEFT'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 80699996242960398
+    m_Key: 'BEST: {0}M'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 80699996242960399
+    m_Key: OPEN BETA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 80699996247154688
+    m_Key: THIS GAME CONTAINS FLASHING LIGHTS AND FAST MOTION THAT MAY TRIGGER SEIZURES
+      IN PEOPLE WITH PHOTOSENSITIVE EPILEPSY. PLAYER DISCRETION IS ADVISED.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 80699996247154689
+    m_Key: ARE YOU BACK? THE LAVA GOT YOU A GIFT!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 80701663755624448
+    m_Key: INCREASE PROFIT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22121283280953345
+    m_Key: YOU RECIEVED
     m_Metadata:
       m_Items: []
   - m_Id: 72163031440678912

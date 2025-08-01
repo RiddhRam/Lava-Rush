@@ -147,42 +147,6 @@ public class PlayerState : MonoBehaviour, IDataPersistence
         DataPersistenceManager.Instance.SaveGame();
     }
 
-    // Validate again and subtract cash
-    // Only call if VerifyEnoughCash was called
-    // For vehicles
-    public void SubtractCash(long amountToSubtract, GameObject objectBeingPurchased)
-    {
-        // objectBeingPurchased is some upgrade or vehicle being bought
-
-        if (amountToSubtract == savedAmountSubtract)
-        {
-            userCash -= amountToSubtract;
-            // This causes an error if anything except a driller or hauler is passed into the gameobject parameter
-            // If it has a driller or hauler controller, add it to the list of vehicles owned
-            string vehicleType = null;
-            int tier = 0;
-
-            if (objectBeingPurchased.transform.GetChild(1).GetComponent<DrillerController>())
-            {
-                vehicleType = "Driller";
-                tier = objectBeingPurchased.transform.GetChild(1).GetComponent<DrillerController>().GetDrillTier();
-            }
-
-            // If it's a hauler or driller, it won't be null
-            if (vehicleType == null)
-            {
-                return;
-            }
-
-            vehiclesOwned.Add(objectBeingPurchased.name);
-
-            DataPersistenceManager.Instance.SaveGame();
-            AnalyticsDelegator.Instance.PurchaseVehicle(objectBeingPurchased.name, vehicleType, tier);
-        }
-
-        UpdateCashDisplays();
-    }
-
     // For Refinery Upgrade
     public void SubtractCash(BigInteger amountToSubtract)
     {

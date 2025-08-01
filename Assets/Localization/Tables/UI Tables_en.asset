@@ -995,6 +995,87 @@ MonoBehaviour:
     m_Localized: YOUR DRONES MINED THIS WHILE YOU WERE GONE!
     m_Metadata:
       m_Items: []
+  - m_Id: 80699996226183168
+    m_Localized: SLOW LAVA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 80699996242960384
+    m_Localized: SPEED DURATION
+    m_Metadata:
+      m_Items: []
+  - m_Id: 80699996242960385
+    m_Localized: LAVA MOVES SLOWER
+    m_Metadata:
+      m_Items: []
+  - m_Id: 80699996242960386
+    m_Localized: SPEED BOOST LASTS LONGER
+    m_Metadata:
+      m_Items: []
+  - m_Id: 80699996242960387
+    m_Localized: PLAY
+    m_Metadata:
+      m_Items: []
+  - m_Id: 80699996242960388
+    m_Localized: SHOP
+    m_Metadata:
+      m_Items: []
+  - m_Id: 80699996242960389
+    m_Localized: ROUND DETAILS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 80699996242960390
+    m_Localized: YOU REACHED
+    m_Metadata:
+      m_Items: []
+  - m_Id: 80699996242960391
+    m_Localized: YOU RECEIVED
+    m_Metadata:
+      m_Items: []
+  - m_Id: 80699996242960392
+    m_Localized: HOME
+    m_Metadata:
+      m_Items: []
+  - m_Id: 80699996242960393
+    m_Localized: REACH {0}M
+    m_Metadata:
+      m_Items: []
+  - m_Id: 80699996242960394
+    m_Localized: COLLECT {0} CASH
+    m_Metadata:
+      m_Items: []
+  - m_Id: 80699996242960395
+    m_Localized: TRAVEL {0}M
+    m_Metadata:
+      m_Items: []
+  - m_Id: 80699996242960396
+    m_Localized: EARN FREE REWARDS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 80699996242960397
+    m_Localized: '{0}M LEFT'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 80699996242960398
+    m_Localized: 'BEST: {0}M'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 80699996242960399
+    m_Localized: OPEN BETA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 80699996247154688
+    m_Localized: THIS GAME CONTAINS FLASHING LIGHTS AND FAST MOTION THAT MAY TRIGGER
+      SEIZURES IN PEOPLE WITH PHOTOSENSITIVE EPILEPSY. PLAYER DISCRETION IS ADVISED.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 80699996247154689
+    m_Localized: ARE YOU BACK? THE LAVA GOT YOU A GIFT!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 80701663755624448
+    m_Localized: INCREASE PROFIT
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

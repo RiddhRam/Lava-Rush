@@ -179,14 +179,14 @@ public class SupplyCrateDelegator : MonoBehaviour, IDataPersistence
             cashRewardAmount *= cratesAvailable;
             gemRewardAmount *= cratesAvailable;
             try {
-                AnalyticsDelegator.Instance.OpenCrate(true, cratesAvailable);
+                AnalyticsDelegator.Instance.OpenCrate(cratesAvailable);
             } catch {
             }
 
             UpdateCrateCount(0);
         } else {
             try {
-                AnalyticsDelegator.Instance.OpenCrate(false, 1);
+                AnalyticsDelegator.Instance.OpenCrate(1);
             } catch {
             }
 

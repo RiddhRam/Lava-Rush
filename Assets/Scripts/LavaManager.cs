@@ -108,6 +108,8 @@ public class LavaManager : MonoBehaviour
             StopCoroutine(adjustCameraHeight);
         }
         adjustCameraHeight = StartCoroutine(AdjustCameraHeight(3));
+
+        AnalyticsDelegator.Instance.StartRun();
     }
 
     public void RestartRun()
@@ -132,6 +134,8 @@ public class LavaManager : MonoBehaviour
         PlayerState.Instance.UpdateHighestMined(MineRenderer.Instance.currentMineValue);
 
         StartCoroutine(ShowGameOverScreen());
+
+        AnalyticsDelegator.Instance.EndRun((int) -PlayerMovement.Instance.transform.position.y);
     }
 
     private IEnumerator ShowGameOverScreen()

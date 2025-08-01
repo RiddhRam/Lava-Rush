@@ -148,7 +148,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 572918714064896
-    m_Localized: MELHORIAS
+    m_Localized: "ATUALIZA\xC7\xD5ES"
     m_Metadata:
       m_Items: []
   - m_Id: 572918730842112
@@ -1000,6 +1000,88 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 75331677813989376
     m_Localized: "SEUS DRONES MINERARAM ISSO ENQUANTO VOC\xCA ESTAVA FORA!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 80699996226183168
+    m_Localized: LAVA LENTA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 80699996242960384
+    m_Localized: "DURA\xC7\xC3O DA VELOCIDADE"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 80699996242960385
+    m_Localized: A LAVA SE MOVE MAIS DEVAGAR
+    m_Metadata:
+      m_Items: []
+  - m_Id: 80699996242960386
+    m_Localized: O IMPULSO DE VELOCIDADE DURA MAIS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 80699996242960387
+    m_Localized: JOGAR
+    m_Metadata:
+      m_Items: []
+  - m_Id: 80699996242960388
+    m_Localized: LOJA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 80699996242960389
+    m_Localized: DETALHES DA RODADA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 80699996242960390
+    m_Localized: "VOC\xCA ALCAN\xC7OU"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 80699996242960391
+    m_Localized: "VOC\xCA RECEBEU"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 80699996242960392
+    m_Localized: "IN\xCDCIO"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 80699996242960393
+    m_Localized: ATINGIR {0}M
+    m_Metadata:
+      m_Items: []
+  - m_Id: 80699996242960394
+    m_Localized: COLETE {0} EM DINHEIRO
+    m_Metadata:
+      m_Items: []
+  - m_Id: 80699996242960395
+    m_Localized: VIAJE {0}M
+    m_Metadata:
+      m_Items: []
+  - m_Id: 80699996242960396
+    m_Localized: GANHE RECOMPENSAS GRATUITAS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 80699996242960397
+    m_Localized: FALTAM {0}M
+    m_Metadata:
+      m_Items: []
+  - m_Id: 80699996242960398
+    m_Localized: 'MELHOR: {0}M'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 80699996242960399
+    m_Localized: BETA ABERTA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 80699996247154688
+    m_Localized: "ESTE JOGO CONT\xC9M LUZES PISCANTES E MOVIMENTO R\xC1PIDO QUE PODEM
+      DESENCADEAR CONVULS\xD5ES EM PESSOAS COM EPILEPSIA FOTOSENS\xCDVEL. A DISCRI\xC7\xC3O
+      DO JOGADOR \xC9 ACONSELHADA."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 80699996247154689
+    m_Localized: "VOC\xCA VOLTOU? A LAVA TE TROUXE UM PRESENTE!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 80701663755624448
+    m_Localized: AUMENTAR LUCRO
     m_Metadata:
       m_Items: []
   references:

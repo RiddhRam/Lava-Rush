@@ -31,7 +31,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 572918714064896
-    m_Localized: PAGPAPAUNLAD
+    m_Localized: UPGRADE
     m_Metadata:
       m_Items: []
   - m_Id: 1575220142083
@@ -1051,6 +1051,88 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 75331677813989376
     m_Localized: NAKAMINA ITO NG MGA DRONE MO HABANG WALA KA!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 80699996226183168
+    m_Localized: MABAGAL LAVA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 80699996242960384
+    m_Localized: TAGAL NG BILIS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 80699996242960385
+    m_Localized: MAS MABAGAL ANG GALAW LAVA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 80699996242960386
+    m_Localized: MAS MATAGAL ANG SPEED BOOST
+    m_Metadata:
+      m_Items: []
+  - m_Id: 80699996242960387
+    m_Localized: MAGLARO
+    m_Metadata:
+      m_Items: []
+  - m_Id: 80699996242960388
+    m_Localized: TINDHAN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 80699996242960389
+    m_Localized: DETALYE NG ROUND
+    m_Metadata:
+      m_Items: []
+  - m_Id: 80699996242960390
+    m_Localized: NAABOT MO
+    m_Metadata:
+      m_Items: []
+  - m_Id: 80699996242960391
+    m_Localized: NAKATANGGAP KA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 80699996242960392
+    m_Localized: BAHAY
+    m_Metadata:
+      m_Items: []
+  - m_Id: 80699996242960393
+    m_Localized: MAABOT ANG {0}M
+    m_Metadata:
+      m_Items: []
+  - m_Id: 80699996242960394
+    m_Localized: KUMOLEKTA NG {0} CASH
+    m_Metadata:
+      m_Items: []
+  - m_Id: 80699996242960395
+    m_Localized: MAGLAKABAY NG {0}M
+    m_Metadata:
+      m_Items: []
+  - m_Id: 80699996242960396
+    m_Localized: KUMITA NG LIBRENG MGA GANTIMPALA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 80699996242960397
+    m_Localized: '{0}M NA LANG'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 80699996242960398
+    m_Localized: 'PINAKAMAHUSAY: {0}M'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 80699996242960399
+    m_Localized: BUKAS NA BETA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 80699996247154688
+    m_Localized: ANG LARONG ITO AY MAY KUMIKINANG NA ILAW AT MABILIS NA GALAW NA
+      MAAARING MAGSANHI NG PAGKAKUMBULSYON SA MGA MAY PHOTOSENSITIVE EPILEPSY. MAGING
+      MAINGAT SA PAGLALARO.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 80699996247154689
+    m_Localized: "NAKABALIK KA NA? MAY REGALO SA\u2019YO ANG LAVA!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 80701663755624448
+    m_Localized: TAASAN ANG KITA
     m_Metadata:
       m_Items: []
   references:

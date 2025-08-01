@@ -1005,6 +1005,88 @@ MonoBehaviour:
     m_Localized: "VOS DRONES ONT MIN\xC9 CECI PENDANT VOTRE ABSENCE!"
     m_Metadata:
       m_Items: []
+  - m_Id: 80699996226183168
+    m_Localized: LAVE LENTE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 80699996242960384
+    m_Localized: "DUR\xC9E DE LA VITESSE"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 80699996242960385
+    m_Localized: "LA LAVE D\xC9PLACE PLUS LENTEMENT"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 80699996242960386
+    m_Localized: "L\u2019ACC\xC9L\xC9RATION DURE PLUS LONGTEMPS"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 80699996242960387
+    m_Localized: JOUER
+    m_Metadata:
+      m_Items: []
+  - m_Id: 80699996242960388
+    m_Localized: BOUTIQUE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 80699996242960389
+    m_Localized: "D\xC9TAILS DU TOUR"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 80699996242960390
+    m_Localized: VOUS AVEZ ATTEINT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 80699996242960391
+    m_Localized: "VOUS AVEZ RE\xC7U"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 80699996242960392
+    m_Localized: ACCUEIL
+    m_Metadata:
+      m_Items: []
+  - m_Id: 80699996242960393
+    m_Localized: ATTEIGNEZ {0}M
+    m_Metadata:
+      m_Items: []
+  - m_Id: 80699996242960394
+    m_Localized: COLLECTEZ {0} EN ARGENT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 80699996242960395
+    m_Localized: PARCOUREZ {0}M
+    m_Metadata:
+      m_Items: []
+  - m_Id: 80699996242960396
+    m_Localized: "GAGNEZ DES R\xC9COMPENSES GRATUITES"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 80699996242960397
+    m_Localized: PLUS QUE {0}M
+    m_Metadata:
+      m_Items: []
+  - m_Id: 80699996242960398
+    m_Localized: 'MEILLEUR : {0}M'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 80699996242960399
+    m_Localized: "B\xCATA OUVERT"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 80699996247154688
+    m_Localized: "CE JEU CONTIENT DES LUMI\xC8RES CLIGNOTANTES ET DES MOUVEMENTS
+      RAPIDES POUVANT D\xC9CLENCHER DES CRISES CHEZ LES PERSONNES ATTEINTES D'\xC9PILEPSIE
+      PHOTOSENSIBLE. LA PRUDENCE DU JOUEUR EST CONSEILL\xC9E."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 80699996247154689
+    m_Localized: "VOUS \xCATES DE RETOUR ? LA LAVE VOUS A APPORT\xC9 UN CADEAU !"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 80701663755624448
+    m_Localized: AUGMENTER LE PROFIT
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

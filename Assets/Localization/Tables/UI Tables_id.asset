@@ -31,7 +31,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 572918714064896
-    m_Localized: PEMBARUAN
+    m_Localized: PENINGKATAN
     m_Metadata:
       m_Items: []
   - m_Id: 1575220142083
@@ -998,6 +998,88 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 75331677813989376
     m_Localized: DRONE-MU MENAMBANG INI SAAT KAMU PERGI!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 80699996226183168
+    m_Localized: LAVA LAMBAT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 80699996242960384
+    m_Localized: DURASI KECEPATAN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 80699996242960385
+    m_Localized: LAVA BERGERAK LEBIH LAMBAT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 80699996242960386
+    m_Localized: SPEED BOOST BERTAHAN LEBIH LAMA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 80699996242960387
+    m_Localized: MAIN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 80699996242960388
+    m_Localized: TOKO
+    m_Metadata:
+      m_Items: []
+  - m_Id: 80699996242960389
+    m_Localized: RINCIAN PUTARAN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 80699996242960390
+    m_Localized: KAMU MENCAPAI
+    m_Metadata:
+      m_Items: []
+  - m_Id: 80699996242960391
+    m_Localized: KAMU MENERIMA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 80699996242960392
+    m_Localized: BERANDA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 80699996242960393
+    m_Localized: CAPAI {0}M
+    m_Metadata:
+      m_Items: []
+  - m_Id: 80699996242960394
+    m_Localized: KUMPULKAN {0} UANG TUNAI
+    m_Metadata:
+      m_Items: []
+  - m_Id: 80699996242960395
+    m_Localized: PERJALANAN {0}M
+    m_Metadata:
+      m_Items: []
+  - m_Id: 80699996242960396
+    m_Localized: DAPATKAN HADIAH GRATIS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 80699996242960397
+    m_Localized: TERSISA {0}M
+    m_Metadata:
+      m_Items: []
+  - m_Id: 80699996242960398
+    m_Localized: 'TERBAIK: {0}M'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 80699996242960399
+    m_Localized: BETA TERBUKA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 80699996247154688
+    m_Localized: GAME INI MENGANDUNG CAHAYA BERKEDIP DAN GERAKAN CEPAT YANG DAPAT
+      MEMICU KEJANG PADA PENDERITA EPILEPSI FOTOSENSITIF. DISARANKAN BERHATI-HATI
+      SA BERMAIN.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 80699996247154689
+    m_Localized: KAMU KEMBALI? LAVA PUNYA HADIAH UNTUKMU!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 80701663755624448
+    m_Localized: TINGKATKAN KEUNTUNGAN
     m_Metadata:
       m_Items: []
   references:
