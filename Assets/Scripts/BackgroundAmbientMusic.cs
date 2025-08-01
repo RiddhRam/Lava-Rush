@@ -11,6 +11,10 @@ public class BackgroundAmbientMusic : MonoBehaviour
 
     void Awake() {
         audioSource = GetComponent<AudioSource>();
+        
+        System.Random rng = new System.Random();
+        currentSongIndex = rng.Next(0, backgroundSongs.Length);
+
         audioSource.clip = backgroundSongs[currentSongIndex];
         audioSource.volume = backgroundSongVolumes[currentSongIndex];
         audioSource.Play();

@@ -26916,6 +26916,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 948047395218640557, guid: 92a8ed77f944b4a2ab5dcb16c6847972, type: 3}
+      propertyPath: 'backgroundSongVolumes.Array.data[0]'
+      value: 0.25
+      objectReference: {fileID: 0}
+    - target: {fileID: 948047395218640557, guid: 92a8ed77f944b4a2ab5dcb16c6847972, type: 3}
+      propertyPath: 'backgroundSongVolumes.Array.data[3]'
+      value: 0.12
+      objectReference: {fileID: 0}
     - target: {fileID: 4956953126896218270, guid: 92a8ed77f944b4a2ab5dcb16c6847972, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
       value: 0

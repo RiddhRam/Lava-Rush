@@ -143,15 +143,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   backgroundSongs:
-  - {fileID: 8300000, guid: 106e82a2bf6c04a2b947a221ea0c420a, type: 3}
-  - {fileID: 8300000, guid: 9bed57e6a51af4a7fa3c9acb8c6cec2a, type: 3}
-  - {fileID: 8300000, guid: b22cb376638214c4f8125013bd948c9d, type: 3}
+  - {fileID: 8300000, guid: ffab19bb8c8f341b2a454e7583c7141e, type: 3}
   - {fileID: 8300000, guid: bd2fb23ff029c43d882d7e6e0d4c8959, type: 3}
+  - {fileID: 8300000, guid: efab0d4920f07440ea017194013b5779, type: 3}
+  - {fileID: 8300000, guid: 1cd5966cfed3048d8845503adbe78859, type: 3}
   backgroundSongVolumes:
   - 0.2
+  - 0.3
   - 0.2
-  - 0.2
-  - 0.2
+  - 0.1
 --- !u!1 &3775891092986871421
 GameObject:
   m_ObjectHideFlags: 0
