@@ -85,6 +85,10 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
     private Dictionary<string, int> quantities = new();
     [SerializeField] ParticleSystem vacuumPrefab;
 
+    [Header("Audio")]
+    public AudioSource audioSource;
+    public AudioClip audioClip;
+
     [Header("Cache")]
     private readonly Queue<ParticleSystem> particlePool = new();
     private List<GameObject> mineTilemaps;
@@ -621,8 +625,6 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
                 if (generateParticles)
                 {
                     SpawnVacuum(tileToDestroy, vehiclePos, new(157 / 255f, 253 / 255f, 254 / 255f));
-                    FlashVignette();
-                    ShortSpeedBurst();
                 }
             }
             else
@@ -646,6 +648,12 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
             {
                 quantities[cashTileName]++;
             }
+        }
+
+        if (oresMined > 0)
+        {
+            FlashVignette();
+            ShortSpeedBurst();
         }
 
         // Finally delete the tiles
@@ -746,6 +754,8 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
         float t = 0f;
 
         playerMovement.SetSpeed(playerMovement.GetOriginalSpeed() * 1.5f);
+
+        PlaySpeedBoostAudio();
 
         while (t < duration)
         {
@@ -925,8 +935,7 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
     }
 
     // Get the tilemap's index number
-    public int CalculateTileMapPos(Vector2Int tilePos)
-    {
+    public int CalculateTileMapPos(Vector2Int tilePos) {
         // Mine is offset by 5, and factor in the grid height too
         // Calculate row and clamp
 
@@ -940,7 +949,16 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
         return (chunkRow - 1) * -gridSize.y - 5 - localY;
     }
 
-    private void SaveGame() {
+    private void PlaySpeedBoostAudio()
+    {
+        if (audioSource.isPlaying)
+            return;
+
+        AudioDelegator.Instance.PlayAudio(audioSource, audioClip, 0.3f);
+    }
+
+    private void SaveGame()
+    {
         if (!DataPersistenceManager.Instance)
         {
             return;
@@ -1038,11 +1056,6 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
     public int GetAllTimeLowestDepth()
     {
         return alltimeLowestDepth;
-    }
-
-    public void SetVisionRadius(int newRadius)
-    {
-        visionRadius = newRadius;
     }
 
     public int GetVisionRadius() {

@@ -1,9 +1,6 @@
-using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Tilemaps;
-using UnityEngine.UI;
-using TMPro;
 
 public class DrillerController : MonoBehaviour
 {
@@ -15,22 +12,11 @@ public class DrillerController : MonoBehaviour
     [SerializeField] private int drillTier;
     // Does nothing, just for showing the user in the Garage
     public int width;
-    public int endurance;
-    private float coolRate = 0.5f; // 0.5f * 50fps = 25/second
     [SerializeField] private long price;
-    [SerializeField] private float profitMultiplier;
 
     [Header("Upgrade Bay Info")]
     public int drillerIndex; // Position in the garage
     public int drillTypeIndex; // Corresponds to sprite's position in allNormalDrills in VehicleUpgradeBayManager
-
-    [Header("Audio")]
-    private AudioSource vehicleSoundEffects;
-    private AudioClip[] drillBlockSoundEffects;
-    private float[] drillBlockVolumes;
-    // Same thing as the error counter, but with an actual timer
-    private DateTime audioTimer = DateTime.Now;
-    private int lastAudioUsed = -1;
     
     [Header("Drilling")]
     private BoxCollider2D boxCollider2D;
@@ -44,9 +30,7 @@ public class DrillerController : MonoBehaviour
     private Tilemap tilemap;
     private Vector3Int spriteTilePos;
     private TileBase tileToDestroy;
-    private int randomIndex;
     readonly List<Vector2Int> currentTilePositions = new();
-    System.Random rng = new();
 
     void Start()
     {
@@ -59,10 +43,6 @@ public class DrillerController : MonoBehaviour
         rotatedOffset = boxCollider2D.offset;
 
         radius = Mathf.RoundToInt(GetComponent<BoxCollider2D>().size.x);
-
-        vehicleSoundEffects = GameObject.Find("Vehicle Sound Effects").GetComponent<AudioSource>();
-        drillBlockSoundEffects = GameObject.Find("Sound Holder").GetComponent<SoundHolder>().drillBlockSoundEffects;
-        drillBlockVolumes = GameObject.Find("Sound Holder").GetComponent<SoundHolder>().drillBlockVolumes;
     }
 
     // Can't use OverlapBoxNonAlloc anymore in Unity 6 and higher
@@ -104,8 +84,6 @@ public class DrillerController : MonoBehaviour
             if (currentTilePositions.Count > 0)
             {
                 mineRenderer.DestroyTiles(currentTilePositions, false, (transform.position + transform.parent.position) / 2, true);
-
-                PlayAudio();
             }
         }
     }
@@ -138,58 +116,9 @@ public class DrillerController : MonoBehaviour
         return playerSpeed;
     }
 
-    public int GetDrillTier()
-    {
-        return drillTier;
-    }
-
     public long GetPrice()
     {
         return price;
     }
 
-    public void SetProfitMultiplier(float newProfitMultiplier)
-    {
-        this.profitMultiplier = newProfitMultiplier;
-    }
-
-    public float GetCoolRate()
-    {
-        return coolRate;
-    }
-
-    public void SetCoolRate(float newRate)
-    {
-        coolRate = newRate;
-    }
-
-    public void PlayAudio()
-    {
-        // Wait at least 1000 miliseconds before playing audio again
-        if ((DateTime.Now - audioTimer).TotalMilliseconds < 1000)
-        {
-            return;
-        }
-
-        audioTimer = DateTime.Now;
-
-        // 50% chance of not playing audio
-        if (rng.NextDouble() < 0.66)
-        {
-            return;
-        }
-
-        // Make sure we are not using the same audio twice in a row
-        // Theoretically, this loop can get stuck forever but very unlikely
-        randomIndex = UnityEngine.Random.Range(0, drillBlockSoundEffects.Length);
-
-        while (randomIndex == lastAudioUsed)
-        {
-            randomIndex = UnityEngine.Random.Range(0, drillBlockSoundEffects.Length);
-        }
-
-        lastAudioUsed = randomIndex;
-
-        AudioDelegator.Instance.PlayAudio(vehicleSoundEffects, drillBlockSoundEffects[randomIndex], drillBlockVolumes[randomIndex]);
-    }
 }

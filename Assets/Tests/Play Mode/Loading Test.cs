@@ -111,17 +111,6 @@ public class LoadingTest
         Assert.AreEqual(dataPersistenceManager.fileName, "ryd");
         Assert.False(dataPersistenceManager.adConsent);
 
-        // Sound Holder
-        SoundHolder soundHolder = GameObject.Find("Sound Holder").GetComponent<SoundHolder>();
-
-        Assert.AreEqual(soundHolder.drillBlockSoundEffects[0].name, "Drill Block 1");
-        Assert.AreEqual(soundHolder.drillBlockSoundEffects[1].name, "Drill Block 2");
-        Assert.AreEqual(soundHolder.drillBlockSoundEffects[2].name, "Drill Block 3");
-
-        Assert.AreEqual(soundHolder.drillBlockVolumes[0], 0.02, 0.001);
-        Assert.AreEqual(soundHolder.drillBlockVolumes[1], 0.04, 0.001);
-        Assert.AreEqual(soundHolder.drillBlockVolumes[2], 0.075, 0.001);
-
         // Ads
         AdDelegator adDelegator = AdDelegator.Instance;
 

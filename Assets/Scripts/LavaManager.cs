@@ -27,6 +27,10 @@ public class LavaManager : MonoBehaviour
     public float throbDuration = 1f;
     public Transform driedMagma;
 
+    [Header("Audio")]
+    public AudioSource audioSource;
+    public AudioClip audioClip;
+
     [Header("UI")]
     public GameObject gameOverScreen;
     public TextMeshProUGUI cashEarnedText;
@@ -134,6 +138,8 @@ public class LavaManager : MonoBehaviour
         PlayerState.Instance.UpdateHighestMined(MineRenderer.Instance.currentMineValue);
 
         StartCoroutine(ShowGameOverScreen());
+
+        AudioDelegator.Instance.PlayAudio(audioSource, audioClip, 0.6f);
 
         AnalyticsDelegator.Instance.EndRun((int) -PlayerMovement.Instance.transform.position.y);
     }

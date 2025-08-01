@@ -35,6 +35,10 @@ public class UpgradesDelegator : MonoBehaviour, IDataPersistence
     readonly HashSet<Vector2Int> tilesToDestroy = new();
     readonly HashSet<Vector2Int> tilesToReveal = new();
 
+    [Header("Audio")]
+    public AudioSource audioSource;
+    public AudioClip audioClip;
+
     // Cache
     Tilemap tilemap;
     Vector3Int spriteTilePos;
@@ -337,6 +341,8 @@ public class UpgradesDelegator : MonoBehaviour, IDataPersistence
         SetUpgradePriceAndLevel(powerIndex);
 
         powers[powerIndex].UpdatePower();
+
+        AudioDelegator.Instance.PlayAudio(audioSource, audioClip, 0.25f);
 
         AnalyticsDelegator.Instance.TechLabUpgrade(powerName);
     }

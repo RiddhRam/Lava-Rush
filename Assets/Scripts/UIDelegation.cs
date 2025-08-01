@@ -34,15 +34,10 @@ public class UIDelegation : MonoBehaviour
 
     public float fadeDuration = 0.25f;
 
-    public OreDelegation oreDelegation;
-
     void Start()
     {
 
-        if (!oreDelegation) {
-            Debug.Log("No ore delegation");
-            return;
-        }
+        gameObject.SetActive(true);
     }
 
     public void CloseActiveElement()

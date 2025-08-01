@@ -33,6 +33,11 @@ public class DailyChallengeDelegator : MonoBehaviour, IDataPersistence
     public Slider superChallengeSlider;
     public TextMeshProUGUI superChallengeTimerText;
     public TextMeshProUGUI superChallengeProgressText;
+
+    [Header("Audio")]
+    public AudioSource audioSource;
+    public AudioClip audioClip;
+
     [Header("Extra")]
     public GameObject challengeNoticeIcon;
 
@@ -393,6 +398,9 @@ public class DailyChallengeDelegator : MonoBehaviour, IDataPersistence
         PlayerState.Instance.AddGems((long)rewardAmounts[challengeIndex]);
         DisableChallengeButton(challengeIndex);
         challengeProgress[5]++;
+
+        AudioDelegator.Instance.PlayAudio(audioSource, audioClip, 0.25f);
+
         AnalyticsDelegator.Instance.CollectChallengeReward(selectedChallenges[challengeIndex]);
 
         UpdateDisplay();

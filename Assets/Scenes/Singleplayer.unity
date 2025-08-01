@@ -14100,6 +14100,8 @@ MonoBehaviour:
   lava: {fileID: 1594739531}
   throbDuration: 2.5
   driedMagma: {fileID: 696535973}
+  audioSource: {fileID: 421432858}
+  audioClip: {fileID: 8300000, guid: 423070bcc934d4d4ca81d21c4d758fd8, type: 3}
   gameOverScreen: {fileID: 1325544304}
   cashEarnedText: {fileID: 1542735425}
   lowestDepthText: {fileID: 1110510529}
@@ -15122,6 +15124,10 @@ PrefabInstance:
       propertyPath: dailyTimer
       value: 
       objectReference: {fileID: 716016731}
+    - target: {fileID: 2979408765284337763, guid: eb98f7397794642eca54e27c7eb53661, type: 3}
+      propertyPath: audioSource
+      value: 
+      objectReference: {fileID: 421432858}
     - target: {fileID: 2979408765284337763, guid: eb98f7397794642eca54e27c7eb53661, type: 3}
       propertyPath: playerState
       value: 
@@ -26611,6 +26617,14 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1255712811}
     - target: {fileID: 5397357773619342391, guid: 2e3dd66bf204b45619262a39fe382750, type: 3}
+      propertyPath: audioSource
+      value: 
+      objectReference: {fileID: 155794456}
+    - target: {fileID: 5397357773619342391, guid: 2e3dd66bf204b45619262a39fe382750, type: 3}
+      propertyPath: soundVolume
+      value: 0.25
+      objectReference: {fileID: 0}
+    - target: {fileID: 5397357773619342391, guid: 2e3dd66bf204b45619262a39fe382750, type: 3}
       propertyPath: mineValueText
       value: 
       objectReference: {fileID: 0}
@@ -26962,6 +26976,8 @@ MonoBehaviour:
   - {fileID: 596697621}
   defaultMaterial: {fileID: 0}
   surveyRadarColor: {r: 0, g: 0, b: 0, a: 0}
+  audioSource: {fileID: 421432858}
+  audioClip: {fileID: 8300000, guid: f898ee83a6a1d4995ba571e34e95b2da, type: 3}
   powerUpgradeLevels:
     keys: []
     values: 
