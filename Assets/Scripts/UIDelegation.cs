@@ -8,9 +8,9 @@ using UnityEngine.UI;
 public class UIDelegation : MonoBehaviour
 {
     private static UIDelegation _instance;
-    public static UIDelegation Instance 
+    public static UIDelegation Instance
     {
-        get  
+        get
         {
             if (_instance == null)
             {
@@ -55,7 +55,7 @@ public class UIDelegation : MonoBehaviour
         }
 
         StartCoroutine(FadeAndScaleOut(backgroundDarkness.GetComponent<CanvasGroup>()));
-        
+
         RevealAll();
     }
 
@@ -69,14 +69,17 @@ public class UIDelegation : MonoBehaviour
     }
 
     // Used after closing a secondary element
-    public void RevealAll() {
+    public void RevealAll()
+    {
 
-        for (int i = 0; i < primaryElements.Length; i++) {
+        for (int i = 0; i < primaryElements.Length; i++)
+        {
             // Reset all buttons back to scale 1. 
             // Need to do this because the button that was pressed down will be at 0.95 still 
             // since it didn't get the pointer up event if it was clicked
             UIButton uiButton = primaryElements[i].GetComponent<UIButton>();
-            if (uiButton) {
+            if (uiButton)
+            {
                 StartCoroutine(uiButton.ResetScale());
             }
 
@@ -110,7 +113,7 @@ public class UIDelegation : MonoBehaviour
         }
 
         StartCoroutine(FadeAndScaleIn(element.GetComponent<CanvasGroup>(), element.GetComponent<RectTransform>()));
-        
+
         AnalyticsDelegator.Instance.OpenUIPanel(element.name);
     }
 
@@ -164,7 +167,7 @@ public class UIDelegation : MonoBehaviour
             rt.localScale = fullOpenScale;
         }
         canvasGroup.alpha = 1f;
-        
+
         if (outline)
         {
             outline.enabled = true;
@@ -267,8 +270,9 @@ public class UIDelegation : MonoBehaviour
         renderTexture.depthStencilFormat = UnityEngine.Experimental.Rendering.GraphicsFormat.S8_UInt;
         renderTexture.Create();
     }
-    
-    public void ShowError(string error, params object[] args) {
+
+    public void ShowError(string error, params object[] args)
+    {
         GameObject errorInstance = Instantiate(errorMessage);
 
         string message = GetLocalizedValue(error, args);
@@ -276,7 +280,7 @@ public class UIDelegation : MonoBehaviour
 
         // Place it within the UI
         errorInstance.transform.SetParent(transform, false);
-        errorInstance.transform.localPosition = new(0, 400 ,0);
+        errorInstance.transform.localPosition = new(0, 400, 0);
 
         AnalyticsDelegator.Instance.ShowError(error);
     }
@@ -285,14 +289,20 @@ public class UIDelegation : MonoBehaviour
     {
         var table = LocalizationSettings.StringDatabase.GetTable("UI Tables");
 
-        StringTableEntry entry = table.GetEntry(key);;
+        StringTableEntry entry = table.GetEntry(key); ;
 
         // If no translation, just return the key
-        if (entry == null) {
+        if (entry == null)
+        {
             return string.Format(key, args);
         }
 
         // Use string.Format to replace placeholders with arguments
         return string.Format(entry.LocalizedValue, args);
+    }
+
+    public void OpenPrivacyPolicy()
+    {
+        Application.OpenURL("https://rydstudios.com/privacy");
     }
 }
