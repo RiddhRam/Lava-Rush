@@ -1082,6 +1082,14 @@ MonoBehaviour:
     m_Localized: TINGKATKAN KEUNTUNGAN
     m_Metadata:
       m_Items: []
+  - m_Id: 81206158029742080
+    m_Localized: LARI DARI LAVA YANG JATUH
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81206158050713600
+    m_Localized: HINDARI RINTANGAN MERAH
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

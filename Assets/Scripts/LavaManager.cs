@@ -82,7 +82,14 @@ public class LavaManager : MonoBehaviour
 
         GameCameraController.Instance.cameraShake = throbDuration;
 
-        transform.position -= new Vector3(0f, speed * GetSpeedModifier() * (1 - UpgradesDelegator.Instance.lavaBoost/100), 0f);
+        float speedToUse = speed * GetSpeedModifier() * (1 - UpgradesDelegator.Instance.lavaBoost / 100);
+        // Clamp at the start of the game
+        if (transform.position.y > -500 && speedToUse > 0.07f)
+        {
+            speedToUse = 0.07f;
+        }
+
+        transform.position -= new Vector3(0f, speedToUse, 0f);
         
         // Cannot trail the player by too far
         if (transform.position.y > playerY + maxFollowDistance + halfHeight)
@@ -221,7 +228,7 @@ public class LavaManager : MonoBehaviour
     public float GetSpeedModifier()
     {
         // The distance at which the max speed is reached
-        const float maxSpeedDistance = 5000f;
+        const float maxSpeedDistance = 4000f;
 
         float t = Mathf.Clamp01(-transform.position.y / maxSpeedDistance);
         // 3x total boost

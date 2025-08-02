@@ -1078,6 +1078,14 @@ MonoBehaviour:
     m_Localized: AUMENTAR GANANCIA
     m_Metadata:
       m_Items: []
+  - m_Id: 81206158029742080
+    m_Localized: HUYE DE LA LAVA QUE CAE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81206158050713600
+    m_Localized: "EVITA LOS OBST\xC1CULOS ROJOS"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

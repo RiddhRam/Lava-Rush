@@ -41,6 +41,7 @@ public class JoystickMovement : MonoBehaviour
         }
 
         LavaManager.Instance.roundActive = true;
+        TutorialManager.Instance.instructionText.SetActive(false);
 
         Vector2 localPoint = Input.mousePosition;
 

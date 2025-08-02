@@ -102,7 +102,7 @@ public class UIDelegation : MonoBehaviour
     // Reveal a single element, typically a secondary element, and only used after HideAll()
     public void RevealElement(GameObject element)
     {
-        if (!element.name.Contains("Game Over Panel") && !element.name.Contains("Important Info"))
+        if (!element.name.Contains("Game Over Panel") && !element.name.Contains("Important Info") && !element.name.Contains("Tutorial Instruction"))
         {
             ToggleBackgroundDarkness(true);
         }

@@ -23,7 +23,7 @@ public class TutorialManager : MonoBehaviour, IDataPersistence
     }
 
     [Header("Other")]
-    public TextMeshProUGUI instructionText;
+    public GameObject instructionText;
     public bool finishedTutorial;
     public int tutorialScreenIndex = 0; // Tracks the current tutorial screen
     public GameObject pointArrow;
@@ -59,6 +59,7 @@ public class TutorialManager : MonoBehaviour, IDataPersistence
                 // Signifies camera and everything is in place, but lava isn't moving yet
                 yield return new WaitUntil(() => Mathf.Approximately(GameCameraController.Instance.verticalAdjustment, 3));
                 TellPlayerToMove();
+                ShowHowToPlayInstruction();
             }
             // Wait for game to end
             else if (tutorialScreenIndex == 1)
@@ -68,7 +69,7 @@ public class TutorialManager : MonoBehaviour, IDataPersistence
                 {
                     playButton.onClick.Invoke();
                 }
-                
+
                 yield return new WaitUntil(() => LavaManager.Instance.roundActive);
                 // Signifies end of round
                 yield return new WaitUntil(() => !LavaManager.Instance.roundActive);
@@ -246,6 +247,11 @@ public class TutorialManager : MonoBehaviour, IDataPersistence
             movementJoystick.GetChild(i).localPosition = new(300, -540);
             movementJoystick.GetChild(i).gameObject.SetActive(true);
         }
+    }
+
+    public void ShowHowToPlayInstruction()
+    {
+        UIDelegation.Instance.RevealElement(instructionText);
     }
 
     public void LoadData(GameData data)

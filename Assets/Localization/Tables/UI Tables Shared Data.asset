@@ -1056,6 +1056,14 @@ MonoBehaviour:
     m_Key: INCREASE PROFIT
     m_Metadata:
       m_Items: []
+  - m_Id: 81206158029742080
+    m_Key: RUN FROM THE FALLING LAVA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81206158050713600
+    m_Key: AVOID RED OBSTACLES
+    m_Metadata:
+      m_Items: []
   - m_Id: 22121283280953345
     m_Key: YOU RECIEVED
     m_Metadata:

@@ -1238,6 +1238,16 @@ MonoBehaviour:
     m_Localized: "\u092E\u0941\u0928\u093E\u092B\u093E \u092C\u0922\u093C\u093E\u090F\u0902"
     m_Metadata:
       m_Items: []
+  - m_Id: 81206158029742080
+    m_Localized: "\u0917\u093F\u0930\u0924\u0947 \u0939\u0941\u090F \u0932\u093E\u0935\u093E
+      \u0938\u0947 \u092D\u093E\u0917\u094B"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81206158050713600
+    m_Localized: "\u0932\u093E\u0932 \u092C\u093E\u0927\u093E\u0913\u0902 \u0938\u0947
+      \u092C\u091A\u0947\u0902"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

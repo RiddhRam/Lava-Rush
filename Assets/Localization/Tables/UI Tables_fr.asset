@@ -1087,6 +1087,14 @@ MonoBehaviour:
     m_Localized: AUGMENTER LE PROFIT
     m_Metadata:
       m_Items: []
+  - m_Id: 81206158029742080
+    m_Localized: FUYEZ LA LAVE QUI TOMBE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81206158050713600
+    m_Localized: "\xC9VITEZ LES OBSTACLES ROUGES"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
