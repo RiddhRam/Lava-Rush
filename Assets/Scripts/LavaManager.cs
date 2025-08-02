@@ -43,6 +43,7 @@ public class LavaManager : MonoBehaviour
     private float lavaOriginalY;
 
     public bool roundActive = false;
+    public bool pauseGame = false;
 
     private Coroutine adjustCameraHeight;
 
@@ -58,7 +59,7 @@ public class LavaManager : MonoBehaviour
     void FixedUpdate()
     {
     
-        if (!roundActive)
+        if (!roundActive || pauseGame)
         {
             return;
         }

@@ -99,14 +99,19 @@ public class UIDelegation : MonoBehaviour
     // Reveal a single element, typically a secondary element, and only used after HideAll()
     public void RevealElement(GameObject element)
     {
-        AnalyticsDelegator.Instance.OpenUIPanel(element.name);
-
         if (!element.name.Contains("Game Over Panel") && !element.name.Contains("Important Info"))
         {
             ToggleBackgroundDarkness(true);
         }
 
+        if (element.name.Contains("Settings"))
+        {
+            LavaManager.Instance.pauseGame = true;
+        }
+
         StartCoroutine(FadeAndScaleIn(element.GetComponent<CanvasGroup>(), element.GetComponent<RectTransform>()));
+        
+        AnalyticsDelegator.Instance.OpenUIPanel(element.name);
     }
 
     // Used when closing a secondary element
@@ -209,6 +214,11 @@ public class UIDelegation : MonoBehaviour
             rt.localScale = fullOpenScale;
         }
         canvasGroup.alpha = 0f;
+
+        if (canvasGroup.name.Contains("Settings"))
+        {
+            LavaManager.Instance.pauseGame = false;
+        }
     }
 
     // Get the scale of that a panel should be after opening
