@@ -70,27 +70,31 @@ public class SupplyCrateDelegator : MonoBehaviour, IDataPersistence
         metersNeededMainBarText.text = GetLocalizedValue("{0}M LEFT", metersLeft);
     }
 
-    public void UpdateProgressToNextCrate(int amount) {
+    public void UpdateProgressToNextCrate(int amount, bool updateDisplays) {
         progressToNextCrate = amount;
-        CheckIfEarnedNewCrate();
+        CheckIfEarnedNewCrate(updateDisplays);
     }
 
-    public void ChangeProgressToNextCrate(int amount) {
+    public void ChangeProgressToNextCrate(int amount, bool updateDisplays) {
         progressToNextCrate += amount;
-        CheckIfEarnedNewCrate();
+        CheckIfEarnedNewCrate(updateDisplays);
     }
 
-    public void CheckIfEarnedNewCrate() {
+    public void CheckIfEarnedNewCrate(bool updateDisplays = true) {
         // If we haven't earned a crate yet
         if (progressToNextCrate < metersNeededToDestroy)
         {
-            UpdateMetersNeededBars();
+            if (updateDisplays)
+            {
+                UpdateMetersNeededBars();
+            }
+            
             return;
         }
 
-        ChangeCrateCount(1);
+        ChangeCrateCount(1, updateDisplays);
         // Doesn't cause an infinite recursion loop because of the if statement above
-        UpdateProgressToNextCrate(0);
+        UpdateProgressToNextCrate(0, updateDisplays);
     }
 
     public void UpdateCrateCount(int newCount) {
@@ -98,9 +102,13 @@ public class SupplyCrateDelegator : MonoBehaviour, IDataPersistence
         UpdateCrateDisplay();
     }
 
-    public void ChangeCrateCount(int amount) {
+    public void ChangeCrateCount(int amount, bool updateDisplays) {
         cratesAvailable += amount;
-        UpdateCrateDisplay();
+
+        if (updateDisplays)
+        {
+            UpdateCrateDisplay();
+        }
     }
 
     public void UpdateCrateDisplay() {
@@ -190,7 +198,7 @@ public class SupplyCrateDelegator : MonoBehaviour, IDataPersistence
             } catch {
             }
 
-            ChangeCrateCount(-1);
+            ChangeCrateCount(-1, true);
         }
 
         cashReward.text = playerState.FormatPrice(cashRewardAmount);
@@ -263,7 +271,7 @@ public class SupplyCrateDelegator : MonoBehaviour, IDataPersistence
         }
 
         UpdateCrateCount(cratesAvailable);
-        UpdateProgressToNextCrate(progressToNextCrate);
+        UpdateProgressToNextCrate(progressToNextCrate, true);
     }
 
     public void SaveData(ref GameData data)

@@ -261,7 +261,8 @@ public class PlayerState : MonoBehaviour, IDataPersistence
         // Total 5 xp for mining an ore
         userXP += 4 * oresMined + amount;
 
-        UpdateXPDisplays();
+        // Don't need to do this, the scene reloads after each run
+        //UpdateXPDisplays();
     }
 
     private void UpdateSubtractedAmount(GameObject objectBeingPurchased)

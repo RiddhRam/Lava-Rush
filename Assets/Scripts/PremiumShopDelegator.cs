@@ -145,7 +145,7 @@ public class PremiumShopDelegator : MonoBehaviour
                 // Add cash if the bundle includes it
                 if (bundle.crates > 0)
                 {
-                    supplyCrateDelegator.ChangeCrateCount(bundle.crates);
+                    supplyCrateDelegator.ChangeCrateCount(bundle.crates, true);
                     Debug.Log("Added " + bundle.crates + " crates from bundle");
                 }
 

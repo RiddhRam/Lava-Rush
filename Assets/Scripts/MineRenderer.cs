@@ -25,7 +25,6 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
 
     // Have to change through hierarchy not through here
     [SerializeField] private int visionRadius;
-    public GameObject largeFogOfWar;
     public GameObject mineTilemapPrefab;  // Reference to the Tilemap component
     public TileBase mineBackgroundRuleTile;
     public TileBase unknownTile;
@@ -38,7 +37,7 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
     // MUST BE AN EVEN NUMBER
     private const int maxTilemapsAtOnce = 10;
     // Half the width of the map, measured in tiles
-    private readonly Vector2Int gridSize = new(38, 12);
+    private readonly Vector2Int gridSize = new(28, 12);
     // Array of tile values for each chunk in each tilemap (row)
     // [chunk row] [tile world x-coordinate] [tile world y-coordinate]
     // Tiles will start in unplaced, then are copied (but not removed) to revealed when revealed, then remove from unplaced and revealed and placed in destroyed when destroyed
@@ -436,8 +435,8 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
         }
 
         int gaps = 2;
-        const int minGapWidth = 7;
-        const int largeGapWidth = 10;
+        const int minGapWidth = 6;
+        const int largeGapWidth = 8;
         int widthToUse = minGapWidth;
 
         // When further down, and 33% chance

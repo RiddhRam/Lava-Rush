@@ -84,7 +84,7 @@ public class PlayerMovement : MonoBehaviour
             // Reward tracking
             int distanceTraveled = lowestDepth - currentDepth;
             DailyChallengeDelegator.Instance.DepthTraveled(distanceTraveled);
-            SupplyCrateDelegator.Instance.ChangeProgressToNextCrate(distanceTraveled);
+            SupplyCrateDelegator.Instance.ChangeProgressToNextCrate(distanceTraveled, false);
             DailyChallengeDelegator.Instance.NewDepthReached(-lowestDepth);
 
             lowestDepth = currentDepth;
