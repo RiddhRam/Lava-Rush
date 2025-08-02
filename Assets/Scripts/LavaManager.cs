@@ -219,7 +219,10 @@ public class LavaManager : MonoBehaviour
 
     public float GetSpeedModifier()
     {
-        float t = Mathf.Clamp01(-transform.position.y / 6000f);
+        // The distance at which the max speed is reached
+        const float maxSpeedDistance = 50000f;
+
+        float t = Mathf.Clamp01(-transform.position.y / maxSpeedDistance);
         // 3x total boost
         return 1f + Mathf.SmoothStep(0f, 2f, t);
     }

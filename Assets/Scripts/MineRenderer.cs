@@ -292,6 +292,23 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
         // x = x coordinate of tile
         SerializableDictionary<Vector2Int, int> unplacedTilemapsTileValue = new();
 
+        List<Vector3Int> tilePositions = GetAllTilePositions(mineTilemap);
+
+        int size = (gridSize.x * gridSize.y) + tilePositions.Count;
+
+        Vector3Int[] tilesToSet = new Vector3Int[size];
+        TileBase[] tilesBeingChanged = new TileBase[size];
+
+        // Manually destroy all the previous tiles
+        for (int i = 0; i != tilePositions.Count; i++)
+        {
+            tilesToSet[i] = tilePositions[i];
+            tilesBeingChanged[i] = null;
+        }
+
+        // Pick off from this index
+        int count = tilePositions.Count;
+
         // Set the base tiles of the chunk to unknown tile
         for (int y = 0; y < gridSize.y; y++)
         {
@@ -303,9 +320,14 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
                 // Level 1 base tile = 0, level 2 = 4, level 3 = 8
                 unplacedTilemapsTileValue.Add(new(tilePosition.x, tilePosition.y), 0);
 
-                mineTilemap.SetTile(tilePosition, unknownTile);
+                tilesToSet[count] = tilePosition;
+                tilesBeingChanged[count] = unknownTile;
+
+                count++;
             }
         }
+
+        mineTilemap.SetTiles(tilesToSet, tilesBeingChanged);
 
         // Now place ore veins and obstacles throughout the chunk
         GenerateOreVeins(ref unplacedTilemapsTileValue, chunkRow);
@@ -315,6 +337,7 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
 
         // This makes it so frustum culling for the tilemap renderers is accurate and based on the position of the tiles,
         // not the tilemap
+        // Also makes it easier to manually find each tile position
         mineTilemap.CompressBounds();
 
         tilemaps[chunkRow - 1] = mineTilemap;
@@ -957,8 +980,7 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
         AudioDelegator.Instance.PlayAudio(audioSource, audioClip, 0.5f);
     }
 
-    private void SaveGame()
-    {
+    private void SaveGame() {
         if (!DataPersistenceManager.Instance)
         {
             return;
@@ -979,13 +1001,31 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
         // Get the Tilemap component from the GameObject
         tilemapToReturn = obj.GetComponent<Tilemap>();
 
-        // Empty the map
-        tilemapToReturn.ClearAllTiles();
-
         mineTilemaps.Insert(0, obj);
     }
+    
+    private List<Vector3Int> GetAllTilePositions(Tilemap tilemap)
+    {
+        List<Vector3Int> positions = new List<Vector3Int>();
+        BoundsInt bounds = tilemap.cellBounds;
 
-    public IEnumerator ReturnAllObjectsToPool() {
+        for (int x = bounds.xMin; x < bounds.xMax; x++)
+        {
+            for (int y = bounds.yMin; y < bounds.yMax; y++)
+            {
+                Vector3Int pos = new Vector3Int(x, y, 0);
+                if (tilemap.HasTile(pos))
+                {
+                    positions.Add(pos);
+                }
+            }
+        }
+
+        return positions;
+    }
+
+    public IEnumerator ReturnAllObjectsToPool()
+    {
 
         if (alreadyBeingReturned)
         {
