@@ -35,7 +35,7 @@ public class GameCameraController : MonoBehaviour
     private const float positionSmoothTime = 0.09f;
 
     const float targetAspect = 9f / 16f;
-    const float originalOrthographicSize = 24.85f;
+    const float originalOrthographicSize = 33f;
 
     [Header("References")]
     private Camera mainCamera;

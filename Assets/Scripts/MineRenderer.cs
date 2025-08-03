@@ -435,7 +435,7 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
         }
 
         int gaps = 2;
-        const int minGapWidth = 6;
+        const int minGapWidth = 7;
         const int largeGapWidth = 8;
         int widthToUse = minGapWidth;
 
