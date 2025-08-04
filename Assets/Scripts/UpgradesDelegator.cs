@@ -255,6 +255,7 @@ public class UpgradesDelegator : MonoBehaviour, IDataPersistence
         
         StartCoroutine(DestroyGroundCollider(colliderObject));
 
+        // OUTDATED, WE USe A NEW ALGORITHM NOW WHICH DOES NOT USE PHYSICS
         // Very similar to what is used in Driller Controller
         // Have to multiply size by 2.5f, because for some reason it misses tilemaps sometimes
         Collider2D[] colliders = Physics2D.OverlapBoxAll(playerVehicle.position, new(destroyRadius * 2.5f, destroyRadius * 2.5f), 0);
@@ -270,7 +271,8 @@ public class UpgradesDelegator : MonoBehaviour, IDataPersistence
                 continue;
             }
 
-            tilemap = mineRenderer.tilemapsDictionary[collision.name];
+            // OUTDATED, WE USe A NEW ALGORITHM NOW WHICH DOES NOT USE PHYSICS
+            //tilemap = mineRenderer.tilemapsDictionary[collision.name];
 
             tilesToDestroy.Clear();
             // Iterate over nearby tiles within the radius

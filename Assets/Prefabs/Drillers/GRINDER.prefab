@@ -132,7 +132,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 2.5, y: 2.5}
+  m_Size: {x: 2.9, y: 2.9}
   m_EdgeRadius: 0
 --- !u!1 &2638658903114079042
 GameObject:
@@ -356,9 +356,7 @@ MonoBehaviour:
   playerSpeed: 5
   drillTier: 1
   width: 3
-  endurance: 90
   price: 0
-  profitMultiplier: 0
   drillerIndex: 0
   drillTypeIndex: 0
 --- !u!61 &7150747408986875578
@@ -405,5 +403,5 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 2.5, y: 1}
+  m_Size: {x: 2, y: 1}
   m_EdgeRadius: 0
