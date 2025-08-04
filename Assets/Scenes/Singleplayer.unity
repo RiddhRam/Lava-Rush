@@ -453,6 +453,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f3d952913015d4708ba8e148e0672d4a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!4 &280785362 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 7809294192886512447, guid: 2e3dd66bf204b45619262a39fe382750, type: 3}
+  m_PrefabInstance: {fileID: 6070635390797036892}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &281006380 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 2767353678735182598, guid: 3e0214594aec14f1d92165a785b06ee9, type: 3}
@@ -26299,6 +26304,10 @@ PrefabInstance:
       propertyPath: audioDelegator
       value: 
       objectReference: {fileID: 178773787}
+    - target: {fileID: 5397357773619342391, guid: 2e3dd66bf204b45619262a39fe382750, type: 3}
+      propertyPath: mapEdgeBorders
+      value: 
+      objectReference: {fileID: 280785362}
     - target: {fileID: 5397357773619342391, guid: 2e3dd66bf204b45619262a39fe382750, type: 3}
       propertyPath: bestScoreMenuText
       value: 

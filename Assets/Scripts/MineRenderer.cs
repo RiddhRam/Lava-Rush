@@ -23,6 +23,7 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
         }
     }
 
+    [Header("Tilemaps")]
     // Have to change through hierarchy not through here
     [SerializeField] private int visionRadius;
     public GameObject mineTilemapPrefab;  // Reference to the Tilemap component
@@ -56,6 +57,8 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
     // Array of the tilemap Game objects, same as above, but in a 2d array rather than a dictionary with the string as the key
     public Dictionary<int, Tilemap> tilemaps = new();
     readonly List<int> tilemapsNeeded = new List<int>();
+
+    public Transform mapEdgeBorders;
 
     private int alltimeLowestDepth;
 
@@ -177,6 +180,10 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
 
     void Update() {
         int playerPos = (int)PlayerMovement.Instance.transform.position.y;
+        // Map edge borders
+        mapEdgeBorders.position = new(0, playerPos, 0);
+
+        // Tilemaps
         int midway = maxTilemapsAtOnce / 2 - 1;
 
         // Destroy all previous tilemaps no longer needed, and create new ones further down
@@ -453,6 +460,7 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
             obstacleTilePositions.Add(obstacleTilePos);
         }
 
+        // IF YOU CHANGE gaps OR minGapWidth, CHANGE THE CONSTANT IN Awake() TOO
         int gaps = 2;
         const int minGapWidth = 7;
         const int largeGapWidth = 8;
@@ -1025,6 +1033,8 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
         boxCollider2D.size = Vector3.one;
 
         obstacle.SetActive(false);
+
+        obstacle.transform.SetParent(transform);
 
         return obstacle;
     }
