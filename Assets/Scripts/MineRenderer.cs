@@ -38,7 +38,7 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
     // MUST BE AN EVEN NUMBER
     private const int maxTilemapsAtOnce = 10;
     // Half the width of the map, measured in tiles
-    private readonly Vector2Int gridSize = new(28, 12);
+    private readonly Vector2Int gridSize = new(36, 12);
     // Array of tile values for each chunk in each tilemap (row)
     // [chunk row] [tile world x-coordinate] [tile world y-coordinate]
     // Tiles will start in unplaced, then are copied (but not removed) to revealed when revealed, then remove from unplaced and revealed and placed in destroyed when destroyed
