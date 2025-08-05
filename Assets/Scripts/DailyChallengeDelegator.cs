@@ -270,7 +270,7 @@ public class DailyChallengeDelegator : MonoBehaviour, IDataPersistence
             challengeTextMeshes[i].text = GetLocalizedValue(challengeTypes[selectedChallenges[i]], challengeValues[i], oreName);
             rewardTextMeshes[i].text = rewardAmounts[i].ToString();
             challengeProgressSliders[i].value = (float)challengeProgress[i] / challengeValues[i];
-            challengeProgressSlidersText[i].text = challengeProgress[i].ToString();
+            challengeProgressSlidersText[i].text = Math.Floor(challengeProgress[i]).ToString();
 
             // Determine whether to notify player or not
             if (challengeProgress[i] >= challengeValues[i] && !challengeCollection[i])
@@ -338,6 +338,12 @@ public class DailyChallengeDelegator : MonoBehaviour, IDataPersistence
         // Find all challenges which ask for traveling a certain distance
         for (int i = 0; i != selectedChallenges.Length; i++)
         {
+            // If super challenge index, and super challenge is not active, skip
+            if (i == 0 && (superChallengeTimer == superChallengeStartTimer || superChallengeTimer == 0))
+            {
+                continue;
+            }
+
             // Make sure its the travel depth challenge
             if (selectedChallenges[i] != 3)
             {
@@ -353,6 +359,12 @@ public class DailyChallengeDelegator : MonoBehaviour, IDataPersistence
         // Find all challenges which ask for reaching a certain depth
         for (int i = 0; i != selectedChallenges.Length; i++)
         {
+            // If super challenge index, and super challenge is not active, skip
+            if (i == 0 && (superChallengeTimer == superChallengeStartTimer || superChallengeTimer == 0))
+            {
+                continue;
+            }
+            
             // Make sure its the reach depth challenge
             if (selectedChallenges[i] != 1)
             {

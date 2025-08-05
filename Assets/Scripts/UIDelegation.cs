@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.Localization.Settings;
@@ -31,12 +32,22 @@ public class UIDelegation : MonoBehaviour
     public GameObject materialButton;
     public GameObject errorMessage;
     public GameObject backgroundDarkness;
+    public RectTransform importantInfoCashIcon;
+
+    public Queue<GameObject> cashPickUpObjects = new();
+    public GameObject cashPickUpPrefab;
 
     public float fadeDuration = 0.25f;
 
+    private Camera camera;
+    private RectTransform rectTransform;
+
     void Start()
     {
+        camera = Camera.main;
 
+        rectTransform = GetComponent<RectTransform>();
+        
         gameObject.SetActive(true);
     }
 
@@ -283,6 +294,46 @@ public class UIDelegation : MonoBehaviour
         errorInstance.transform.localPosition = new(0, 400, 0);
 
         AnalyticsDelegator.Instance.ShowError(error);
+    }
+
+    public void CreateCashPickUpObject()
+    {
+        GameObject obj = Instantiate(cashPickUpPrefab);
+        obj.transform.SetParent(transform);
+
+        cashPickUpObjects.Enqueue(obj);
+
+        obj.SetActive(false);
+    }
+
+    public void ShowCashPickUpPrefab(Vector3 worldPosition) {
+        if (cashPickUpObjects.Count <= 0) {
+            CreateCashPickUpObject();
+        }
+
+        GameObject obj = cashPickUpObjects.Dequeue();
+        // Place where the ore was destroyed
+        //obj.transform.position = 
+
+        // 1) get screen point
+        Vector3 screenPos = camera.WorldToScreenPoint(worldPosition);
+
+        RectTransform uiElementRect = obj.GetComponent<RectTransform>();
+
+        Vector2 localPoint;
+        RectTransformUtility.ScreenPointToLocalPointInRectangle(
+            rectTransform,
+            screenPos,
+            null,
+            out localPoint
+        );
+
+        // 3) assign
+        uiElementRect.localPosition = localPoint;
+
+        obj.transform.localScale = new(0.5f, 0.5f, 0.5f);
+
+        obj.SetActive(true);
     }
 
     private string GetLocalizedValue(string key, params object[] args)

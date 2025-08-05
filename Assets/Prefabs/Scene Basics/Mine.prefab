@@ -356,7 +356,8 @@ MonoBehaviour:
   rockTile: {fileID: 11400000, guid: b08b25b5facac4e60913f5a32d60775e, type: 2}
   cashTile: {fileID: 11400000, guid: 6c7fbae7c6557444f9c8f7ef6d811dc4, type: 2}
   obstacleTile: {fileID: 11400000, guid: b968bb5867add409aa0bcc9380eb7194, type: 2}
-  mapEdgeBorders: {fileID: 0}
+  obstacleTilePrefab: {fileID: 8011384243817957493, guid: 724425de31f9f4362807546bde46daaa, type: 3}
+  mapEdgeBorders: {fileID: 7809294192886512447}
   seed: 0
   highestRow: 0
   mineInitialization: 0

@@ -58,6 +58,8 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
     public Dictionary<int, Tilemap> tilemaps = new();
     readonly List<int> tilemapsNeeded = new List<int>();
 
+    public GameObject obstacleTilePrefab;
+
     public Transform mapEdgeBorders;
 
     private int alltimeLowestDepth;
@@ -161,7 +163,8 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
 
             tilemapsNeeded.Add(-1);
 
-            for (int j = 0; j != 14; j++)
+            // 7 = minGapWidth, 2 = number of gaps, 36 = tilemap width. 22 = max number of obstacle tiles per tilemap. Only 1 in 3 tilemaps have obstacles so create about 9 per tilemap
+            for (int j = 0; j != 9; j++)
             {
                 GameObject obstacle = CreateNewObstacleTile();
                 ReturnObstacleTile(obstacle);
@@ -169,12 +172,14 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
         }
 
         // Create particle object pool
-        for (int i = 0; i != 40; i++)
+        for (int i = 0; i != 30; i++)
         {
             var ps = Instantiate(vacuumPrefab, new(), Quaternion.identity);
 
             ps.gameObject.SetActive(false);
             particlePool.Enqueue(ps);
+
+            UIDelegation.Instance.CreateCashPickUpObject();
         }
     }
 
@@ -415,8 +420,7 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
         }
     }
 
-    public HashSet<Vector2Int> GenerateObstacles(ref SerializableDictionary<Vector2Int, int> unplacedTilemapsTileValue, int chunkRow, string tileMapName)
-    {
+    public HashSet<Vector2Int> GenerateObstacles(ref SerializableDictionary<Vector2Int, int> unplacedTilemapsTileValue, int chunkRow, string tileMapName) {
         // We will reveal the obstacles before the player even reaches them, so they can plan out a route
         HashSet<Vector2Int> tilesToReveal = new();
 
@@ -470,12 +474,12 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
         if (chunkRow > 120 && rng.NextDouble() < 0.33)
         {
             gaps = 1;
+        }
 
-            // Not too far down and 90% chance
-            if (rng.NextDouble() < 0.9 && chunkRow < 220)
-            {
-                widthToUse = largeGapWidth;
-            }
+        // Before 8000 (8000 / gridSize.y = 666.66) and 33% change
+        if (chunkRow < 666 && rng.NextDouble() < 0.33)
+        {
+            widthToUse = largeGapWidth;
         }
 
         List<int> gapStarts = new();
@@ -689,6 +693,7 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
                 if (generateParticles)
                 {
                     SpawnVacuum(tileToDestroy, vehiclePos, new(157 / 255f, 253 / 255f, 254 / 255f));
+                    UIDelegation.Instance.ShowCashPickUpPrefab(tileToDestroy);
                 }
             }
             else
@@ -1028,9 +1033,7 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
 
     public GameObject CreateNewObstacleTile()
     {
-        GameObject obstacle = new("Tile Obstacle");
-        BoxCollider2D boxCollider2D = obstacle.AddComponent<BoxCollider2D>();
-        boxCollider2D.size = Vector3.one;
+        GameObject obstacle = Instantiate(obstacleTilePrefab);
 
         obstacle.SetActive(false);
 
