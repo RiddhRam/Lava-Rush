@@ -535,31 +535,32 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
             // horizontalObstacleTile
             unplacedTilemapsTileValue[obstacleTilePos] = 2;
 
-            // Determine if we need another tile
-            // One tile to the left
-            if (gapXs.Contains(i - 1) && i != 0)
+            // Determine if we need to use another tilebase
+            // If none to the right or left
+            if (gapXs.Contains(i - 1) && i != 0 && gapXs.Contains(i + 1) && i != gridSize.x - 1)
             {
-                // none to the right
+                // loneObstacleTile
+                unplacedTilemapsTileValue[obstacleTilePos] = 8;
+            }
+            // None to the left
+            else if (gapXs.Contains(i - 1) && i != 0)
+            {
+                // One obstacle to the right
                 if (!gapXs.Contains(i + 1))
                 {
                     // horizontalLeftObstacleTile
                     unplacedTilemapsTileValue[obstacleTilePos] = 3;
                 }
             }
-            // One tile to the right
+            // None to the right
             else if (gapXs.Contains(i + 1) && i != gridSize.x - 1)
             {
-                // none to the left
+                // One obstacle to the left
                 if (!gapXs.Contains(i - 1))
                 {
                     // horizontalRightObstacleTile
                     unplacedTilemapsTileValue[obstacleTilePos] = 4;
                 }
-            }
-            // If none to the right or left
-            else if (gapXs.Contains(i - 1) && i != 0 && gapXs.Contains(i + 1) && i != gridSize.x - 1)
-            {
-                unplacedTilemapsTileValue[obstacleTilePos] = 8;
             }
             
             tilesToReveal.Add(obstacleTilePos);
