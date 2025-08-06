@@ -39,7 +39,7 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
     public TileBase horizontalObstacleTile;
     public TileBase horizontalLeftObstacleTile;
     public TileBase horizontalRightObstacleTile;
-
+    public TileBase loneObstacleTile;
 
     // MUST BE AN EVEN NUMBER
     private const int maxTilemapsAtOnce = 10;
@@ -132,7 +132,6 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
     TileBase[] tilesBeingRevealed;
     Vector3Int vectorValue;
     Tilemap mineTilemap;
-    Vector2Int tilePosition;
     private bool cloudLoading = false;
     // Actually current blocks mined, not ores. And its lifetime ores, not the current run
     public System.Numerics.BigInteger blocksMined = 0;
@@ -360,12 +359,13 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
         }
 
         mineTilemap.SetTiles(tilesToSet, tilesBeingChanged);
+        HashSet<Vector2Int> tilesToReveal = new();
 
         // Now place ore veins and obstacles throughout the chunk
-        GenerateOreVeins(ref unplacedTilemapsTileValue, chunkRow);
+        GenerateOreVeins(ref unplacedTilemapsTileValue, ref tilesToReveal, chunkRow);
 
         // The obstacles will be revealed to the player, before they even reach it
-        HashSet<Vector2Int> tilesToReveal = GenerateObstacles(ref unplacedTilemapsTileValue, chunkRow, tileMapName);
+        GenerateObstacles(ref unplacedTilemapsTileValue, ref tilesToReveal, chunkRow, tileMapName);
 
         // This makes it so frustum culling for the tilemap renderers is accurate and based on the position of the tiles,
         // not the tilemap
@@ -380,8 +380,12 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
         RevealTiles(tilesToReveal);
     }
 
-    private void GenerateOreVeins(ref SerializableDictionary<Vector2Int, int> unplacedTilemapsTileValue, int chunkRow)
+    private void GenerateOreVeins(ref SerializableDictionary<Vector2Int, int> unplacedTilemapsTileValue, ref HashSet<Vector2Int> tilesToReveal, int chunkRow)
     {
+        // We will reveal the ores before the player even reaches them, so they can stay engaged and actually mine things on purpose
+        // If we don't reveal these, they will just feel like they are meant to avoid obstacles
+        // This gives them constant rewards throughout the game and gives more decisions for the player to make
+
         Random.InitState(seedInUse + chunkRow);
         int veinCount = Random.Range(minVeinCount, maxVeinCount);
 
@@ -417,18 +421,18 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
                     }
 
                     // Get the position and place the ore in the SerializableDictionary
-                    tilePosition = new(tileX - mapHalfLength, CalculateTileYPos(chunkRow, tileY));
+                    Vector2Int tilePosition = new(tileX - mapHalfLength, CalculateTileYPos(chunkRow, tileY));
 
                     unplacedTilemapsTileValue[tilePosition] = 1;
+                    tilesToReveal.Add(tilePosition);
                     count++;
                 }
             }
         }
     }
 
-    public HashSet<Vector2Int> GenerateObstacles(ref SerializableDictionary<Vector2Int, int> unplacedTilemapsTileValue, int chunkRow, string tileMapName) {
+    public void GenerateObstacles(ref SerializableDictionary<Vector2Int, int> unplacedTilemapsTileValue, ref HashSet<Vector2Int> tilesToReveal, int chunkRow, string tileMapName) {
         // We will reveal the obstacles before the player even reaches them, so they can plan out a route
-        HashSet<Vector2Int> tilesToReveal = new();
 
         // This ensures that the obstacles aren't too close to the edge
         // Why?
@@ -472,7 +476,7 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
 
         if (globalY == -1)
         {
-            return tilesToReveal;
+            return;
         }
 
         // IF YOU CHANGE gaps OR minGapWidth, CHANGE THE CONSTANT IN Awake() TOO
@@ -552,7 +556,12 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
                     unplacedTilemapsTileValue[obstacleTilePos] = 4;
                 }
             }
-
+            // If none to the right or left
+            else if (gapXs.Contains(i - 1) && i != 0 && gapXs.Contains(i + 1) && i != gridSize.x - 1)
+            {
+                unplacedTilemapsTileValue[obstacleTilePos] = 8;
+            }
+            
             tilesToReveal.Add(obstacleTilePos);
             obstacleTilePositions.Add(obstacleTilePos);
         }
@@ -566,10 +575,11 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
             tilesToReveal.Remove(gapTilePos);
             obstacleTilePositions.Remove(gapTilePos);
         }
-
-        // Place obstacles to where the remaining obstacle tiles are
+        
+        // Track the objects we get from the pool so we can return it later
         HashSet<GameObject> obstacleTilesForTilemap = new();
 
+        // Place obstacles to where the remaining obstacle tiles are
         foreach (var obstacleTilePos in obstacleTilePositions)
         {
             GameObject obstacleTile = GetObstacleTile();
@@ -580,7 +590,7 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
 
         tileObstaclesForTilemaps[tileMapName] = obstacleTilesForTilemap;
 
-        return tilesToReveal;
+        return;
     }
 
     public void RevealTiles(HashSet<Vector2Int> tilesToReveal) {
@@ -944,6 +954,10 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
         // Compare the names only
 
         // Obstacle tiles
+        if (tileToIdentify.name == loneObstacleTile.name)
+        {
+            return 8;
+        }
         if (tileToIdentify.name == verticalRightObstacleTile.name)
         {
             return 7;
@@ -983,6 +997,8 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
 
         switch (tileIndex)
         {
+            case 8:
+                return loneObstacleTile;
             case 7:
                 return verticalRightObstacleTile;
             case 6:

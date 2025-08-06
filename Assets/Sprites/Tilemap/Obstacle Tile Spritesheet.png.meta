@@ -3,8 +3,8 @@ guid: 0c499637d7ed34345b9f83e11df01569
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 7311404220963312193
-    second: Obstacle Tile Spritesheet 1_0
+      213: 4777802469811468059
+    second: Obstacle Tile Spritesheet_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -139,10 +139,10 @@ TextureImporter:
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: 0
+      tessellationDetail: -1
       bones: []
-      spriteID: 8dd8ccd7c57064740b5e3b52c8483ec6
-      internalID: 640332824
+      spriteID: b17b81c480a2e4240800000000000000
+      internalID: 4777802469811468059
       vertices: []
       indices: 
       edges: []
@@ -163,8 +163,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 5b0b3fe9c22a6473ca3a6c9acb0d298f
-      internalID: -1861429011
+      spriteID: 11613803735284c9284e0cbf0542b4aa
+      internalID: 849617968
       vertices: []
       indices: 
       edges: []
@@ -185,8 +185,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 260c4ff8f03c047f78a68f5ba64418fd
-      internalID: -524647532
+      spriteID: 32fbef2bb72794d00bc06c1513a1e838
+      internalID: -704869955
       vertices: []
       indices: 
       edges: []
@@ -207,8 +207,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d9eb1e2b8e7f940448d1cccbf139d7ee
-      internalID: -53220838
+      spriteID: 13808da37fd8e4947bef300e1d8d608c
+      internalID: 2070870496
       vertices: []
       indices: 
       edges: []
@@ -229,8 +229,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e7cc30c9a2d8546d1876fd9eb2d92785
-      internalID: 828339474
+      spriteID: 482c3c63a427a44f3a9b17a614b36b29
+      internalID: -791546816
       vertices: []
       indices: 
       edges: []
@@ -251,8 +251,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 88fb7bfbf87c046be974169df87f28ed
-      internalID: 5417198
+      spriteID: dc492543debb4443dbe94ebab24d994b
+      internalID: 1220187742
       vertices: []
       indices: 
       edges: []
@@ -273,8 +273,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 27d0b0f3cbe2f46e8ad2cc07163be37d
-      internalID: -1752747457
+      spriteID: d0befcee54bef4767b3fad23d4865d7f
+      internalID: -1403072894
       vertices: []
       indices: 
       edges: []
@@ -295,8 +295,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8066b4d739a6f4318b83366da3e7a9a2
-      internalID: -565484447
+      spriteID: 09cb2b343c7d44c88a47005755e01126
+      internalID: 233405446
       vertices: []
       indices: 
       edges: []
@@ -317,8 +317,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 942d91746332244de95131d1d690cd26
-      internalID: -1691614200
+      spriteID: 45716233419b546d49ade34c38ecd8cd
+      internalID: 980946999
       vertices: []
       indices: 
       edges: []
@@ -339,8 +339,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4bcfd0183570540e3856ebc00fe6ae35
-      internalID: -584921192
+      spriteID: 3548f24ce5f444806b94feb4dec159c3
+      internalID: 1257492970
       vertices: []
       indices: 
       edges: []
@@ -361,8 +361,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7815dc9079d9a43dd9a41f2c457c48c6
-      internalID: -653134055
+      spriteID: 68485dd0a5c7a4347a5506695ce0a01c
+      internalID: 1208897922
       vertices: []
       indices: 
       edges: []
@@ -383,8 +383,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 980ddc44a53b9410db17d6bfd8aa6539
-      internalID: -352140981
+      spriteID: 49bc798ca8c334bd2b1708ca36310fb8
+      internalID: 125841751
       vertices: []
       indices: 
       edges: []
@@ -405,8 +405,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f89181795ce264b2682af2ebfbf4fb16
-      internalID: -353313129
+      spriteID: b38c6cc8b0b824e1eaeb22e0a25d3fbd
+      internalID: -1571387672
       vertices: []
       indices: 
       edges: []
@@ -427,8 +427,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7d6bcf75782e245b49472bc9989c5774
-      internalID: 2011862721
+      spriteID: c6c4dd6776c954bca8498319a15f63f8
+      internalID: 143785675
       vertices: []
       indices: 
       edges: []
@@ -437,8 +437,8 @@ TextureImporter:
       name: Obstacle Tile Spritesheet_14
       rect:
         serializedVersion: 2
-        x: 0
-        y: 32
+        x: 128
+        y: 64
         width: 32
         height: 32
       alignment: 0
@@ -449,8 +449,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: eca4b0680bb784c6694766fd045c86d3
-      internalID: -1461547528
+      spriteID: 485f398b8d1e04a83a5eb0ac4e04d793
+      internalID: -1541810377
       vertices: []
       indices: 
       edges: []
@@ -459,6 +459,28 @@ TextureImporter:
       name: Obstacle Tile Spritesheet_15
       rect:
         serializedVersion: 2
+        x: 0
+        y: 32
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 19eaf77a1cda34c13834243f2ee48adb
+      internalID: -1842812607
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Obstacle Tile Spritesheet_16
+      rect:
+        serializedVersion: 2
         x: 32
         y: 32
         width: 32
@@ -471,14 +493,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d814754aa34ab415b992f9166f515893
-      internalID: -1204192374
+      spriteID: e127deb3b6da5406383e7091e1a01b75
+      internalID: 1231805596
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Obstacle Tile Spritesheet_16
+      name: Obstacle Tile Spritesheet_17
       rect:
         serializedVersion: 2
         x: 64
@@ -493,14 +515,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ef1c2db50692b407da28e9bbf6b2e68a
-      internalID: 585593576
+      spriteID: 63bed4ae788c74433a9627a2077a7e91
+      internalID: 633499006
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Obstacle Tile Spritesheet_17
+      name: Obstacle Tile Spritesheet_18
       rect:
         serializedVersion: 2
         x: 96
@@ -515,14 +537,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: fba672498c1784b65bb877e52fb4896b
-      internalID: -940043536
+      spriteID: 9bd6dd3da99f34fc3add8b97e022de8b
+      internalID: -1929919202
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Obstacle Tile Spritesheet_18
+      name: Obstacle Tile Spritesheet_19
       rect:
         serializedVersion: 2
         x: 0
@@ -537,14 +559,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 86aad2f49b70c4f18ae9fc4d21ebc581
-      internalID: 497554819
+      spriteID: abd12ee78057f4f5fa97ad64d77c205d
+      internalID: -1429474300
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Obstacle Tile Spritesheet_19
+      name: Obstacle Tile Spritesheet_20
       rect:
         serializedVersion: 2
         x: 32
@@ -559,14 +581,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8cdf88b2fedd74905968f6a2b1ccf158
-      internalID: 1341374893
+      spriteID: 51da933abb0f04ae2b136fe4dbb53edc
+      internalID: 560722413
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Obstacle Tile Spritesheet_20
+      name: Obstacle Tile Spritesheet_21
       rect:
         serializedVersion: 2
         x: 64
@@ -581,14 +603,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6f5f8e097dda14b8e9dcfcba677b6fbb
-      internalID: 1178747129
+      spriteID: 0926e16e053724a0ea23806ab2937def
+      internalID: 805856509
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Obstacle Tile Spritesheet_21
+      name: Obstacle Tile Spritesheet_22
       rect:
         serializedVersion: 2
         x: 96
@@ -603,8 +625,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c7a78232cb0904e8285b81df659e8e66
-      internalID: -1463395748
+      spriteID: 7cd949320057142e5ae801dfb34e93ec
+      internalID: 1707758985
       vertices: []
       indices: 
       edges: []
@@ -613,7 +635,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 1c1541196f093495ca52f67e2d66b9ae
+    spriteID: 9c951afe0da8f40eaa49744c8616e971
     internalID: 0
     vertices: []
     indices: 
@@ -625,28 +647,29 @@ TextureImporter:
       - key: SpriteEditor.SliceSettings
         value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":32.0,"y":32.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"slicingType":1,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
-      Obstacle Tile Spritesheet_0: 640332824
-      Obstacle Tile Spritesheet_1: -1861429011
-      Obstacle Tile Spritesheet_10: -653134055
-      Obstacle Tile Spritesheet_11: -352140981
-      Obstacle Tile Spritesheet_12: -353313129
-      Obstacle Tile Spritesheet_13: 2011862721
-      Obstacle Tile Spritesheet_14: -1461547528
-      Obstacle Tile Spritesheet_15: -1204192374
-      Obstacle Tile Spritesheet_16: 585593576
-      Obstacle Tile Spritesheet_17: -940043536
-      Obstacle Tile Spritesheet_18: 497554819
-      Obstacle Tile Spritesheet_19: 1341374893
-      Obstacle Tile Spritesheet_2: -524647532
-      Obstacle Tile Spritesheet_20: 1178747129
-      Obstacle Tile Spritesheet_21: -1463395748
-      Obstacle Tile Spritesheet_3: -53220838
-      Obstacle Tile Spritesheet_4: 828339474
-      Obstacle Tile Spritesheet_5: 5417198
-      Obstacle Tile Spritesheet_6: -1752747457
-      Obstacle Tile Spritesheet_7: -565484447
-      Obstacle Tile Spritesheet_8: -1691614200
-      Obstacle Tile Spritesheet_9: -584921192
+      Obstacle Tile Spritesheet_0: 4777802469811468059
+      Obstacle Tile Spritesheet_1: 849617968
+      Obstacle Tile Spritesheet_10: 1208897922
+      Obstacle Tile Spritesheet_11: 125841751
+      Obstacle Tile Spritesheet_12: -1571387672
+      Obstacle Tile Spritesheet_13: 143785675
+      Obstacle Tile Spritesheet_14: -1541810377
+      Obstacle Tile Spritesheet_15: -1842812607
+      Obstacle Tile Spritesheet_16: 1231805596
+      Obstacle Tile Spritesheet_17: 633499006
+      Obstacle Tile Spritesheet_18: -1929919202
+      Obstacle Tile Spritesheet_19: -1429474300
+      Obstacle Tile Spritesheet_2: -704869955
+      Obstacle Tile Spritesheet_20: 560722413
+      Obstacle Tile Spritesheet_21: 805856509
+      Obstacle Tile Spritesheet_22: 1707758985
+      Obstacle Tile Spritesheet_3: 2070870496
+      Obstacle Tile Spritesheet_4: -791546816
+      Obstacle Tile Spritesheet_5: 1220187742
+      Obstacle Tile Spritesheet_6: -1403072894
+      Obstacle Tile Spritesheet_7: 233405446
+      Obstacle Tile Spritesheet_8: 980946999
+      Obstacle Tile Spritesheet_9: 1257492970
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
