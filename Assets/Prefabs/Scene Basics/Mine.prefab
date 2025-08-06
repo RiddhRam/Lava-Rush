@@ -355,7 +355,12 @@ MonoBehaviour:
   unknownTile: {fileID: 11400000, guid: ce4126fcb414141c3932232d868e8cf4, type: 2}
   rockTile: {fileID: 11400000, guid: b08b25b5facac4e60913f5a32d60775e, type: 2}
   cashTile: {fileID: 11400000, guid: 6c7fbae7c6557444f9c8f7ef6d811dc4, type: 2}
-  obstacleTile: {fileID: 11400000, guid: b968bb5867add409aa0bcc9380eb7194, type: 2}
+  verticalObstacleTile: {fileID: 11400000, guid: 7a671eec21fc2414e84c3613372631a0, type: 2}
+  verticalRightObstacleTile: {fileID: 11400000, guid: f37181ab419f24e118d95ef7d811a4fb, type: 2}
+  verticalLeftObstacleTile: {fileID: 11400000, guid: dab4a25362b4a49aeb21d1dc7f5fb02e, type: 2}
+  horizontalObstacleTile: {fileID: 11400000, guid: c162b2d27e0dc47c29df140c4b89e0ce, type: 2}
+  horizontalLeftObstacleTile: {fileID: 11400000, guid: b968bb5867add409aa0bcc9380eb7194, type: 2}
+  horizontalRightObstacleTile: {fileID: 11400000, guid: 51507f11bf69043149088bb82b014425, type: 2}
   obstacleTilePrefab: {fileID: 8011384243817957493, guid: 724425de31f9f4362807546bde46daaa, type: 3}
   mapEdgeBorders: {fileID: 7809294192886512447}
   seed: 0

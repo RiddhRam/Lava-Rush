@@ -108,7 +108,8 @@ public class DrillerController : MonoBehaviour
 
         tileToDestroy = tilemap.GetTile(currentTilePos);
 
-        if (MineRenderer.Instance.GetTileIndex(tileToDestroy) == 2)
+        // Can't destroy obstacle tiles
+        if (MineRenderer.Instance.GetTileIndex(tileToDestroy) >= 2)
         {
             return;
         }

@@ -33,7 +33,13 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
 
     // These are used to reveal which tile is at a position, includes base rock tile, and ores
     public TileBase cashTile;
-    public TileBase obstacleTile;
+    public TileBase verticalObstacleTile;
+    public TileBase verticalRightObstacleTile;
+    public TileBase verticalLeftObstacleTile;
+    public TileBase horizontalObstacleTile;
+    public TileBase horizontalLeftObstacleTile;
+    public TileBase horizontalRightObstacleTile;
+
 
     // MUST BE AN EVEN NUMBER
     private const int maxTilemapsAtOnce = 10;
@@ -424,25 +430,6 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
         // We will reveal the obstacles before the player even reaches them, so they can plan out a route
         HashSet<Vector2Int> tilesToReveal = new();
 
-        // Add borders to the edge of the map
-        for (int i = CalculateTileYPos(chunkRow, 0); i != CalculateTileYPos(chunkRow, gridSize.y); i--)
-        {
-            Vector2Int leftTilePos = new(-1 - mapHalfLength, i);
-            unplacedTilemapsTileValue[leftTilePos] = 2;
-
-            Vector2Int rightTilePos = new(mapHalfLength, i);
-            unplacedTilemapsTileValue[rightTilePos] = 2;
-
-            tilesToReveal.Add(leftTilePos);
-            tilesToReveal.Add(rightTilePos);
-        }
-
-        // No obstacles for the start, or every 3 third tilemap
-        if (chunkRow < 6 || chunkRow % 3 != 0)
-        {
-            return tilesToReveal;
-        }
-
         // This ensures that the obstacles aren't too close to the edge
         // Why?
         // There is a (very rare) edge where the obstacle of one tilemap is placed at the very last row
@@ -452,16 +439,40 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
         // THIS EDGE CASE DOESN'T APPLY ANYMORE BECAUSE NOW NO CONSECUTIVE TILEMAPS HAVE OBSTACLES BUT I'M STILL LEAVING IT HERE
         int y = rng.Next(0, gridSize.y - 8);
 
-        HashSet<Vector2Int> obstacleTilePositions = new();
+        int globalY;
 
-        // Fill the entire row with obstacles
-        for (int i = 0; i != gridSize.x; i++)
+        // No mid map obstacles for the start, or every 3 third tilemap. Only edge obstacles
+        if (chunkRow < 6 || chunkRow % 3 != 0)
         {
-            Vector2Int obstacleTilePos = new(i - mapHalfLength, CalculateTileYPos(chunkRow, y));
-            unplacedTilemapsTileValue[obstacleTilePos] = 2;
+            globalY = -1;
+        }
+        else
+        {
+            globalY = CalculateTileYPos(chunkRow, y);
+        }
 
-            tilesToReveal.Add(obstacleTilePos);
-            obstacleTilePositions.Add(obstacleTilePos);
+        // Add borders to the edge of the map
+        for (int i = CalculateTileYPos(chunkRow, 0); i != CalculateTileYPos(chunkRow, gridSize.y); i--)
+        {
+            Vector2Int leftTilePos = new(-1 - mapHalfLength, i);
+            unplacedTilemapsTileValue[leftTilePos] = 5;
+
+            Vector2Int rightTilePos = new(mapHalfLength, i);
+            unplacedTilemapsTileValue[rightTilePos] = 5;
+
+            if (i == globalY)
+            {
+                unplacedTilemapsTileValue[leftTilePos] = 7;
+                unplacedTilemapsTileValue[rightTilePos] = 6;
+            }
+
+            tilesToReveal.Add(leftTilePos);
+            tilesToReveal.Add(rightTilePos);
+        }
+
+        if (globalY == -1)
+        {
+            return tilesToReveal;
         }
 
         // IF YOU CHANGE gaps OR minGapWidth, CHANGE THE CONSTANT IN Awake() TOO
@@ -482,41 +493,78 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
             widthToUse = largeGapWidth;
         }
 
-        List<int> gapStarts = new();
+        // X values of where the gaps are
+        HashSet<int> gapXs = new();
 
         // Create gaps that do not overlap
-        for (int i = 0; i != gaps; i++)
+        for (int i = 0; i < gaps; i++)
         {
-            int startX = -1;
-            // In case of infinite loop edge cases (not really necessary but still)
+            int startX;
             int attempts = 0;
 
+            // find a start that doesn't overlap any existing occupied X
             do
             {
                 startX = rng.Next(0, gridSize.x - widthToUse + 1);
+                attempts++;
             }
-            while (gapStarts.Any(existing => startX < existing + widthToUse && existing < startX + widthToUse)
-            && attempts < 300);
+            // check if any of the widthToUse cells collide, and cap attempts
+            while (Enumerable.Range(startX, widthToUse).Any(x => gapXs.Contains(x))
+                && attempts < 300);
 
-            if (startX == -1)
-            {
+            // if we gave up, skip this gap
+            if (attempts >= 300)
                 continue;
+
+            // reserve all widthToUse cells for this gap
+            foreach (var x in Enumerable.Range(startX, widthToUse))
+                gapXs.Add(x);
+        }
+        
+        HashSet<Vector2Int> obstacleTilePositions = new();
+
+        // Choose the right obstacle tiles
+        for (int i = 0; i != gridSize.x; i++)
+        {
+            Vector2Int obstacleTilePos = new(i - mapHalfLength, CalculateTileYPos(chunkRow, y));
+            // Placeholder, and most common value
+            // horizontalObstacleTile
+            unplacedTilemapsTileValue[obstacleTilePos] = 2;
+
+            // Determine if we need another tile
+            // One tile to the left
+            if (gapXs.Contains(i - 1) && i != 0)
+            {
+                // none to the right
+                if (!gapXs.Contains(i + 1))
+                {
+                    // horizontalLeftObstacleTile
+                    unplacedTilemapsTileValue[obstacleTilePos] = 3;
+                }
+            }
+            // One tile to the right
+            else if (gapXs.Contains(i + 1) && i != gridSize.x - 1)
+            {
+                // none to the left
+                if (!gapXs.Contains(i - 1))
+                {
+                    // horizontalRightObstacleTile
+                    unplacedTilemapsTileValue[obstacleTilePos] = 4;
+                }
             }
 
-            gapStarts.Add(startX);
+            tilesToReveal.Add(obstacleTilePos);
+            obstacleTilePositions.Add(obstacleTilePos);
         }
 
         // Place gaps in the obstacles
-        foreach (var gapStart in gapStarts)
+        foreach (var gapX in gapXs)
         {
-            for (int i = gapStart; i != gapStart + widthToUse; i++)
-            {
-                Vector2Int gapTilePos = new(i - mapHalfLength, CalculateTileYPos(chunkRow, y));
-                unplacedTilemapsTileValue[gapTilePos] = 0;
+            Vector2Int gapTilePos = new(gapX - mapHalfLength, globalY);
+            unplacedTilemapsTileValue[gapTilePos] = 0;
 
-                tilesToReveal.Remove(gapTilePos);
-                obstacleTilePositions.Remove(gapTilePos);
-            }
+            tilesToReveal.Remove(gapTilePos);
+            obstacleTilePositions.Remove(gapTilePos);
         }
 
         // Place obstacles to where the remaining obstacle tiles are
@@ -893,10 +941,30 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
 
     // Get the index of the tile
     public int GetTileIndex(TileBase tileToIdentify) {
-        // Compare the names only because I'm pretty sure its faster, and all the names are unique
+        // Compare the names only
 
-        // Obstacle tile
-        if (tileToIdentify.name == obstacleTile.name)
+        // Obstacle tiles
+        if (tileToIdentify.name == verticalRightObstacleTile.name)
+        {
+            return 7;
+        }
+        if (tileToIdentify.name == verticalLeftObstacleTile.name)
+        {
+            return 6;
+        }
+        if (tileToIdentify.name == verticalObstacleTile.name)
+        {
+            return 5;
+        }
+        if (tileToIdentify.name == horizontalRightObstacleTile.name)
+        {
+            return 4;
+        }
+        if (tileToIdentify.name == horizontalLeftObstacleTile.name)
+        {
+            return 3;
+        }
+        if (tileToIdentify.name == horizontalObstacleTile.name)
         {
             return 2;
         }
@@ -912,17 +980,26 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
     }
 
     private TileBase GetTileBase(int tileIndex) {
-        if (tileIndex == 2)
-        {
-            return obstacleTile;
-        }
 
-        if (tileIndex == 1)
+        switch (tileIndex)
         {
-            return cashTile;
+            case 7:
+                return verticalRightObstacleTile;
+            case 6:
+                return verticalLeftObstacleTile;
+            case 5:
+                return verticalObstacleTile;
+            case 4:
+                return horizontalRightObstacleTile;
+            case 3:
+                return horizontalLeftObstacleTile;
+            case 2:
+                return horizontalObstacleTile;
+            case 1:
+                return cashTile;
+            default:
+                return rockTile;
         }
-
-        return rockTile;
     }
 
     public void LoadData(GameData data)

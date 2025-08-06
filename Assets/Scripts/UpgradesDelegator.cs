@@ -459,7 +459,7 @@ public class UpgradesDelegator : MonoBehaviour, IDataPersistence
 
     public void LoadData(GameData data)
     {
-        powers.Add(new(() => { }, "SLOW LAVA", "LAVA MOVES SLOWER", 0, upgradeCashPrices, false, true, "{0}%", 0, 2.5f, () => UpdateLavaBoost()));
+        powers.Add(new(() => { }, "SLOW LAVA", "LAVA MOVES SLOWER", 0, upgradeCashPrices, false, true, "{0}%", 0, 1.5f, () => UpdateLavaBoost()));
         powers.Add(new(() => { }, "INCREASE PROFIT", "EXTRA PROFIT BOOST", 1, upgradeCashPrices, false, true, "{0}%", 0, 5f, () => UpdateProfitBoost()));
         powers.Add(new(() => { }, "SPEED DURATION", "SPEED BOOST LASTS LONGER", 2, upgradeCashPrices, false, true, "{0}s", 1, 0.1f, () => UpdateSpeedBoost()));
 
