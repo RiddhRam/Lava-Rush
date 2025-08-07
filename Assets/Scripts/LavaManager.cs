@@ -227,12 +227,22 @@ public class LavaManager : MonoBehaviour
 
     public float GetSpeedModifier()
     {
-        // The distance at which the max speed is reached
-        const float maxSpeedDistance = 6000f;
+        int depth = (int) -transform.position.y;
+        float t;
 
-        float t = Mathf.Clamp01(-transform.position.y / maxSpeedDistance);
-        // 4x total boost
-        return Mathf.SmoothStep(1f, 4f, t);
+        // Increase speed quickly for the first interval, then slow down the rate of increase
+        const float firstInterval = 1200f;
+        const float firstIntervalMaxSpeed = 2.3f;
+        if (depth <= firstInterval)
+        {
+            t = Mathf.Clamp01(depth / firstInterval);
+            return Mathf.SmoothStep(1f, firstIntervalMaxSpeed, t);
+        }
+
+        // Significantly slower rate of increase
+        const float secondInterval = 10_000f;
+        t = Mathf.Clamp01((depth - firstInterval) / (secondInterval - firstInterval));
+        return Mathf.SmoothStep(firstIntervalMaxSpeed, 4f, t);
     }
 
 }
