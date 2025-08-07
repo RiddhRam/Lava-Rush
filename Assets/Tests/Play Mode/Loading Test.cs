@@ -108,7 +108,7 @@ public class LoadingTest
 
         // Data Persistence Manager
         DataPersistenceManager dataPersistenceManager = DataPersistenceManager.Instance;
-        Assert.AreEqual(dataPersistenceManager.fileName, "ryd");
+        Assert.AreEqual(dataPersistenceManager.GetFileName(), "ryd");
         Assert.False(dataPersistenceManager.adConsent);
 
         // Ads

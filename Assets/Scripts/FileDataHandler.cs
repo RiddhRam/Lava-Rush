@@ -5,15 +5,16 @@ using System.Text;
 using System.Reflection;
 using Newtonsoft.Json;
 using System.Collections.Generic;
-using System.Text.RegularExpressions;
 using System.Threading.Tasks;
+using System.Security.Cryptography;
 
 public class FileDataHandler
 {
     private string dataDirPath = "";
     private string dataFileName = "";
     private bool useEncryption = false;
-    private readonly string encryptionKey = "RydStud10s!TvNcD";
+    private string encryptionKey1 = "RydStud10s";
+    private string encryptionKey2 = "!TvNcD";
     public bool gameDataValid = false;
 
     public FileDataHandler(string dataDirPath, string dataFileName, bool useEncryption) {
@@ -53,6 +54,10 @@ public class FileDataHandler
     public GameData ParseJson(string dataToLoad, bool useEncryption) {
         // Temporarily save data here, then we will return it later
         GameData tempData = new();
+
+        if (useEncryption) {
+            dataToLoad = EncryptDecrypt(dataToLoad, false);
+        }
         
         // Deserialize JSON
         GameDataString dataJson = JsonConvert.DeserializeObject<GameDataString>(dataToLoad) ?? new GameDataString();
@@ -134,10 +139,6 @@ public class FileDataHandler
             else {
                 try {
                     string strValue = value;
-                    
-                    if (useEncryption) {
-                        strValue = EncryptDecrypt(strValue, false);
-                    }
                     
                     if (fieldType == typeof(Vector3)) {
                         // Format string
@@ -266,34 +267,41 @@ public class FileDataHandler
         string fullPath = Path.Combine(dataDirPath, dataFileName);
         string tempPath = fullPath + ".tmp";
 
-        try {
+        try
+        {
             // Create directory to save file in if it doesn't exist
             Directory.CreateDirectory(Path.GetDirectoryName(fullPath));
 
             string dataToStore = CreateJson(data, useEncryption);
 
             // Make sure game data is valid
-            if (!VerifyGameDataIntegrity(dataToStore)) {
+            if (!VerifyGameDataIntegrity(dataToStore))
+            {
                 Debug.LogError("No game integrity");
                 return;
             }
 
             // Write to a temporary file first
             using (FileStream stream = new FileStream(tempPath, FileMode.Create, FileAccess.Write, FileShare.None, 2097152, useAsync: true))
-            using (StreamWriter writer = new StreamWriter(stream)) {
+            using (StreamWriter writer = new StreamWriter(stream))
+            {
                 await writer.WriteAsync(dataToStore);
             }
 
             // Replace the original file with the temporary file
             // If the original file exists, replace it. Otherwise, move the temp file.
-            if (File.Exists(fullPath)) {
+            if (File.Exists(fullPath))
+            {
                 File.Replace(tempPath, fullPath, null);
-            } else {
+            }
+            else
+            {
                 File.Move(tempPath, fullPath);
             }
-        } 
-        catch (Exception ex) {
-            Debug.Log($"Error when trying to save data to file: {ex.Message}");
+        }
+        catch (Exception error)
+        {
+            Debug.LogError("Game Save Error: " + error.Message);
         }
     }
 
@@ -302,7 +310,8 @@ public class FileDataHandler
         string fullPath = Path.Combine(dataDirPath, dataFileName);
         string tempPath = fullPath + ".tmp";
 
-        try {
+        try
+        {
             // Create directory to save file in if it doesn't exist
             Directory.CreateDirectory(Path.GetDirectoryName(fullPath));
 
@@ -312,27 +321,33 @@ public class FileDataHandler
             string dataToStore = CreateJson(data, useEncryption);
 
             // Make sure game data is valid
-            if (!VerifyGameDataIntegrity(dataToStore)) {
+            if (!VerifyGameDataIntegrity(dataToStore))
+            {
                 Debug.LogError("No game integrity");
                 return;
             }
 
             // Write to a temporary file first
             using (FileStream stream = new FileStream(tempPath, FileMode.Create))
-            using (StreamWriter writer = new StreamWriter(stream)) {
+            using (StreamWriter writer = new StreamWriter(stream))
+            {
                 writer.Write(dataToStore);
             }
 
             // Replace the original file with the temporary file
             // If the original file exists, replace it. Otherwise, move the temp file.
-            if (File.Exists(fullPath)) {
+            if (File.Exists(fullPath))
+            {
                 File.Replace(tempPath, fullPath, null);
-            } else {
+            }
+            else
+            {
                 File.Move(tempPath, fullPath);
             }
-        } 
-        catch (Exception ex) {
-            Debug.Log($"Error when trying to save data to file: {ex.Message}");
+        }
+        catch (Exception error)
+        {
+            Debug.LogError("Game Save Error: " + error.Message);
         }
     }
 
@@ -376,10 +391,6 @@ public class FileDataHandler
                 json = json.Replace("\"", "%22");
                 json = "[" + json + "]";
 
-                if (useEncryption) {
-                    json = EncryptDecrypt(json, true);
-                }
-
                 jsonBuilder.Append($"  \"{field.Name}\": \"{json}\",\n");
             }
             // For upgrade arrays
@@ -389,11 +400,6 @@ public class FileDataHandler
                 json = json.Trim('{', '}');
                 json = json.Replace("\"", "%22");
                 json = "[" + json + "]";
-
-                if (useEncryption)
-                {
-                    json = EncryptDecrypt(json, true);
-                }
 
                 // If using encryption we need to add quotation marks, otherwise no need
                 jsonBuilder.Append($"  \"{field.Name}\": \"{json}\",\n");
@@ -407,11 +413,6 @@ public class FileDataHandler
                 // URL encode all quotation marks to make it safer for when we load the game
                 result = result.Replace("\"", "%22");
 
-                if (useEncryption)
-                {
-                    result = EncryptDecrypt(result, true);
-                }
-
                 jsonBuilder.Append($"  \"{field.Name}\": \"{result}\",\n");
             }
             else if (fieldValue is List<int>)
@@ -420,11 +421,6 @@ public class FileDataHandler
 
                 string result = JsonConvert.SerializeObject(value);
 
-                if (useEncryption)
-                {
-                    result = EncryptDecrypt(result, true);
-                }
-
                 jsonBuilder.Append($"  \"{field.Name}\": \"{result}\",\n");
             }
             else if (fieldValue is List<long>)
@@ -432,11 +428,6 @@ public class FileDataHandler
                 List<long> value = (List<long>)fieldValue;
 
                 string result = JsonConvert.SerializeObject(value);
-
-                if (useEncryption)
-                {
-                    result = EncryptDecrypt(result, true);
-                }
 
                 jsonBuilder.Append($"  \"{field.Name}\": \"{result}\",\n");
             }
@@ -449,11 +440,6 @@ public class FileDataHandler
                 // URL encode all quotation marks to make it safer for when we load the game
                 result = result.Replace("\"", "%22");
 
-                if (useEncryption)
-                {
-                    result = EncryptDecrypt(result, true);
-                }
-
                 jsonBuilder.Append($"  \"{field.Name}\": \"{result}\",\n");
             }
             else if (fieldValue is HashSet<int>)
@@ -461,11 +447,6 @@ public class FileDataHandler
                 HashSet<int> value = (HashSet<int>)fieldValue;
 
                 string result = JsonConvert.SerializeObject(value);
-
-                if (useEncryption)
-                {
-                    result = EncryptDecrypt(result, true);
-                }
 
                 jsonBuilder.Append($"  \"{field.Name}\": \"{result}\",\n");
             }
@@ -475,11 +456,6 @@ public class FileDataHandler
 
                 string result = JsonConvert.SerializeObject(value);
 
-                if (useEncryption)
-                {
-                    result = EncryptDecrypt(result, true);
-                }
-
                 jsonBuilder.Append($"  \"{field.Name}\": \"{result}\",\n");
             }
             else if (fieldValue is double[])
@@ -487,11 +463,6 @@ public class FileDataHandler
                 double[] value = (double[])fieldValue;
 
                 string result = JsonConvert.SerializeObject(value);
-
-                if (useEncryption)
-                {
-                    result = EncryptDecrypt(result, true);
-                }
 
                 jsonBuilder.Append($"  \"{field.Name}\": \"{result}\",\n");
             }
@@ -501,11 +472,6 @@ public class FileDataHandler
 
                 string result = JsonConvert.SerializeObject(value);
 
-                if (useEncryption)
-                {
-                    result = EncryptDecrypt(result, true);
-                }
-
                 jsonBuilder.Append($"  \"{field.Name}\": \"{result}\",\n");
             }
             else if (fieldValue is bool[])
@@ -514,22 +480,11 @@ public class FileDataHandler
 
                 string result = JsonConvert.SerializeObject(value);
 
-                if (useEncryption)
-                {
-                    result = EncryptDecrypt(result, true);
-                }
-
                 jsonBuilder.Append($"  \"{field.Name}\": \"{result}\",\n");
             }
             else
             {
                 string valueToUse = fieldValue.ToString();
-
-                // Use encryption only if outside of editor
-                if (useEncryption)
-                {
-                    valueToUse = EncryptDecrypt(valueToUse, true);
-                }
 
                 jsonBuilder.Append($"  \"{field.Name}\": \"{valueToUse}\",\n");
             }
@@ -541,39 +496,60 @@ public class FileDataHandler
 
         jsonBuilder.Append("}");
 
-        return jsonBuilder.ToString();
+        return EncryptDecrypt(jsonBuilder.ToString(), true);
     }
 
-    // XOR algorithm
-    private string EncryptDecrypt(string data, bool encrypting) {
-        byte[] returnBytes;
-        byte[] result;
+    // AES-GCM algorithm
+    public string EncryptDecrypt(string data, bool encrypting)
+    {
+        using (var aes = Aes.Create())
+        {
+            aes.Key = Encoding.UTF8.GetBytes(encryptionKey1 + encryptionKey2);
+            aes.Mode = CipherMode.CBC;
+            aes.Padding = PaddingMode.PKCS7;
 
-        // If decrypting, convert from Base64 string to byte array
-        if (!encrypting)
-        {
-            returnBytes = Convert.FromBase64String(data);
-        }
-        else
-        {
-            returnBytes = Encoding.UTF8.GetBytes(data);
-        }
+            if (encrypting)
+            {
+                // Generate a new IV for each encryption
+                aes.GenerateIV();
+                var iv = aes.IV;
 
-        result = new byte[returnBytes.Length];
+                using (var encryptor = aes.CreateEncryptor(aes.Key, iv))
+                using (var ms = new MemoryStream())
+                {
+                    // Write IV first
+                    ms.Write(iv, 0, iv.Length);
 
-        for (int i = 0; i < returnBytes.Length; i++)
-        {
-            result[i] = (byte)(returnBytes[i] ^ encryptionKey[i % encryptionKey.Length]);
-        }
+                    using (var cs = new CryptoStream(ms, encryptor, CryptoStreamMode.Write))
+                    using (var sw = new StreamWriter(cs, Encoding.UTF8))
+                    {
+                        sw.Write(data);
+                    }
 
-        // If encrypting, return the Base64 string, otherwise return the decrypted string
-        if (encrypting)
-        {
-            return Convert.ToBase64String(result);
-        }
-        else
-        {
-            return Encoding.UTF8.GetString(result);
+                    // Return Base64( IV || ciphertext )
+                    return Convert.ToBase64String(ms.ToArray());
+                }
+            }
+            else
+            {
+                // Decode from Base64 and split IV + ciphertext
+                var fullCipher = Convert.FromBase64String(data);
+                var ivLength = aes.BlockSize / 8; // usually 16 bytes
+                var iv = new byte[ivLength];
+                var cipherBytes = new byte[fullCipher.Length - ivLength];
+
+                Array.Copy(fullCipher, 0, iv, 0, ivLength);
+                Array.Copy(fullCipher, ivLength, cipherBytes, 0, cipherBytes.Length);
+
+                using (var decryptor = aes.CreateDecryptor(aes.Key, iv))
+                using (var ms = new MemoryStream(cipherBytes))
+                using (var cs = new CryptoStream(ms, decryptor, CryptoStreamMode.Read))
+                using (var sr = new StreamReader(cs, Encoding.UTF8))
+                {
+                    // Return the decrypted plaintext
+                    return sr.ReadToEnd();
+                }
+            }
         }
     }
 

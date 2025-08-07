@@ -64,10 +64,6 @@ public class PlayerState : MonoBehaviour, IDataPersistence
     public bool loaded = false;
     bool specialGameMode = false;
 
-    // Can't constantly be saving the game when an ore is mined so only call it once in a while
-    int miningCount = 0;
-    const int miningSaveInterval = 600;
-
     void Awake()
     {
         // Credits are used for special game modes
@@ -107,18 +103,6 @@ public class PlayerState : MonoBehaviour, IDataPersistence
         moneyEarned += new BigInteger(cashToAdd);
 
         UpdateCashDisplays();
-
-        if (fromMining)
-        {
-            miningCount++;
-            if (miningCount < miningSaveInterval)
-            {
-                return;
-            }
-            miningCount = 0;
-        }
-
-        DataPersistenceManager.Instance.SaveGame();
     }
 
     public void AddGems(long gemsToAdd)

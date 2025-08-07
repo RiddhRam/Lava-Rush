@@ -6,11 +6,11 @@ using UnityEngine.SceneManagement;
 using System.Threading.Tasks;
 
 public class DataPersistenceManager : MonoBehaviour
-{    
+{
     private static DataPersistenceManager _instance;
-    public static DataPersistenceManager Instance 
+    public static DataPersistenceManager Instance
     {
-        get  
+        get
         {
             if (_instance == null)
             {
@@ -21,8 +21,7 @@ public class DataPersistenceManager : MonoBehaviour
         }
     }
 
-    [Header("File Storage Config")]
-    public string fileName;
+    const string fileName = "ryd";
     private bool useEncryption = true;
 
     private GameData gameData = new();
@@ -43,34 +42,40 @@ public class DataPersistenceManager : MonoBehaviour
     // The early save will use the default game data values rather than from their game data file
     private bool gameLoaded = false;
 
-    private void Awake() {
+    private void Awake()
+    {
 
         // Don't encrypt when using the editor, for debugging purposes
-        if (Application.isEditor) {
-            useEncryption = false;
+        if (Application.isEditor)
+        {
+            //useEncryption = false;
         }
 
-        if (SceneManager.GetActiveScene().name.ToLower().Contains("co-op")) {
+        if (SceneManager.GetActiveScene().name.ToLower().Contains("co-op"))
+        {
             notSinglePlayerScene = true;
         }
 
     }
 
-    private void Start() {
+    private void Start()
+    {
         this.dataHandler = new FileDataHandler(Application.persistentDataPath, fileName, useEncryption);
         this.dataPersistenceObjects = FindAllDataPersistenceObjects();
 
         // Load saved data from file from a file handler
         CompareGameData(dataHandler.Load());
 
-        if (adConsent) {
+        if (adConsent)
+        {
             adConsent.UpdatePlayerStatus(this.gameData.finishedTutorial);
             return;
         }
         LoadGame();
     }
 
-    void Update() {
+    void Update()
+    {
         timer += Time.deltaTime; // Increment the timer by the time passed since the last frame
 
         if (timer >= interval) // Check if the timer has reached the interval
@@ -79,131 +84,153 @@ public class DataPersistenceManager : MonoBehaviour
         }
     }
 
-    public void NewGame() {
+    public void NewGame()
+    {
         this.gameData = new GameData();
     }
 
-    public void LoadGame() {
+    public void LoadGame()
+    {
         // If no file, create a new game
-        if (this.gameData == null) {
+        if (this.gameData == null)
+        {
             Debug.Log("No game data to load, creating new game");
             NewGame();
         }
 
         // initialize values to scripts that need it
-        foreach (IDataPersistence dataPersistenceObj in dataPersistenceObjects) {
-            try {
+        foreach (IDataPersistence dataPersistenceObj in dataPersistenceObjects)
+        {
+            try
+            {
                 dataPersistenceObj.LoadData(gameData);
-            } catch (Exception error) {
+            }
+            catch (Exception error)
+            {
                 Debug.Log(error);
             }
 
-            try {
+            try
+            {
                 StartCoroutine(LoadingScreen.Instance.IncrementLoadedItems(gameObject));
-            } catch {
+            }
+            catch
+            {
             }
         }
 
         gameLoaded = true;
     }
 
-    public void SaveGame(bool async = true) {
+    public void SaveGame(bool async = true)
+    {
         timer = 0;
 
-        if (dataPersistenceObjects == null || !gameLoaded) {
+        if (dataPersistenceObjects == null || !gameLoaded)
+        {
             return;
         }
 
         // Get data from scripts to save
-        foreach (IDataPersistence dataPersistenceObj in dataPersistenceObjects) {
-            if (dataPersistenceObj.ToString() == "null") {
+        foreach (IDataPersistence dataPersistenceObj in dataPersistenceObjects)
+        {
+            if (dataPersistenceObj.ToString() == "null")
+            {
                 continue;
             }
-            
-            try {
+
+            try
+            {
                 dataPersistenceObj.SaveData(ref gameData);
-            } catch (Exception ex) {
+            }
+            catch (Exception ex)
+            {
                 Debug.Log(ex);
             }
         }
-        
-        if (async) {
+
+        if (async)
+        {
             // Save the data as a file
             _ = dataHandler.SaveAsync(gameData);
-        } else {
+        }
+        else
+        {
             dataHandler.Save(gameData);
         }
 
         // Make sure game data is valid
-        if (!dataHandler.gameDataValid) {
+        if (!dataHandler.gameDataValid)
+        {
             return;
         }
     }
 
-    public void DirectlyWriteSave() {
+    public void DirectlyWriteSave()
+    {
         dataHandler.Save(gameData);
     }
 
-    private void OnApplicationQuit() {
+    private void OnApplicationQuit()
+    {
         SaveGame(false);
     }
 
-    private void OnApplicationPause() {
+    private void OnApplicationPause()
+    {
         SaveGame(false);
     }
 
-    private List<IDataPersistence> FindAllDataPersistenceObjects() {
+    private List<IDataPersistence> FindAllDataPersistenceObjects()
+    {
         List<IDataPersistence> dataPersistenceObjects = new();
 
         // Find all root objects in the scene
         GameObject[] rootObjects = UnityEngine.SceneManagement.SceneManager.GetActiveScene().GetRootGameObjects();
 
         // Loop through all root objects and find inactive objects in the hierarchy
-        foreach (GameObject rootObject in rootObjects) {
+        foreach (GameObject rootObject in rootObjects)
+        {
             FindDataPersistenceInHierarchy(rootObject, dataPersistenceObjects);
         }
 
         return dataPersistenceObjects;
     }
 
-    private void FindDataPersistenceInHierarchy(GameObject obj, List<IDataPersistence> dataPersistenceObjects) {
+    private void FindDataPersistenceInHierarchy(GameObject obj, List<IDataPersistence> dataPersistenceObjects)
+    {
         // Check for IDataPersistence component in this object
         IDataPersistence dataPersistence = obj.GetComponent<IDataPersistence>();
-        if (dataPersistence != null) {
+        if (dataPersistence != null)
+        {
             dataPersistenceObjects.Add(dataPersistence);
         }
 
         // Recurse through all children, including inactive ones
-        foreach (Transform child in obj.transform) {
+        foreach (Transform child in obj.transform)
+        {
             FindDataPersistenceInHierarchy(child.gameObject, dataPersistenceObjects);
         }
     }
 
-    public void ResetEntireGame() {
-        this.gameData = new GameData
-        {
-            finishedTutorial = true
-        };
-
-        DirectlyWriteSave();
-        
-        SceneManager.LoadScene("Loading Screen");
-    }   
-
     // For web saving only
-    public string CreateJson() {
+    public string CreateJson()
+    {
         return dataHandler.CreateJson(gameData, false);
     }
 
-    public GameData ParseJson(string webData) {
+    public GameData ParseJson(string webData)
+    {
         return dataHandler.ParseJson(webData, false);
     }
 
     // Used here as well
-    public bool CompareGameData(GameData gameData) {
+    public bool CompareGameData(GameData gameData)
+    {
         // true = use new save (cloud save or something else)
         // false = use current save
-        if (gameData.vehiclesOwned.Contains("STUBBY") || gameData.bp == 2) {
+        if (gameData.vehiclesOwned.Contains("STUBBY") || gameData.bp == 2)
+        {
             this.gameData = gameData;
             return true;
         }
@@ -214,21 +241,25 @@ public class DataPersistenceManager : MonoBehaviour
             this.gameData = gameData;
             return true;
         }
-        if (BigInteger.Parse(gameData.userXP) < BigInteger.Parse(this.gameData.userXP)) {
+        if (BigInteger.Parse(gameData.userXP) < BigInteger.Parse(this.gameData.userXP))
+        {
             return false;
         }
 
         // Keep one with most cash if others are equal
-        if (BigInteger.Parse(gameData.userCash) > BigInteger.Parse(this.gameData.userCash)) {
+        if (BigInteger.Parse(gameData.userCash) > BigInteger.Parse(this.gameData.userCash))
+        {
             this.gameData = gameData;
             return true;
         }
-        if (BigInteger.Parse(gameData.userCash) < BigInteger.Parse(this.gameData.userCash)) {
+        if (BigInteger.Parse(gameData.userCash) < BigInteger.Parse(this.gameData.userCash))
+        {
             return false;
         }
 
         // Keep one with most gems if others are equal
-        if (BigInteger.Parse(gameData.userGems) > BigInteger.Parse(this.gameData.userGems)) {
+        if (BigInteger.Parse(gameData.userGems) > BigInteger.Parse(this.gameData.userGems))
+        {
             this.gameData = gameData;
             return true;
         }
@@ -243,8 +274,14 @@ public class DataPersistenceManager : MonoBehaviour
         return this.gameData;
     }
 
-    public ref GameData GetGameDataRef() {
+    public ref GameData GetGameDataRef()
+    {
         return ref this.gameData;
+    }
+
+    public string GetFileName()
+    {
+        return fileName;
     }
 
 }
