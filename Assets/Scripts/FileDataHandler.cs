@@ -499,7 +499,7 @@ public class FileDataHandler
         return EncryptDecrypt(jsonBuilder.ToString(), true);
     }
 
-    // AES-GCM algorithm
+    // AES-CBC algorithm
     public string EncryptDecrypt(string data, bool encrypting)
     {
         using (var aes = Aes.Create())
