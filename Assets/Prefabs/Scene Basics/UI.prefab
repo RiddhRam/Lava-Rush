@@ -46836,7 +46836,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9172976295201745082, guid: d8438c142188a4299b90f44985d756c0, type: 3}
       propertyPath: productId
-      value: infernoBundle
+      value: infernobundle
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -47182,7 +47182,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9172976295201745082, guid: d8438c142188a4299b90f44985d756c0, type: 3}
       propertyPath: productId
-      value: blazingBundle
+      value: blazingbundle
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -48200,7 +48200,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9172976295201745082, guid: d8438c142188a4299b90f44985d756c0, type: 3}
       propertyPath: productId
-      value: emberBundle
+      value: emberbundle
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -48330,7 +48330,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4637941169223996359, guid: 97dfdc57c5de34e07a85f172432b6a42, type: 3}
       propertyPath: productId
-      value: chestOfGems
+      value: chestofgems
       objectReference: {fileID: 0}
     - target: {fileID: 4637941169223996359, guid: 97dfdc57c5de34e07a85f172432b6a42, type: 3}
       propertyPath: uIDelegation
@@ -48854,7 +48854,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4637941169223996359, guid: 97dfdc57c5de34e07a85f172432b6a42, type: 3}
       propertyPath: productId
-      value: bagOfGems
+      value: bagofgems
       objectReference: {fileID: 0}
     - target: {fileID: 4637941169223996359, guid: 97dfdc57c5de34e07a85f172432b6a42, type: 3}
       propertyPath: uIDelegation
@@ -49552,7 +49552,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4637941169223996359, guid: 97dfdc57c5de34e07a85f172432b6a42, type: 3}
       propertyPath: productId
-      value: vaultOfGems
+      value: vaultofgems
       objectReference: {fileID: 0}
     - target: {fileID: 4637941169223996359, guid: 97dfdc57c5de34e07a85f172432b6a42, type: 3}
       propertyPath: uIDelegation
@@ -50230,7 +50230,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4637941169223996359, guid: 97dfdc57c5de34e07a85f172432b6a42, type: 3}
       propertyPath: productId
-      value: pileOfGems
+      value: pileofgems
       objectReference: {fileID: 0}
     - target: {fileID: 4637941169223996359, guid: 97dfdc57c5de34e07a85f172432b6a42, type: 3}
       propertyPath: uIDelegation
@@ -51864,7 +51864,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9172976295201745082, guid: d8438c142188a4299b90f44985d756c0, type: 3}
       propertyPath: productId
-      value: lavaBundle
+      value: lavabundle
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

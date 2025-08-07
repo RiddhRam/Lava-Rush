@@ -44,14 +44,14 @@ public class PremiumShopDelegator : MonoBehaviour
 
         var productDefinitions = new List<ProductDefinition>
         {
-            new ProductDefinition("pileOfGems", ProductType.Consumable),
-            new ProductDefinition("bagOfGems", ProductType.Consumable),
-            new ProductDefinition("chestOfGems", ProductType.Consumable),
-            new ProductDefinition("vaultOfGems", ProductType.Consumable),
-            new ProductDefinition("emberBundle", ProductType.Consumable),
-            new ProductDefinition("blazingBundle", ProductType.Consumable),
-            new ProductDefinition("infernoBundle", ProductType.Consumable),
-            new ProductDefinition("lavaBundle", ProductType.Consumable),
+            new ProductDefinition("pileofgems", ProductType.Consumable),
+            new ProductDefinition("bagofgems", ProductType.Consumable),
+            new ProductDefinition("chestofgems", ProductType.Consumable),
+            new ProductDefinition("vaultofgems", ProductType.Consumable),
+            new ProductDefinition("emberbundle", ProductType.Consumable),
+            new ProductDefinition("blazingbundle", ProductType.Consumable),
+            new ProductDefinition("infernobundle", ProductType.Consumable),
+            new ProductDefinition("lavabundle", ProductType.Consumable),
         };
 
         productService.FetchProducts(productDefinitions);
