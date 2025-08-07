@@ -67,7 +67,7 @@ public class SupplyCrateDelegator : MonoBehaviour, IDataPersistence
         }
 
         metersNeededMiniBarText.text = metersLeft.ToString();
-        metersNeededMainBarText.text = GetLocalizedValue("{0}M LEFT", metersLeft);
+        metersNeededMainBarText.text = GetLocalizedValue("{0} POINTS LEFT", metersLeft);
     }
 
     public void UpdateProgressToNextCrate(int amount, bool updateDisplays) {

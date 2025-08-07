@@ -154,17 +154,17 @@ public class PlayerMotivator : MonoBehaviour
         }
 
         otherPlayerNameText.text = botNames[rng.Next(0, botNames.Length - 1)];
-        double otherPlayerBestScore = -MineRenderer.Instance.GetAllTimeLowestDepth() * (0.6 + rng.NextDouble() * 0.3);
-        otherPlayerBestScoreText.text = PlayerState.Instance.GetLocalizedValue("BEST: {0}M", Math.Floor(otherPlayerBestScore));
+        double otherPlayerBestScore = -MineRenderer.Instance.GetAllTimeLowestDepth() * (0.6 + rng.NextDouble() * 0.2);
+        otherPlayerBestScoreText.text = PlayerState.Instance.GetLocalizedValue("BEST: {0}", Math.Floor(otherPlayerBestScore));
         
         Transform playerTransform = PlayerMovement.Instance.transform;
 
         while (-PlayerMovement.Instance.GetLowestDepth() < otherPlayerBestScore) {
-            scoreRemainingText.text = Math.Floor(otherPlayerBestScore + PlayerMovement.Instance.GetLowestDepth()) + "M";
+            scoreRemainingText.text = PlayerState.Instance.GetLocalizedValue("{0} POINTS LEFT", Math.Floor(otherPlayerBestScore + PlayerMovement.Instance.GetLowestDepth()));
             yield return null;
         }
 
-        PlayerState.Instance.AddGems(300);
+        PlayerState.Instance.AddGems(400);
         scoreToBeatPanel.SetActive(false);
     }
 }

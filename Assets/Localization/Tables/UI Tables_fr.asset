@@ -1095,6 +1095,22 @@ MonoBehaviour:
     m_Localized: "\xC9VITEZ LES OBSTACLES ROUGES"
     m_Metadata:
       m_Items: []
+  - m_Id: 83013306850205696
+    m_Localized: ATTEIGNEZ {0} POINTS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83013306875371520
+    m_Localized: GAGNEZ {0} POINTS AU TOTAL
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83013306875371521
+    m_Localized: '{0} POINTS RESTANTS'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83013306875371522
+    m_Localized: 'MEILLEUR : {0}'
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

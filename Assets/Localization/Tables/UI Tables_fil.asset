@@ -1143,6 +1143,22 @@ MonoBehaviour:
     m_Localized: IWASAN ANG PULANG HADLANG
     m_Metadata:
       m_Items: []
+  - m_Id: 83013306850205696
+    m_Localized: MAKAMIT ANG {0} PUNTOS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83013306875371520
+    m_Localized: KUMITA NG {0} KABUUANG PUNTOS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83013306875371521
+    m_Localized: NATITIRA ANG {0} PUNTOS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83013306875371522
+    m_Localized: 'PINAKAMAGALING: {0}'
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

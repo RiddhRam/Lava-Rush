@@ -1084,6 +1084,22 @@ MonoBehaviour:
     m_Localized: AVOID RED OBSTACLES
     m_Metadata:
       m_Items: []
+  - m_Id: 83013306850205696
+    m_Localized: REACH {0} POINTS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83013306875371520
+    m_Localized: EARN {0} TOTAL POINTS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83013306875371521
+    m_Localized: '{0} POINTS LEFT'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83013306875371522
+    m_Localized: 'BEST: {0}'
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

@@ -44,7 +44,7 @@ public class DailyChallengeDelegator : MonoBehaviour, IDataPersistence
     // Generating challenges
     // Used to check index
     // THERES AN AVERAGE OF 2.7 ORES MINED PER CHUNK ROW
-    private readonly string[] challengeTypes = { "COLLECT ALL DAILY CHALLENGES", "REACH {0}M", "COLLECT {0} CASH", "TRAVEL {0}M" };
+    private readonly string[] challengeTypes = { "COLLECT ALL DAILY CHALLENGES", "REACH {0} POINTS", "COLLECT {0} CASH", "EARN {0} TOTAL POINTS" };
     // This one is not related to challenge types, just order of challenges display
     private readonly int[] difficulty = { 8, 2, 3, 6, 4, 3 };
     private const int baseGemReward = 20;
@@ -193,7 +193,7 @@ public class DailyChallengeDelegator : MonoBehaviour, IDataPersistence
             {
                 goalAmount = 5;
             }
-            // REACH {0}M
+            // REACH {0} POINTS
             else if (selectedChallenges[i] == 1)
             {
                 goalAmount = rng.Next((int)(dailyChallengeAllTimeLowestDepth * 0.1), (int)(dailyChallengeAllTimeLowestDepth * 0.25));
@@ -210,7 +210,7 @@ public class DailyChallengeDelegator : MonoBehaviour, IDataPersistence
                 }
                 goalAmount = Math.Clamp(goalAmount, 0, 7_500_000);
             }
-            // TRAVEL {0}M
+            // EARN {0} TOTAL POINTS
             else
             {
                 goalAmount = rng.Next((int)(dailyChallengeAllTimeLowestDepth * 1), (int)(dailyChallengeAllTimeLowestDepth * 3));

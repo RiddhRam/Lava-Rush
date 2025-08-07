@@ -1086,6 +1086,22 @@ MonoBehaviour:
     m_Localized: "EVITA LOS OBST\xC1CULOS ROJOS"
     m_Metadata:
       m_Items: []
+  - m_Id: 83013306850205696
+    m_Localized: ALCANZA {0} PUNTOS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83013306875371520
+    m_Localized: GANA {0} PUNTOS TOTALES
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83013306875371521
+    m_Localized: '{0} PUNTOS RESTANTES'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83013306875371522
+    m_Localized: 'MEJOR: {0}'
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

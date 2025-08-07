@@ -1092,6 +1092,22 @@ MonoBehaviour:
     m_Localized: "EVITE OS OBST\xC1CULOS VERMELHOS"
     m_Metadata:
       m_Items: []
+  - m_Id: 83013306850205696
+    m_Localized: ATINGIR {0} PONTOS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83013306875371520
+    m_Localized: GANHE {0} PONTOS TOTAIS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83013306875371521
+    m_Localized: '{0} PONTOS RESTANTES'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83013306875371522
+    m_Localized: 'MELHOR: {0}'
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

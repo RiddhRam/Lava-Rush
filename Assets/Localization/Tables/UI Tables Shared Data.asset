@@ -1015,28 +1015,28 @@ MonoBehaviour:
     m_Key: HOME
     m_Metadata:
       m_Items: []
-  - m_Id: 80699996242960393
-    m_Key: REACH {0}M
+  - m_Id: 83013306850205696
+    m_Key: REACH {0} POINTS
     m_Metadata:
       m_Items: []
   - m_Id: 80699996242960394
     m_Key: COLLECT {0} CASH
     m_Metadata:
       m_Items: []
-  - m_Id: 80699996242960395
-    m_Key: TRAVEL {0}M
+  - m_Id: 83013306875371520
+    m_Key: EARN {0} TOTAL POINTS
     m_Metadata:
       m_Items: []
   - m_Id: 80699996242960396
     m_Key: EARN FREE REWARDS
     m_Metadata:
       m_Items: []
-  - m_Id: 80699996242960397
-    m_Key: '{0}M LEFT'
+  - m_Id: 83013306875371521
+    m_Key: '{0} POINTS LEFT'
     m_Metadata:
       m_Items: []
-  - m_Id: 80699996242960398
-    m_Key: 'BEST: {0}M'
+  - m_Id: 83013306875371522
+    m_Key: 'BEST: {0}'
     m_Metadata:
       m_Items: []
   - m_Id: 80699996242960399
@@ -1062,6 +1062,22 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 81206158050713600
     m_Key: AVOID RED OBSTACLES
+    m_Metadata:
+      m_Items: []
+  - m_Id: 80699996242960393
+    m_Key: REACH {0}M
+    m_Metadata:
+      m_Items: []
+  - m_Id: 80699996242960395
+    m_Key: TRAVEL {0}M
+    m_Metadata:
+      m_Items: []
+  - m_Id: 80699996242960397
+    m_Key: '{0}M LEFT'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 80699996242960398
+    m_Key: 'BEST: {0}M'
     m_Metadata:
       m_Items: []
   - m_Id: 22121283280953345

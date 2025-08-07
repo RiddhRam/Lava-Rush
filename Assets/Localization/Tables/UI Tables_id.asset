@@ -1090,6 +1090,22 @@ MonoBehaviour:
     m_Localized: HINDARI RINTANGAN MERAH
     m_Metadata:
       m_Items: []
+  - m_Id: 83013306850205696
+    m_Localized: CAPAI {0} POIN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83013306875371520
+    m_Localized: DAPATKAN {0} TOTAL POIN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83013306875371521
+    m_Localized: '{0} POIN TERSISA'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83013306875371522
+    m_Localized: 'TERBAIK: {0}'
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
