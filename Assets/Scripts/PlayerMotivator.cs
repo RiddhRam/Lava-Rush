@@ -136,7 +136,7 @@ public class PlayerMotivator : MonoBehaviour
     void Awake() {
         // 34% chance of showing player next score they need to beat
         if (rng.NextDouble() < 0.66) {
-            //return;
+            return;
         }
 
         scoreToBeatPanel.SetActive(true);
@@ -145,6 +145,13 @@ public class PlayerMotivator : MonoBehaviour
 
     private IEnumerator ManageOtherPlayerHighScore() {
         yield return new WaitUntil(() => LoadingScreen.Instance.loadedItems >= LoadingScreen.Instance.totalItems);
+
+        // Don't show in tutorial
+        if (!TutorialManager.Instance.finishedTutorial)
+        {
+            scoreToBeatPanel.SetActive(false);
+            yield break;
+        }
 
         otherPlayerNameText.text = botNames[rng.Next(0, botNames.Length - 1)];
         double otherPlayerBestScore = -MineRenderer.Instance.GetAllTimeLowestDepth() * (0.6 + rng.NextDouble() * 0.3);
