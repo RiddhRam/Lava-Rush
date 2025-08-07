@@ -114,19 +114,14 @@ public class LoadingTest
         // Ads
         AdDelegator adDelegator = AdDelegator.Instance;
 
-        Assert.True(!adDelegator.adButton.activeSelf);
-        Assert.AreEqual(adDelegator.movementJoystick.name, "Movement Joystick");
-        Assert.AreEqual(adDelegator.tutorial.name, "Tutorial");
         Assert.AreEqual(adDelegator.customAdScreen.name, "Custom Ad Screen");
         Assert.AreEqual(adDelegator.signupNoWifi.name, "No Wifi Icon");
         Assert.AreEqual(adDelegator.signUpButton.name, "SIGN UP OR LOG IN");
         Assert.AreEqual(adDelegator.accountNoWifi.name, "No Wifi Icon");
         Assert.AreEqual(adDelegator.changeNameButton.name, "CHANGE NAME");
         Assert.AreEqual(adDelegator.deleteAccountButton.name, "DELETE ACCOUNT");
-        Assert.AreEqual(adDelegator.leaderboardNoWifi.name, "No Internet");
         Assert.AreEqual(adDelegator.doubleCrateRewardButton.name, "Double Rewards");
         Assert.AreEqual(adDelegator.crateRewardNoWifi.name, "No Internet");
-        Assert.AreEqual(adDelegator.leaderboardCashPanel.name, "Ore Tournament");
         Assert.AreEqual(adDelegator.originalSpeed, 0);
         Assert.False(adDelegator.speedBoostActive);
         Assert.AreEqual(adDelegator.playerState.name, "PlayerState");

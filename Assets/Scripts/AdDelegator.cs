@@ -23,30 +23,16 @@ public class AdDelegator : MonoBehaviour, IDataPersistence
     }
 
     private string _adUnitId = "unused";
-    public GameObject adButton;
-    public GameObject rewardDisplay;
-    public TextMeshProUGUI visionText;
-    public TextMeshProUGUI profitText;
-    public TextMeshProUGUI rewardAdTimerText;
+
     public string[] rewardTypes;
-    public GameObject movementJoystick;
-    public GameObject tutorial;
     public GameObject customAdScreen;
     public GameObject signupNoWifi;
     public GameObject signUpButton;
     public GameObject accountNoWifi;
     public GameObject changeNameButton;
     public GameObject deleteAccountButton;
-    public GameObject leaderboardNoWifi;
     public GameObject doubleCrateRewardButton;
     public GameObject crateRewardNoWifi;
-    public GameObject teamNoWifi;
-    public GameObject lobbyAdDisplay;
-    public TextMeshPro lobbyAdRewardAmountText;
-    public TextMeshPro lobbyAdRewardTimerText;
-
-    public GameObject leaderboardCashPanel;
-    private bool cashPanelWasOpen = true;
 
     private RewardedAd rewardedAd;
     private RewardedAd crateAd;
@@ -59,9 +45,6 @@ public class AdDelegator : MonoBehaviour, IDataPersistence
 
     private int rewardAdTimer = 0;
 
-    private double lobbyRewardAmount;
-    private int lobbyRewardTimer;
-
     public PlayerState playerState;
     public SupplyCrateDelegator supplyCrateDelegator;
 
@@ -72,7 +55,6 @@ public class AdDelegator : MonoBehaviour, IDataPersistence
     private bool firstTimePlaying = false;
     private bool disableAds = false;
     private bool adShowing = false;
-    private System.Random rng = new();
 
     // Start is called before the first frame update
     void Start()
@@ -99,7 +81,7 @@ public class AdDelegator : MonoBehaviour, IDataPersistence
         });*/
     }
 
-    /*void FixedUpdate() {
+    void FixedUpdate() {
 
         // ADMOB DISABLE
         // If no internet
@@ -128,7 +110,7 @@ public class AdDelegator : MonoBehaviour, IDataPersistence
         if (!disableAds) {
             FillEmptyAdSlots();
         }
-    }*/
+    }
 
     // Choose the right ad unit before doing anything with ads
     private void SetAdUnitId()
@@ -192,8 +174,7 @@ public class AdDelegator : MonoBehaviour, IDataPersistence
             rewardedAd.Destroy();
             rewardedAd = null;
         }
-        // Crate and lobby share the same ad
-        else if (crateAd != null && (type == "Crate" || type == "Lobby"))
+        else if (crateAd != null && (type == "Crate"))
         {
             crateAd.Destroy();
             crateAd = null;
@@ -223,7 +204,7 @@ public class AdDelegator : MonoBehaviour, IDataPersistence
                 //Debug.Log("Rewarded ad loaded with response : " + ad.GetResponseInfo());
                 if (type == "Boost") {
                     rewardedAd = ad;
-                } else if (type == "Crate" || type == "Lobby") {
+                } else if (type == "Crate") {
                     crateAd = ad;
                 }
                 
@@ -308,37 +289,6 @@ public class AdDelegator : MonoBehaviour, IDataPersistence
         StartCoroutine(UseCustomAdScreen(() => CrateRewardSuccess()));
     }
 
-    public void ShowLobbyRewardedAd() {
-        if (disableAds || adShowing) {
-            return;
-        }
-
-        try {
-            LogAnalytics("Lobby");
-        } catch {
-        }
-
-        // ADMOB DISABLE
-        if (crateAd != null && crateAd.CanShowAd())
-        {   
-            adShowing = true;
-            crateAd.Show((Reward reward) =>
-            {
-                adShowing = false;
-                // Reward user
-                LobbyRewardSuccess();
-                //Debug.Log(String.Format(rewardMsg, reward.Type, reward.Amount));
-            });
-
-            // Listen to user events during ad
-            RegisterEventHandlers(crateAd);
-            return;
-        }
-
-        // CustomAdScreen if no ad ready
-        StartCoroutine(UseCustomAdScreen(() => LobbyRewardSuccess()));
-    }
-
     private void CrateRewardSuccess() {
         StartCoroutine(CrateRewardCoroutine());
     }
@@ -351,48 +301,11 @@ public class AdDelegator : MonoBehaviour, IDataPersistence
         supplyCrateDelegator.DoubleRewardsActivated();
         DataPersistenceManager.Instance.SaveGame();
     }
-
-    private void LobbyRewardSuccess() {
-        StartCoroutine(LobbyRewardCoroutine());
-    }
-
-    private IEnumerator LobbyRewardCoroutine() {
-        // So game doesnt crash on android
-        yield return new WaitForEndOfFrame();
-
-        playerState.AddCash(lobbyRewardAmount);
-        lobbyAdDisplay.SetActive(false);
-    }
-
-    public IEnumerator TryShowLobbyReward(double rewardAmount) {
-
-        // show unless ads disabled or already showing or no internet or rewardAmount is less than 1000
-        if (disableAds || lobbyRewardTimer > 0 || !internetReachable || rewardAmount < 1000) {
-            yield break;
-        }
-
-        // ADMOB SERVING LIMIT
-        yield break;
-
-        lobbyRewardAmount = rewardAmount;
-        lobbyAdRewardAmountText.text = playerState.FormatPrice(new System.Numerics.BigInteger(lobbyRewardAmount));
-
-        lobbyRewardTimer = 30;
-        lobbyAdDisplay.SetActive(true);
-
-        while (lobbyRewardTimer > 0) {
-            lobbyAdRewardTimerText.text = lobbyRewardTimer + "s";
-
-            lobbyRewardTimer--;
-
-            yield return new WaitForSecondsRealtime(1);
-        }
-
-        lobbyAdDisplay.SetActive(false);
-    }
-
-    private IEnumerator UseCustomAdScreen(Action callbackFunc) {
-        if (disableAds) {
+    
+    private IEnumerator UseCustomAdScreen(Action callbackFunc)
+    {
+        if (disableAds)
+        {
             yield break;
         }
 
@@ -402,7 +315,8 @@ public class AdDelegator : MonoBehaviour, IDataPersistence
 
         int timer = 0;
 
-        while (timer < 15) {
+        while (timer < 15)
+        {
             progressSlider.value = timer / 15f; // Update the slider value
             timer++; // Increment the timer
             yield return new WaitForSeconds(1f); // Wait for 1 second
@@ -477,7 +391,7 @@ public class AdDelegator : MonoBehaviour, IDataPersistence
     }
 
     // Flip between showing ad buttons and Ad Opt Out text, or internet error depending on internet reachability
-    /*private void ToggleDisplay() {
+    private void ToggleDisplay() {
         // Enable
         if (internetReachable && !displayStatus) {
             signupNoWifi.SetActive(false);
@@ -485,19 +399,15 @@ public class AdDelegator : MonoBehaviour, IDataPersistence
             accountNoWifi.SetActive(false);
             changeNameButton.SetActive(true);
             deleteAccountButton.SetActive(true);
-            leaderboardCashPanel.SetActive(cashPanelWasOpen);
-            leaderboardNoWifi.SetActive(false);
 
             if (!disableAds) {
 
-                adButton.SetActive(true);
+                /*adButton.SetActive(true);
 
                 if (!supplyCrateDelegator.adWatchedAlready) {
                     doubleCrateRewardButton.SetActive(true);
                     crateRewardNoWifi.SetActive(false);
-                }
-
-                teamNoWifi.SetActive(false);
+                }*/
 
             }
             
@@ -515,22 +425,16 @@ public class AdDelegator : MonoBehaviour, IDataPersistence
         accountNoWifi.SetActive(true);
         changeNameButton.SetActive(false);
         deleteAccountButton.SetActive(false);
-        cashPanelWasOpen = leaderboardCashPanel.activeSelf;
-        leaderboardCashPanel.SetActive(false);
-        leaderboardNoWifi.SetActive(true);
         
         if (!disableAds) {
-            crateRewardNoWifi.SetActive(true);
+            /*crateRewardNoWifi.SetActive(true);
             doubleCrateRewardButton.SetActive(false);
             adButton.SetActive(false);
-
-            teamNoWifi.SetActive(true);
+            ;*/
         }
 
-        lobbyRewardTimer = 0;
-
         displayStatus = false;
-    }*/
+    }
 
     private void RewardBoost(int? totalTime = 300) {
 
@@ -538,7 +442,7 @@ public class AdDelegator : MonoBehaviour, IDataPersistence
         //profitText.text = upgradesDelegator.refineryProfitMultiplierBoost.ToString() + "X";
 
         //refineryController.SetProfitMultiplier(2);
-        profitText.text = "2X";
+        //profitText.text = "2X";
 
         StartCoroutine(StartRewardCountdown((int) totalTime));
 
@@ -554,8 +458,8 @@ public class AdDelegator : MonoBehaviour, IDataPersistence
         // So game doesnt crash on android
         yield return new WaitForEndOfFrame();
 
-        adButton.SetActive(false);
-        rewardDisplay.SetActive(true);
+        /*adButton.SetActive(false);
+        rewardDisplay.SetActive(true);*/
 
         int minutes;
         int seconds;
@@ -569,7 +473,7 @@ public class AdDelegator : MonoBehaviour, IDataPersistence
             timerText = $"{minutes}:{seconds:D2}";
 
             // Update the timer text (assuming it's a TMP Text component)
-            rewardAdTimerText.text = timerText;
+            //rewardAdTimerText.text = timerText;
             rewardAdTimer = totalTime - 1;
             // Wait for 1 second
             yield return new WaitForSeconds(1);
@@ -578,11 +482,11 @@ public class AdDelegator : MonoBehaviour, IDataPersistence
             totalTime--;
         }
 
-        rewardAdTimerText.text = "0:00";
+        //rewardAdTimerText.text = "0:00";
         rewardAdTimer = 0;
 
-        rewardDisplay.SetActive(false);
-        adButton.SetActive(true);
+        /*rewardDisplay.SetActive(false);
+        adButton.SetActive(true);*/
 
         //refineryController.SetProfitMultiplier(1);
         yield break;

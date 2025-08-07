@@ -496,7 +496,12 @@ public class FileDataHandler
 
         jsonBuilder.Append("}");
 
-        return EncryptDecrypt(jsonBuilder.ToString(), true);
+        if (useEncryption)
+        {
+            return EncryptDecrypt(jsonBuilder.ToString(), true);
+        }
+
+        return jsonBuilder.ToString();
     }
 
     // AES-CBC algorithm

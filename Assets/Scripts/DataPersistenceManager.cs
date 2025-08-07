@@ -3,7 +3,6 @@ using UnityEngine;
 using System;
 using System.Numerics;
 using UnityEngine.SceneManagement;
-using System.Threading.Tasks;
 
 public class DataPersistenceManager : MonoBehaviour
 {
@@ -171,6 +170,17 @@ public class DataPersistenceManager : MonoBehaviour
         dataHandler.Save(gameData);
     }
 
+    public void ResetEntireGame() {
+        this.gameData = new GameData
+        {
+            finishedTutorial = true
+        };
+
+        DirectlyWriteSave();
+        
+        SceneManager.LoadScene("Loading Screen");
+    }   
+
     private void OnApplicationQuit()
     {
         SaveGame(false);
@@ -224,18 +234,30 @@ public class DataPersistenceManager : MonoBehaviour
         return dataHandler.ParseJson(webData, false);
     }
 
-    // Used here as well
     public bool CompareGameData(GameData gameData)
     {
         // true = use new save (cloud save or something else)
         // false = use current save
-        if (gameData.vehiclesOwned.Contains("STUBBY") || gameData.bp == 2)
+
+        // Identify beta player accounts, we will reward them upon reload
+        if (gameData.bp == 2)
         {
             this.gameData = gameData;
             return true;
         }
 
-        // Keep one with most XP if mine count is equal
+        // Keep one with lowest depth
+        if (gameData.alltimeLowestDepth < this.gameData.alltimeLowestDepth)
+        {
+            this.gameData = gameData;
+            return true;
+        }
+        if (gameData.alltimeLowestDepth > this.gameData.alltimeLowestDepth)
+        {
+            return false;
+        }
+
+        // Keep one with most XP if others are equal
         if (BigInteger.Parse(gameData.userXP) > BigInteger.Parse(this.gameData.userXP))
         {
             this.gameData = gameData;
@@ -246,19 +268,19 @@ public class DataPersistenceManager : MonoBehaviour
             return false;
         }
 
-        // Keep one with most cash if others are equal
-        if (BigInteger.Parse(gameData.userCash) > BigInteger.Parse(this.gameData.userCash))
+        // Keep one with most gems if others are equal
+        if (BigInteger.Parse(gameData.userGems) > BigInteger.Parse(this.gameData.userGems))
         {
             this.gameData = gameData;
             return true;
         }
-        if (BigInteger.Parse(gameData.userCash) < BigInteger.Parse(this.gameData.userCash))
+        if (BigInteger.Parse(gameData.userGems) < BigInteger.Parse(this.gameData.userGems))
         {
             return false;
         }
 
-        // Keep one with most gems if others are equal
-        if (BigInteger.Parse(gameData.userGems) > BigInteger.Parse(this.gameData.userGems))
+        // Keep one with most cash if others are equal
+        if (BigInteger.Parse(gameData.userCash) > BigInteger.Parse(this.gameData.userCash))
         {
             this.gameData = gameData;
             return true;

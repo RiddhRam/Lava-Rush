@@ -352,8 +352,4 @@ public class UIDelegation : MonoBehaviour
         return string.Format(entry.LocalizedValue, args);
     }
 
-    public void OpenPrivacyPolicy()
-    {
-        Application.OpenURL("https://rydstudios.com/privacy");
-    }
 }
