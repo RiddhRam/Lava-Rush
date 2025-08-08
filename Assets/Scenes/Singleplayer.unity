@@ -633,7 +633,7 @@ MonoBehaviour:
   loadingScreen: {fileID: 457367999}
   ui: {fileID: 319486921}
   loadedItems: 0
-  totalItems: 9
+  totalItems: 10
 --- !u!222 &427985916
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -14263,6 +14263,7 @@ MonoBehaviour:
   signUpEmail: {fileID: 5893465902896828834}
   signUpPassword: {fileID: 5893465902896828833}
   doingSigninProcess: 0
+  cloudServiceSetupDone: 0
 --- !u!4 &1639389490
 Transform:
   m_ObjectHideFlags: 0
@@ -16231,7 +16232,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 189687992607421781, guid: 3e0214594aec14f1d92165a785b06ee9, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 200616873353170899, guid: 3e0214594aec14f1d92165a785b06ee9, type: 3}
       propertyPath: m_Layer
@@ -21195,7 +21196,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4627469716431030605, guid: 3e0214594aec14f1d92165a785b06ee9, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4628469353043849470, guid: 3e0214594aec14f1d92165a785b06ee9, type: 3}
       propertyPath: m_AnchorMax.y
@@ -21988,7 +21989,7 @@ PrefabInstance:
     - target: {fileID: 5263939384523857051, guid: 3e0214594aec14f1d92165a785b06ee9, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 1639389489}
     - target: {fileID: 5266633603499157376, guid: 3e0214594aec14f1d92165a785b06ee9, type: 3}
       propertyPath: m_Layer
       value: 5

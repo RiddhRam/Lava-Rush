@@ -92,6 +92,6 @@ public class GameData
         this.offlineTime = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
 
         this.bp = 1;
-        this.id = 7;
+        this.id = 8;
     }
 }

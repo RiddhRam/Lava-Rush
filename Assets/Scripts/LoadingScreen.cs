@@ -31,15 +31,16 @@ public class LoadingScreen : MonoBehaviour
     /* Scripts with IDataPersistence have at least 1 thing to be loaded
         SOME CONTAIN DUPLICATES IN CASE OF IF STATEMENTS OR ERROR CATCHING
 
-        LoadData() (7 total)
-        AdDelegator, DailyChallengeDelegator, MineRenderer, OfflineRewardsManager, PlayerState, SupplyCrateDelegator, TutorialManager
+        LoadData() (8 total)
+        AdDelegator, DailyChallengeDelegator, MineRenderer, OfflineRewardsManager, PlayerState, SupplyCrateDelegator, TutorialManager, UpgradesDelegator
         
         Extras:
-        (1 total)
+        (2 total)
         MineRenderer: AsyncLoadData() (1 total) runs asynchronously
+        CloudDelegator: Awake() (1 total)
 
-        Total as of Jul 24 2025: 8
-        Last check: Jul 24 2025
+        Total as of Aug 8 2025: 10
+        Last check: Aug 8 2025
     */
 
     // Update is called once per frame

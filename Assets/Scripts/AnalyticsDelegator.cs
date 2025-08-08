@@ -2,11 +2,8 @@ using System.Collections;
 using System.Threading.Tasks;
 using Unity.Services.Analytics;
 using UnityEngine;
-using Firebase;
-using Firebase.Extensions;
 using Firebase.Analytics;
 using UnityEngine.SceneManagement;
-using Unity.Services.Core;
 
 public class AnalyticsDelegator : MonoBehaviour
 {
@@ -39,18 +36,10 @@ public class AnalyticsDelegator : MonoBehaviour
         currentScene = SceneManager.GetActiveScene().name;
         sceneStartRealtime = Time.realtimeSinceStartup;
 
-        await UnityServices.InitializeAsync();
-
-        await FirebaseApp.CheckAndFixDependenciesAsync().ContinueWith(task =>
+        while (!CloudDelegator.Instance.cloudServiceSetupDone)
         {
-            DependencyStatus dependencyStatus = task.Result;
-
-            if (dependencyStatus != DependencyStatus.Available)
-            {
-                Debug.LogError("Could not resolve all firebase dependencies: " + dependencyStatus);
-                return;
-            }
-        });
+            await Task.Delay(200); // wait a bit before rechecking
+        }
 
         AnalyticsService.Instance.StartDataCollection();
 

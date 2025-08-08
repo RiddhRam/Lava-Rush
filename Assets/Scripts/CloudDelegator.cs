@@ -55,9 +55,9 @@ public class CloudDelegator : MonoBehaviour
     public TMP_InputField signUpEmail;
     public TMP_InputField signUpPassword;
 
-    private readonly int currentVersionNumber = 147;
-    private bool notSinglePlayerScene = false;
     public bool doingSigninProcess = false;
+
+    public bool cloudServiceSetupDone = false;
 
     async void Awake()
     {
@@ -73,7 +73,7 @@ public class CloudDelegator : MonoBehaviour
 
                 UpdateLocalPlayerName($"Player{randomNumber:D4}");
             }
-            
+
         }, null);
 
         await UnityServices.InitializeAsync();
@@ -92,14 +92,13 @@ public class CloudDelegator : MonoBehaviour
             }
         });
 
-        if (SceneManager.GetActiveScene().name.ToLower().Contains("co-op"))
-        {
-            notSinglePlayerScene = true;
-        }
+        cloudServiceSetupDone = true;
 
         IncrementLoadedItems();
 
         StartCoroutine(AutoSaveCoroutine());
+
+        GetLowestVersionAllowed();
     }
 
     void InitializeFirebase()
@@ -357,8 +356,6 @@ public class CloudDelegator : MonoBehaviour
 
     private void OnSignedIn()
     {
-        GetLowestVersionAllowed();
-
         _unityContext.Post(_ =>
         {
             string userName;
@@ -560,7 +557,7 @@ public class CloudDelegator : MonoBehaviour
             {
                 int lowestAllowedVersion = Convert.ToInt32(data["Version"]);
 
-                if (lowestAllowedVersion > currentVersionNumber)
+                if (lowestAllowedVersion > new GameData().id)
                 {
                     _unityContext.Post(_ =>
                     {
@@ -574,6 +571,19 @@ public class CloudDelegator : MonoBehaviour
         {
             Debug.LogError("Error calling Cloud Code function: " + e.Message);
         }
+    }
+
+    public void GoToAppStore()
+    {
+        string url = "https://play.google.com/store/apps/details?id=com.rydstudios.lavarush";
+
+        #if UNITY_ANDROID
+                url = "https://play.google.com/store/apps/details?id=com.rydstudios.lavarush";
+        #elif UNITY_IOS
+                    url = "https://apps.apple.com/us/app/lava-rush/id6749466028";
+        #endif
+
+        Application.OpenURL(url);
     }
     
     public void OpenPrivacyPolicy()
