@@ -72,7 +72,7 @@ public class UpgradesDelegator : MonoBehaviour, IDataPersistence
     // Double Cash
     public float doubleCashDuration;
     // Score multiplier
-    public float scoreMultiplier;
+    public float pointsMultiplier;
 
     // Object pool for pick-up powerups
     // string: power name, Queue<GameObject>: pools
@@ -357,15 +357,21 @@ public class UpgradesDelegator : MonoBehaviour, IDataPersistence
         destroyRadius = (int)(power.Level0Value + power.UpgradeValue * GetPowerLevel(power.Name));
     }
 
-    public void UpdateFreezeLava()
+    public void UpdatePointsMultiplier()
     {
         Powers power = powers[4];
+        pointsMultiplier = power.Level0Value + power.UpgradeValue * GetPowerLevel(power.Name);
+    }
+
+    public void UpdateFreezeLava()
+    {
+        Powers power = powers[5];
         freezeDuration = power.Level0Value + power.UpgradeValue * GetPowerLevel(power.Name);
     }
 
     public void UpdateDoubleCash()
     {
-        Powers power = powers[5];
+        Powers power = powers[6];
         doubleCashDuration = power.Level0Value + power.UpgradeValue * GetPowerLevel(power.Name);
     }
 
@@ -447,9 +453,9 @@ public class UpgradesDelegator : MonoBehaviour, IDataPersistence
         }
     }
 
-    public float GetScoreMultiplier()
+    public float GetPointsMultiplier()
     {
-        return 1 + (scoreMultiplier / 100);
+        return pointsMultiplier;
     }
 
     public void ReturnToPowerPool(PickUpPowerUp pickUpPowerUp)
@@ -497,8 +503,9 @@ public class UpgradesDelegator : MonoBehaviour, IDataPersistence
         powers.Add(new(() => { }, "INCREASE PROFIT", "EXTRA PROFIT BOOST", 1, upgradeCashPrices, "{0}%", 0, 5f, () => UpdateProfitBoost(), null));
         powers.Add(new(() => { }, "SPEED DURATION", "SPEED BOOST LASTS LONGER", 2, upgradeCashPrices, "{0}s", 1, 0.1f, () => UpdateSpeedBoost(), null));
         powers.Add(new(() => ExplosiveCharge(), "EXPLOSIVE CHARGE", "DESTROYS NEARBY BLOCKS", 3, upgradeCashPrices, "{0} BLOCKS", 8, 1f, () => UpdateExplosive(), explosiveChargeItem));
-        powers.Add(new(() => FreezeLava(), "FREEZE LAVA", "TEMPORARILY STOPS LAVA", 4, upgradeCashPrices, "{0}s", 1, 0.1f, () => UpdateFreezeLava(), freezeLavaItem));
-        powers.Add(new(() => DoubleCash(), "DOUBLE CASH", "TEMPORARILY GIVES MORE CASH", 5, upgradeCashPrices, "{0}s", 3, 0.3f, () => UpdateDoubleCash(), doubleCashItem));
+        powers.Add(new(() => { }, "POINTS MULTIPLIER", "INCREASES YOUR RUN'S SCORE", 4, upgradeCashPrices, "{0}x", 1, 0.1f, () => UpdatePointsMultiplier(), null));
+        powers.Add(new(() => FreezeLava(), "FREEZE LAVA", "TEMPORARILY STOPS LAVA", 5, upgradeCashPrices, "{0}s", 1, 0.1f, () => UpdateFreezeLava(), freezeLavaItem));
+        powers.Add(new(() => DoubleCash(), "DOUBLE CASH", "TEMPORARILY GIVES MORE CASH", 6, upgradeCashPrices, "{0}s", 3, 0.3f, () => UpdateDoubleCash(), doubleCashItem));
 
         this.powerUpgradeLevels = data.powerUpgradeLevels;
 

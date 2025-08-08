@@ -600,8 +600,8 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
 
     public void GeneratePowers(int chunkRow)
     {
-        // Only every 8th tilemap
-        if (chunkRow % 8 != 0)
+        // Only every 10th tilemap
+        if (chunkRow % 10 != 0)
         {
             return;
         }
@@ -620,7 +620,7 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
         int x = rng.Next(-mapHalfLength + 8, mapHalfLength - 8);
 
         // Dont place on an obstacle tile (obstacle tiles will be placed before the power up in the grid)
-        // This is only necessary on chunk rows that are common multiples of 3 and 8, because thats how often obstacle and power ups are spawned respectively
+        // This is only necessary on chunk rows that are common multiples of 3 and 10, because thats how often obstacle and power ups are spawned respectively
         int y = rng.Next(gridSize.y - 8, gridSize.y);
 
         pickUpItem.transform.position = new(x, CalculateTileYPos(chunkRow, y), 0);
@@ -1110,7 +1110,7 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
         bestScoreGameText.text = PlayerState.Instance.GetLocalizedValue("BEST: {0}", -alltimeLowestDepth);
         if (alltimeLowestDepth < 0)
         {
-            bestScoreTransform.transform.position = new(0, alltimeLowestDepth / UpgradesDelegator.Instance.GetScoreMultiplier(), 0);
+            bestScoreTransform.transform.position = new(0, alltimeLowestDepth / UpgradesDelegator.Instance.GetPointsMultiplier(), 0);
         }
     }
 

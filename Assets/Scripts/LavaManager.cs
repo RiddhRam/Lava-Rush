@@ -160,7 +160,7 @@ public class LavaManager : MonoBehaviour
 
         AudioDelegator.Instance.PlayAudio(audioSource, audioClip, 0.6f);
 
-        AnalyticsDelegator.Instance.EndRun((int) (-PlayerMovement.Instance.transform.position.y * UpgradesDelegator.Instance.GetScoreMultiplier()));
+        AnalyticsDelegator.Instance.EndRun((int) (-PlayerMovement.Instance.transform.position.y * UpgradesDelegator.Instance.GetPointsMultiplier()));
     }
 
     private IEnumerator ShowGameOverScreen()
