@@ -1124,6 +1124,14 @@ MonoBehaviour:
     m_Localized: INCREASES YOUR RUN'S SCORE
     m_Metadata:
       m_Items: []
+  - m_Id: 83290519130595328
+    m_Localized: DESTROYS NEARBY BLOCKS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83290519159955456
+    m_Localized: REACH {0} POINTS TO UNLOCK
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

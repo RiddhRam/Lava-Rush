@@ -1132,6 +1132,14 @@ MonoBehaviour:
     m_Localized: "AUMENTA A PONTUA\xC7\xC3O DA SUA CORRIDA"
     m_Metadata:
       m_Items: []
+  - m_Id: 83290519130595328
+    m_Localized: "DESTR\xD3I BLOCO PR\xD3XIMOS"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83290519159955456
+    m_Localized: ATINGIR {0} PONTOS PARA DESBLOQUEAR
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

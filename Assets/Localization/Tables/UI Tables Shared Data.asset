@@ -1088,6 +1088,14 @@ MonoBehaviour:
     m_Key: INCREASES YOUR RUN'S SCORE
     m_Metadata:
       m_Items: []
+  - m_Id: 83290519130595328
+    m_Key: DESTROYS NEARBY BLOCKS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83290519159955456
+    m_Key: REACH {0} POINTS TO UNLOCK
+    m_Metadata:
+      m_Items: []
   - m_Id: 80699996242960393
     m_Key: REACH {0}M
     m_Metadata:

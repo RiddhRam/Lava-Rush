@@ -13,10 +13,11 @@ public class Powers
     public float UpgradeValue;
     private Action UpdateFunction;
     public GameObject PickUpPrefab;
+    public int DepthUnlock;
 
     public Powers(Action powerFunction, string powerName, string description,
                   int index, int[] prices, string mainValueKey, float level0Value,
-                  float upgradeValue, Action updateFunction, GameObject pickUpPrefab)
+                  float upgradeValue, Action updateFunction, GameObject pickUpPrefab, int depthUnlock)
     {
         PowerFunction = powerFunction;
         Name = powerName;
@@ -28,6 +29,7 @@ public class Powers
         UpgradeValue = upgradeValue;
         UpdateFunction = updateFunction;
         PickUpPrefab = pickUpPrefab;
+        DepthUnlock = depthUnlock;
     }
 
     public void ActivatePower()

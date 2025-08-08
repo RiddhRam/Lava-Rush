@@ -7,10 +7,16 @@ public class PlayerMotivator : MonoBehaviour
 {
     [Header("UI")]
     public GameObject scoreToBeatPanel;
+    public GameObject personalChallengePanel;
 
+    [Header("Score to beat")]
     public TextMeshProUGUI otherPlayerNameText;
     public TextMeshProUGUI otherPlayerBestScoreText;
     public TextMeshProUGUI scoreRemainingText;
+
+    [Header("Personal Challenge")]
+    public TextMeshProUGUI challengeDescription;
+    public TextMeshProUGUI progressLeftText;
 
     System.Random rng = new();
 
@@ -133,17 +139,34 @@ public class PlayerMotivator : MonoBehaviour
         "Oreburst", "M1n3sl4sh"
     };
 
-    void Awake() {
-        // 34% chance of showing player next score they need to beat
-        if (rng.NextDouble() < 0.66) {
-            return;
-        }
+    void Awake()
+    {
 
-        scoreToBeatPanel.SetActive(true);
-        StartCoroutine(ManageOtherPlayerHighScore());
+        // 34% chance of showing player bot's score they need to beat
+        if (rng.NextDouble() < 0.66)
+        {
+            scoreToBeatPanel.SetActive(true);
+            StartCoroutine(ManageOtherPlayerHighScore());
+        }
+        // 66% chance of getting a personal
+        else
+        {
+            personalChallengePanel.SetActive(true);
+            // 50% chance of getting the depth based challenge
+            if (rng.NextDouble() < 0.5f)
+            {
+                StartCoroutine(ManageDepthChallenge());
+            }
+            // 50% change of getting the cash based challenge
+            else
+            {
+                StartCoroutine(ManageCashChallenge());
+            }
+        }
     }
 
-    private IEnumerator ManageOtherPlayerHighScore() {
+    private IEnumerator ManageOtherPlayerHighScore()
+    {
         yield return new WaitUntil(() => LoadingScreen.Instance.loadedItems >= LoadingScreen.Instance.totalItems);
 
         // Don't show in tutorial
@@ -154,17 +177,66 @@ public class PlayerMotivator : MonoBehaviour
         }
 
         otherPlayerNameText.text = botNames[rng.Next(0, botNames.Length - 1)];
-        double otherPlayerBestScore = -MineRenderer.Instance.GetAllTimeLowestDepth() * (0.6 + rng.NextDouble() * 0.2);
-        otherPlayerBestScoreText.text = PlayerState.Instance.GetLocalizedValue("BEST: {0}", Math.Floor(otherPlayerBestScore));
-        
+        double otherPlayerBestScore = Math.Floor(-MineRenderer.Instance.GetAllTimeLowestDepth() * (0.6 + rng.NextDouble() * 0.2));
+        otherPlayerBestScoreText.text = PlayerState.Instance.GetLocalizedValue("BEST: {0}", otherPlayerBestScore);
+
         Transform playerTransform = PlayerMovement.Instance.transform;
 
-        while (-PlayerMovement.Instance.GetLowestDepth() < otherPlayerBestScore) {
-            scoreRemainingText.text = PlayerState.Instance.GetLocalizedValue("{0} POINTS LEFT", Math.Floor(otherPlayerBestScore + PlayerMovement.Instance.GetLowestDepth()));
+        while (-PlayerMovement.Instance.GetLowestDepth() < otherPlayerBestScore)
+        {
+            scoreRemainingText.text = PlayerState.Instance.GetLocalizedValue("{0} POINTS LEFT", otherPlayerBestScore + PlayerMovement.Instance.GetLowestDepth());
             yield return null;
         }
 
         PlayerState.Instance.AddGems(400);
         scoreToBeatPanel.SetActive(false);
+    }
+
+    private IEnumerator ManageDepthChallenge()
+    {
+        yield return new WaitUntil(() => LoadingScreen.Instance.loadedItems >= LoadingScreen.Instance.totalItems);
+
+        // Don't show in tutorial
+        if (!TutorialManager.Instance.finishedTutorial)
+        {
+            personalChallengePanel.SetActive(false);
+            yield break;
+        }
+
+        double scoreToReach = Math.Floor(-MineRenderer.Instance.GetAllTimeLowestDepth() * (0.2 + rng.NextDouble() * 0.2));
+        challengeDescription.text = PlayerState.Instance.GetLocalizedValue("REACH {0} POINTS", scoreToReach);
+
+        while (-PlayerMovement.Instance.GetLowestDepth() < scoreToReach)
+        {
+            progressLeftText.text = PlayerState.Instance.GetLocalizedValue("{0} POINTS LEFT", scoreToReach + PlayerMovement.Instance.GetLowestDepth());
+            yield return null;
+        }
+
+        PlayerState.Instance.AddGems(30);
+        personalChallengePanel.SetActive(false);
+    }
+    
+    private IEnumerator ManageCashChallenge()
+    {
+        yield return new WaitUntil(() => LoadingScreen.Instance.loadedItems >= LoadingScreen.Instance.totalItems);
+
+        // Don't show in tutorial
+        if (!TutorialManager.Instance.finishedTutorial)
+        {
+            personalChallengePanel.SetActive(false);
+            yield break;
+        }
+
+        double scoreToReach = Math.Floor(PlayerState.Instance.GetHighestMined() * (0.2 + rng.NextDouble() * 0.2));
+        challengeDescription.text = PlayerState.Instance.GetLocalizedValue("COLLECT {0} CASH", scoreToReach);
+
+        while (MineRenderer.Instance.currentMineValue < scoreToReach)
+        {
+            progressLeftText.text = PlayerState.Instance.GetLocalizedValue("{0}", scoreToReach - MineRenderer.Instance.currentMineValue);
+            yield return null;
+        }
+        
+        PlayerState.Instance.AddGems(30);
+        personalChallengePanel.SetActive(false);
     }
 }

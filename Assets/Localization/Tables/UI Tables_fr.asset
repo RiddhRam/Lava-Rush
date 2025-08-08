@@ -1135,6 +1135,14 @@ MonoBehaviour:
     m_Localized: AUGMENTE LE SCORE DE VOTRE COURSE
     m_Metadata:
       m_Items: []
+  - m_Id: 83290519130595328
+    m_Localized: "D\xC9TRUIT LES BLOCS \xC0 PROXIMIT\xC9"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83290519159955456
+    m_Localized: "ATTEIGNEZ {0} POINTS POUR D\xC9BLOQUER"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

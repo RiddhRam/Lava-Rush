@@ -28,6 +28,7 @@ public class UpgradesDelegator : MonoBehaviour, IDataPersistence
     private Transform playerVehicle;
     [SerializeField] private GameObject explosionEffect;
     [SerializeField] private GameObject[] powerPanels;
+    public GameObject[] powerLockedPanels;
 
     readonly HashSet<Vector2Int> tilesToDestroy = new();
 
@@ -351,28 +352,28 @@ public class UpgradesDelegator : MonoBehaviour, IDataPersistence
         profitMultiplier = power.Level0Value + power.UpgradeValue * GetPowerLevel(power.Name);
     }
 
-    public void UpdateSpeedBoost()
-    {
-        Powers power = powers[2];
-        speedBoost = power.Level0Value + power.UpgradeValue * GetPowerLevel(power.Name);
-    }
-
     public void UpdateExplosive()
     {
-        Powers power = powers[3];
+        Powers power = powers[2];
         destroyRadius = (int)(power.Level0Value + power.UpgradeValue * GetPowerLevel(power.Name));
     }
 
     public void UpdatePointsMultiplier()
     {
-        Powers power = powers[4];
+        Powers power = powers[3];
         pointsMultiplier = power.Level0Value + power.UpgradeValue * GetPowerLevel(power.Name);
     }
 
     public void UpdateFreezeLava()
     {
-        Powers power = powers[5];
+        Powers power = powers[4];
         freezeDuration = power.Level0Value + power.UpgradeValue * GetPowerLevel(power.Name);
+    }
+
+    public void UpdateSpeedBoost()
+    {
+        Powers power = powers[5];
+        speedBoost = power.Level0Value + power.UpgradeValue * GetPowerLevel(power.Name);
     }
 
     public void UpdateDoubleCash()
@@ -455,12 +456,42 @@ public class UpgradesDelegator : MonoBehaviour, IDataPersistence
         return string.Format(entry.LocalizedValue, args);
     }
 
-    public void UpdateAllPowerPanels()
+    public void UpdateAllPowerPanels(int alltimeLowestDepth = 200)
     {
+        // If 200, then the value wasn't passed in so we need to get it now
+        if (alltimeLowestDepth == 200) {
+            alltimeLowestDepth = DataPersistenceManager.Instance.GetGameData().alltimeLowestDepth;
+        }
+
         foreach (var power in powers)
         {
             power.UpdatePower();
             SetUpgradePriceAndLevel(power.Index);
+
+            if (powerLockedPanels[power.Index] == null)
+            {
+                continue;
+            }
+
+            // Power has not been unlocked yet
+            if (alltimeLowestDepth > -power.DepthUnlock)
+            {
+                powerPanels[power.Index].SetActive(false);
+                powerLockedPanels[power.Index].SetActive(true);
+
+                // Tell player how to unlock, and how far they are
+                Transform lockedPanelTransform = powerLockedPanels[power.Index].transform;
+                lockedPanelTransform.GetChild(2).GetComponent<TextMeshProUGUI>().text = GetLocalizedValue("REACH {0} POINTS TO UNLOCK", power.DepthUnlock);
+                float progress = (float)-alltimeLowestDepth / power.DepthUnlock;
+                lockedPanelTransform.GetChild(3).GetComponent<Slider>().value = progress;
+                lockedPanelTransform.GetChild(3).GetChild(2).GetComponent<TextMeshProUGUI>().text = MathF.Floor(progress * 100) + "%";
+            }
+            // Power has been unlocked
+            else
+            {
+                powerPanels[power.Index].SetActive(true);
+                powerLockedPanels[power.Index].SetActive(false);
+            }
         }
     }
 
@@ -510,20 +541,21 @@ public class UpgradesDelegator : MonoBehaviour, IDataPersistence
 
     public void LoadData(GameData data)
     {
-        powers.Add(new(() => { }, "SLOW LAVA", "LAVA MOVES SLOWER", 0, upgradeCashPrices, "{0}%", 0, 1.5f, () => UpdateLavaBoost(), null));
-        powers.Add(new(() => { }, "INCREASE PROFIT", "EXTRA PROFIT BOOST", 1, upgradeCashPrices, "{0}%", 0, 5f, () => UpdateProfitBoost(), null));
-        powers.Add(new(() => { }, "SPEED DURATION", "SPEED BOOST LASTS LONGER", 2, upgradeCashPrices, "{0}s", 1, 0.1f, () => UpdateSpeedBoost(), null));
-        powers.Add(new(() => ExplosiveCharge(), "EXPLOSIVE CHARGE", "DESTROYS NEARBY BLOCKS", 3, upgradeCashPrices, "{0} BLOCKS", 8, 1f, () => UpdateExplosive(), explosiveChargeItem));
-        powers.Add(new(() => { }, "POINTS MULTIPLIER", "INCREASES YOUR RUN'S SCORE", 4, upgradeCashPrices, "{0}x", 1, 0.1f, () => UpdatePointsMultiplier(), null));
-        powers.Add(new(() => FreezeLava(), "FREEZE LAVA", "TEMPORARILY STOPS LAVA", 5, upgradeCashPrices, "{0}s", 1, 0.1f, () => UpdateFreezeLava(), freezeLavaItem));
-        powers.Add(new(() => DoubleCash(), "DOUBLE CASH", "TEMPORARILY GIVES MORE CASH", 6, upgradeCashPrices, "{0}s", 3, 0.3f, () => UpdateDoubleCash(), doubleCashItem));
+        powers.Add(new(() => { }, "SLOW LAVA", "LAVA MOVES SLOWER", 0, upgradeCashPrices, "{0}%", 0, 1.5f, () => UpdateLavaBoost(), null, 0));
+        powers.Add(new(() => { }, "INCREASE PROFIT", "EXTRA PROFIT BOOST", 1, upgradeCashPrices, "{0}%", 0, 5f, () => UpdateProfitBoost(), null, 0));
+        powers.Add(new(() => ExplosiveCharge(), "EXPLOSIVE CHARGE", "DESTROYS NEARBY BLOCKS", 2, upgradeCashPrices, "{0} BLOCKS", 8, 1f, () => UpdateExplosive(), explosiveChargeItem, 0));
+        powers.Add(new(() => { }, "POINTS MULTIPLIER", "INCREASES YOUR RUN'S SCORE", 3, upgradeCashPrices, "{0}x", 1, 0.1f, () => UpdatePointsMultiplier(), null, 1000));
+        powers.Add(new(() => FreezeLava(), "FREEZE LAVA", "TEMPORARILY STOPS LAVA", 4, upgradeCashPrices, "{0}s", 1, 0.1f, () => UpdateFreezeLava(), freezeLavaItem, 8000));
+        powers.Add(new(() => { }, "SPEED DURATION", "SPEED BOOST LASTS LONGER", 5, upgradeCashPrices, "{0}s", 1, 0.1f, () => UpdateSpeedBoost(), null, 25000));
+        powers.Add(new(() => DoubleCash(), "DOUBLE CASH", "TEMPORARILY GIVES MORE CASH", 6, upgradeCashPrices, "{0}s", 3, 0.3f, () => UpdateDoubleCash(), doubleCashItem, 70000));
 
         this.powerUpgradeLevels = data.powerUpgradeLevels;
 
         // Create all prefabs if the power up is a pickup type
         foreach (var power in powers)
         {
-            if (power.PickUpPrefab == null)
+            // If not a pickup type, or player hasn't unlocked this yet
+            if (power.PickUpPrefab == null || data.alltimeLowestDepth > -power.DepthUnlock)
             {
                 continue;
             }
@@ -538,7 +570,7 @@ public class UpgradesDelegator : MonoBehaviour, IDataPersistence
             pickUpPowerNames.Add(power.Name);
         }
 
-        UpdateAllPowerPanels();
+        UpdateAllPowerPanels(data.alltimeLowestDepth);
     }
 
     public void SaveData(ref GameData data)
