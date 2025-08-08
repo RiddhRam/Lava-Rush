@@ -153,7 +153,7 @@ public class PlayerMotivator : MonoBehaviour
         {
             personalChallengePanel.SetActive(true);
             // 50% chance of getting the depth based challenge
-            if (rng.NextDouble() < 0.5f)
+            if (rng.NextDouble() < 0.5)
             {
                 StartCoroutine(ManageDepthChallenge());
             }
