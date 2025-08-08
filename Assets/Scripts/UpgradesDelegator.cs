@@ -49,6 +49,10 @@ public class UpgradesDelegator : MonoBehaviour, IDataPersistence
     public AudioClip freezeLavaAudio;
     public AudioClip doubleCashAudio;
 
+    [Header("UI")]
+    public GameObject doubleCashIconImportantInfo;
+    public TextMeshProUGUI pointsMultiplierText;
+
     // Cache
     Vector3Int spriteTilePos;
 
@@ -279,6 +283,7 @@ public class UpgradesDelegator : MonoBehaviour, IDataPersistence
     private void DoubleCash()
     {
         profitMultiplier += 100;
+        doubleCashIconImportantInfo.SetActive(true);
 
         if (doubleCashCoroutine != null)
         {
@@ -297,6 +302,7 @@ public class UpgradesDelegator : MonoBehaviour, IDataPersistence
         yield return new WaitForSeconds(doubleCashDuration);
 
         profitMultiplier -= 100;
+        doubleCashIconImportantInfo.SetActive(false);
 
         doubleCashCoroutine = null;
     }
@@ -426,6 +432,11 @@ public class UpgradesDelegator : MonoBehaviour, IDataPersistence
             upgradeButton.GetChild(0).GetChild(1).GetComponent<TextMeshProUGUI>().text = PlayerState.Instance.FormatPrice(power.Prices[powerLevel]);
             upgradeButton.GetComponent<ButtonAffordability>().price = power.Prices[powerLevel];
         }
+    }
+
+    public void SetPointsMultiplierText()
+    {
+        pointsMultiplierText.text = pointsMultiplier + "x";
     }
 
     private string GetLocalizedValue(string key, params object[] args)

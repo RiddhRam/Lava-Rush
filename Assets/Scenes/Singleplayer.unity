@@ -5527,6 +5527,17 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 4732688365685087117, guid: 3e0214594aec14f1d92165a785b06ee9, type: 3}
   m_PrefabInstance: {fileID: 5893465902896828829}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &539179518 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 9018292897274815480, guid: 3e0214594aec14f1d92165a785b06ee9, type: 3}
+  m_PrefabInstance: {fileID: 5893465902896828829}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!114 &547312618 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 7336435435360804399, guid: 3e0214594aec14f1d92165a785b06ee9, type: 3}
@@ -14126,6 +14137,11 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 3299026723498335255, guid: 3e0214594aec14f1d92165a785b06ee9, type: 3}
   m_PrefabInstance: {fileID: 5893465902896828829}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1695599862 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 735170906968174513, guid: 3e0214594aec14f1d92165a785b06ee9, type: 3}
+  m_PrefabInstance: {fileID: 5893465902896828829}
+  m_PrefabAsset: {fileID: 0}
 --- !u!114 &1706484156 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 231350906385073349, guid: 3e0214594aec14f1d92165a785b06ee9, type: 3}
@@ -17088,7 +17104,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1190431832898139751, guid: 3e0214594aec14f1d92165a785b06ee9, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -56.52291
+      value: -58.029984
       objectReference: {fileID: 0}
     - target: {fileID: 1216990406914912892, guid: 3e0214594aec14f1d92165a785b06ee9, type: 3}
       propertyPath: m_AnchorMax.y
@@ -18964,6 +18980,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2994213674221838222, guid: 3e0214594aec14f1d92165a785b06ee9, type: 3}
       propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3017021384026839178, guid: 3e0214594aec14f1d92165a785b06ee9, type: 3}
+      propertyPath: m_LocalPosition.y
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3022549077159150428, guid: 3e0214594aec14f1d92165a785b06ee9, type: 3}
@@ -21445,6 +21465,14 @@ PrefabInstance:
     - target: {fileID: 5134891602051886863, guid: 3e0214594aec14f1d92165a785b06ee9, type: 3}
       propertyPath: m_AnchorMin.y
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5134891602051886863, guid: 3e0214594aec14f1d92165a785b06ee9, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 262.32953
+      objectReference: {fileID: 0}
+    - target: {fileID: 5134891602051886863, guid: 3e0214594aec14f1d92165a785b06ee9, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -51.5
       objectReference: {fileID: 0}
     - target: {fileID: 5135905519898500369, guid: 3e0214594aec14f1d92165a785b06ee9, type: 3}
       propertyPath: m_AnchorMax.y
@@ -25064,11 +25092,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8127730981221341053, guid: 3e0214594aec14f1d92165a785b06ee9, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 153.58
+      value: 58.39
       objectReference: {fileID: 0}
     - target: {fileID: 8127730981221341053, guid: 3e0214594aec14f1d92165a785b06ee9, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 325.79
+      value: 278.195
       objectReference: {fileID: 0}
     - target: {fileID: 8127730981221341053, guid: 3e0214594aec14f1d92165a785b06ee9, type: 3}
       propertyPath: m_AnchoredPosition.y
@@ -27287,6 +27315,8 @@ MonoBehaviour:
   explosiveChargeAudio: {fileID: 8300000, guid: 911be54d0e8364864862ce6e73d829a1, type: 3}
   freezeLavaAudio: {fileID: 8300000, guid: 8ec7b138f66ed49d8ae6e9634a1b184a, type: 3}
   doubleCashAudio: {fileID: 8300000, guid: 0601ccdfa1d5d4344900cec0fae6948b, type: 3}
+  doubleCashIconImportantInfo: {fileID: 1695599862}
+  pointsMultiplierText: {fileID: 539179518}
   powerUpgradeLevels:
     keys: []
     values: 

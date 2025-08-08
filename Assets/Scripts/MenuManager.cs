@@ -39,6 +39,8 @@ public class MenuManager : MonoBehaviour
             seizureWarning.SetActive(true);
         }
 
+        UpgradesDelegator.Instance.SetPointsMultiplierText();
+
         StartCoroutine(StartGameCoroutine());
     }
 
