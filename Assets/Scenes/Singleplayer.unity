@@ -26986,20 +26986,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b2f1825b9e37f4aecbc6d8878ca4a0d0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  explosionEffect: {fileID: 0}
+  explosionEffect: {fileID: 2721541819368725780, guid: b73b44a4cc58542c3ac3261b85b2c22c, type: 3}
   powerPanels:
   - {fileID: 833078471}
   - {fileID: 1185021923}
   - {fileID: 596697621}
-  defaultMaterial: {fileID: 0}
-  surveyRadarColor: {r: 0, g: 0, b: 0, a: 0}
   audioSource: {fileID: 421432858}
   audioClip: {fileID: 8300000, guid: f898ee83a6a1d4995ba571e34e95b2da, type: 3}
   powerUpgradeLevels:
     keys: []
     values: 
-  crateMultiplier: 0
-  surveyVisionRadius: 0
   destroyRadius: 0
   profitMultiplier: 0
   lavaBoost: 0

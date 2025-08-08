@@ -93,7 +93,7 @@ public class DrillerController : MonoBehaviour
 
             if (currentTilePositions.Count > 0)
             {
-                mineRenderer.DestroyTiles(currentTilePositions, false, (transform.position + transform.parent.position) / 2, true);
+                mineRenderer.DestroyTiles(currentTilePositions, false, (transform.position + transform.parent.position) / 2);
             }
         }
     }
