@@ -25,18 +25,21 @@ public class UpgradesDelegator : MonoBehaviour, IDataPersistence
     }
 
     private Transform playerVehicle;
-    private MineRenderer mineRenderer;
     [SerializeField] private GameObject explosionEffect;
     [SerializeField] private GameObject[] powerPanels;
 
     readonly HashSet<Vector2Int> tilesToDestroy = new();
+
+    [Header("Lava")]
+    public SpriteRenderer lavaBody;
+    public SpriteRenderer driedBottomLava;
+    public GameObject[] lavaParticleEffects;
 
     [Header("Audio")]
     public AudioSource audioSource;
     public AudioClip audioClip;
 
     // Cache
-    Tilemap tilemap;
     Vector3Int spriteTilePos;
 
     ExplosionController explosionController;
@@ -54,6 +57,10 @@ public class UpgradesDelegator : MonoBehaviour, IDataPersistence
     public float lavaBoost;
     // Speed duration
     public float speedBoost;
+    // Freeze Lava
+    public float freezeDuration;
+
+    private Coroutine unfreezeCoroutine;
 
     // Length: 20
     // Sum: 8,151,000
@@ -104,18 +111,10 @@ public class UpgradesDelegator : MonoBehaviour, IDataPersistence
 
     void Start()
     {
-        mineRenderer = MineRenderer.Instance;
         playerVehicle = PlayerMovement.Instance.transform;
 
         GameObject explosionEffectGO = Instantiate(explosionEffect, playerVehicle.position, new());
         explosionController = explosionEffectGO.GetComponent<ExplosionController>();
-    }
-
-    void OnDrawGizmos()
-    {
-        Gizmos.color = Color.red;
-
-        Gizmos.DrawCube(playerVehicle.position, new Vector3(destroyRadius * 2, destroyRadius * 2, 0));
     }
 
     // Destroy surrounding ores
@@ -168,7 +167,7 @@ public class UpgradesDelegator : MonoBehaviour, IDataPersistence
                 }
             }
 
-            mineRenderer.DestroyTiles(tilesToDestroy.ToList(), false, playerVehicle.position);
+            MineRenderer.Instance.DestroyTiles(tilesToDestroy.ToList(), false, playerVehicle.position);
         }
     }
 
@@ -205,11 +204,53 @@ public class UpgradesDelegator : MonoBehaviour, IDataPersistence
         tilesToDestroy.Add(new(currentTilePos.x, currentTilePos.y));
     }
 
-    public void UpgradePower(string powerName) {
+    [ContextMenu("Freeze Lava")]
+    private void FreezeLava()
+    {
+        // Freeze the lava, and make it look frozen too
+        LavaManager.Instance.freezeLava = true;
+        LavaManager.Instance.lavaAudioSource.volume = 0;
+
+        lavaBody.color = new(0, 103 / 255f, 1);
+        driedBottomLava.color = new(0, 219 / 255f, 1);
+        for (int i = 0; i != lavaParticleEffects.Length; i++)
+        {
+            lavaParticleEffects[i].SetActive(false);
+        }
+        
+        if (unfreezeCoroutine != null)
+        {
+            StopCoroutine(unfreezeCoroutine);
+        }
+
+        unfreezeCoroutine = StartCoroutine(WaitForLavaUnfreeze());
+    }
+
+    private IEnumerator WaitForLavaUnfreeze()
+    {
+        yield return new WaitForSeconds(freezeDuration);
+
+        // Back to normal
+        LavaManager.Instance.freezeLava = false;
+        
+        lavaBody.color = Color.white;
+        driedBottomLava.color = Color.white;
+        for (int i = 0; i != lavaParticleEffects.Length; i++)
+        {
+            lavaParticleEffects[i].SetActive(true);
+        }
+
+        unfreezeCoroutine = null;
+    }
+
+    public void UpgradePower(string powerName)
+    {
         int powerIndex = 0;
 
-        foreach (var power in powers) {
-            if (powerName == power.Name) {
+        foreach (var power in powers)
+        {
+            if (powerName == power.Name)
+            {
                 powerIndex = power.Index;
                 break;
             }
@@ -217,7 +258,8 @@ public class UpgradesDelegator : MonoBehaviour, IDataPersistence
 
         int powerLevel = GetPowerLevel(powerName);
 
-        if (!PlayerState.Instance.VerifyEnoughCash(powers[powerIndex].Prices[powerLevel])) {
+        if (!PlayerState.Instance.VerifyEnoughCash(powers[powerIndex].Prices[powerLevel]))
+        {
             UIDelegation.Instance.ShowError("NOT ENOUGH CASH!");
             return;
         }

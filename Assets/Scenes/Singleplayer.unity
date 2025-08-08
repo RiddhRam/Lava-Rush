@@ -13917,6 +13917,7 @@ MonoBehaviour:
   bufferCircle: {fileID: 1967569472}
   roundActive: 0
   pauseGame: 0
+  freezeLava: 0
 --- !u!1 &1597789842
 GameObject:
   m_ObjectHideFlags: 0
@@ -26991,15 +26992,21 @@ MonoBehaviour:
   - {fileID: 833078471}
   - {fileID: 1185021923}
   - {fileID: 596697621}
+  lavaBody: {fileID: 1594739531}
+  driedBottomLava: {fileID: 696535974}
+  lavaParticleEffects:
+  - {fileID: 432149354}
+  - {fileID: 1477283023}
   audioSource: {fileID: 421432858}
   audioClip: {fileID: 8300000, guid: f898ee83a6a1d4995ba571e34e95b2da, type: 3}
   powerUpgradeLevels:
     keys: []
     values: 
-  destroyRadius: 0
+  destroyRadius: 15
   profitMultiplier: 0
   lavaBoost: 0
   speedBoost: 0
+  freezeDuration: 5
 --- !u!1001 &7765169084999314376
 PrefabInstance:
   m_ObjectHideFlags: 0

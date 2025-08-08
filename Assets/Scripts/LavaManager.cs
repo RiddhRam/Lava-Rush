@@ -44,6 +44,8 @@ public class LavaManager : MonoBehaviour
 
     public bool roundActive = false;
     public bool pauseGame = false;
+    // Pauses lava movement and colour throbbing
+    public bool freezeLava = false;
 
     private Coroutine adjustCameraHeight;
 
@@ -58,8 +60,7 @@ public class LavaManager : MonoBehaviour
 
     void FixedUpdate()
     {
-    
-        if (!roundActive || pauseGame)
+        if (!roundActive || pauseGame || freezeLava)
         {
             return;
         }
@@ -217,10 +218,14 @@ public class LavaManager : MonoBehaviour
 
         while (true)
         {
-            // Loop t from 0 to 1 and back using PingPong
-            t += Time.deltaTime;
-            float lerp = Mathf.PingPong(t, throbDuration) / throbDuration;
-            image.color = Color.Lerp(startColour, endColor, lerp);
+            if (!freezeLava)
+            {
+                // Loop t from 0 to 1 and back using PingPong
+                t += Time.deltaTime;
+                float lerp = Mathf.PingPong(t, throbDuration) / throbDuration;
+                image.color = Color.Lerp(startColour, endColor, lerp);
+            }
+            
             yield return null;
         }
     }
