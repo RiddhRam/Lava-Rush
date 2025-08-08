@@ -1106,6 +1106,8 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
         yield return new WaitUntil(() => LoadingScreen.Instance.loadedItems >= LoadingScreen.Instance.totalItems);
 
         bestScoreMenuText.text = PlayerState.Instance.GetLocalizedValue("BEST: {0}", -alltimeLowestDepth);
+
+        yield return new WaitUntil(() => MenuManager.Instance.gameStarted);
         
         bestScoreGameText.text = PlayerState.Instance.GetLocalizedValue("BEST: {0}", -alltimeLowestDepth);
         if (alltimeLowestDepth < 0)

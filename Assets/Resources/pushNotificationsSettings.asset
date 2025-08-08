@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 63f1f23061eb94677b4c099331c06f0b, type: 3}
   m_Name: pushNotificationsSettings
   m_EditorClassIdentifier: 
-  firebaseWebApiKey: AIzaSyC2tPIMqkq1bANNRVvPYdrINDJjX5jtpUQ
-  firebaseProjectNumber: 980009759956
-  firebaseAppID: 1:980009759956:android:89025971f376e821e53741
-  firebaseProjectID: martian-frontier-7f01a
+  firebaseWebApiKey: AIzaSyBooRcs6mv5yWh4Df3mOye0ipzlW7K_pdI
+  firebaseProjectNumber: 678234789702
+  firebaseAppID: 1:678234789702:android:41fb1481561a68ef74f747
+  firebaseProjectID: lava-rush-eaffb
