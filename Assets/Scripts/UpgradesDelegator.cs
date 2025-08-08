@@ -44,6 +44,9 @@ public class UpgradesDelegator : MonoBehaviour, IDataPersistence
     [Header("Audio")]
     public AudioSource audioSource;
     public AudioClip audioClip;
+    public AudioSource powerUpSoundEffectsSource;
+    public AudioClip explosiveChargeAudio;
+    public AudioClip freezeLavaAudio;
 
     // Cache
     Vector3Int spriteTilePos;
@@ -187,6 +190,8 @@ public class UpgradesDelegator : MonoBehaviour, IDataPersistence
             MineRenderer.Instance.DestroyTiles(tilesToDestroy.ToList(), false, playerVehicle.position);
         }
 
+        AudioDelegator.Instance.PlayAudio(powerUpSoundEffectsSource, explosiveChargeAudio, 1);
+
         AnalyticsDelegator.Instance.UsePower("EXPLOSIVE CHARGE");
     }
 
@@ -245,6 +250,8 @@ public class UpgradesDelegator : MonoBehaviour, IDataPersistence
         }
 
         unfreezeCoroutine = StartCoroutine(WaitForLavaUnfreeze());
+
+        AudioDelegator.Instance.PlayAudio(powerUpSoundEffectsSource, freezeLavaAudio, 1);
 
         AnalyticsDelegator.Instance.UsePower("FREEZE LAVA");
     }
@@ -336,6 +343,12 @@ public class UpgradesDelegator : MonoBehaviour, IDataPersistence
     {
         Powers power = powers[3];
         destroyRadius = (int)(power.Level0Value + power.UpgradeValue * GetPowerLevel(power.Name));
+    }
+
+    public void UpdateFreezeLava()
+    {
+        Powers power = powers[4];
+        freezeDuration = power.Level0Value + power.UpgradeValue * GetPowerLevel(power.Name);
     }
 
     public int GetPowerLevel(string powerName)
@@ -466,6 +479,7 @@ public class UpgradesDelegator : MonoBehaviour, IDataPersistence
         powers.Add(new(() => { }, "INCREASE PROFIT", "EXTRA PROFIT BOOST", 1, upgradeCashPrices, "{0}%", 0, 5f, () => UpdateProfitBoost(), null));
         powers.Add(new(() => { }, "SPEED DURATION", "SPEED BOOST LASTS LONGER", 2, upgradeCashPrices, "{0}s", 1, 0.1f, () => UpdateSpeedBoost(), null));
         powers.Add(new(() => ExplosiveCharge(), "EXPLOSIVE CHARGE", "DESTROYS NEARBY BLOCKS", 3, upgradeCashPrices, "{0} BLOCKS", 8, 1f, () => UpdateExplosive(), explosiveChargeItem));
+        powers.Add(new(() => FreezeLava(), "FREEZE LAVA", "TEMPORARILY STOPS LAVA", 4, upgradeCashPrices, "{0}s", 1, 0.1f, () => UpdateFreezeLava(), freezeLavaItem));
 
         this.powerUpgradeLevels = data.powerUpgradeLevels;
 
@@ -478,7 +492,7 @@ public class UpgradesDelegator : MonoBehaviour, IDataPersistence
             }
 
             Queue<GameObject> newPool = new();
-            for (int i = 0; i != 3; i++)
+            for (int i = 0; i != 2; i++)
             {
                 newPool.Enqueue(SetUpNewPickUpPowerUp(power.PickUpPrefab, power.GetPowerFunction(), power.Name));
             }
