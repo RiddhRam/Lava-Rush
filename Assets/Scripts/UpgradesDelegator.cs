@@ -456,7 +456,7 @@ public class UpgradesDelegator : MonoBehaviour, IDataPersistence
         return string.Format(entry.LocalizedValue, args);
     }
 
-    public void UpdateAllPowerPanels(int alltimeLowestDepth = 200)
+    public void UpdateAllPowerPanels(int alltimeLowestDepth)
     {
         // If 200, then the value wasn't passed in so we need to get it now
         if (alltimeLowestDepth == 200) {
@@ -545,7 +545,7 @@ public class UpgradesDelegator : MonoBehaviour, IDataPersistence
         powers.Add(new(() => { }, "INCREASE PROFIT", "EXTRA PROFIT BOOST", 1, upgradeCashPrices, "{0}%", 0, 5f, () => UpdateProfitBoost(), null, 0));
         powers.Add(new(() => ExplosiveCharge(), "EXPLOSIVE CHARGE", "DESTROYS NEARBY BLOCKS", 2, upgradeCashPrices, "{0} BLOCKS", 8, 1f, () => UpdateExplosive(), explosiveChargeItem, 0));
         powers.Add(new(() => { }, "POINTS MULTIPLIER", "INCREASES YOUR RUN'S SCORE", 3, upgradeCashPrices, "{0}x", 1, 0.1f, () => UpdatePointsMultiplier(), null, 1000));
-        powers.Add(new(() => FreezeLava(), "FREEZE LAVA", "TEMPORARILY STOPS LAVA", 4, upgradeCashPrices, "{0}s", 1, 0.1f, () => UpdateFreezeLava(), freezeLavaItem, 8000));
+        powers.Add(new(() => FreezeLava(), "FREEZE LAVA", "TEMPORARILY STOPS THE LAVA", 4, upgradeCashPrices, "{0}s", 1, 0.1f, () => UpdateFreezeLava(), freezeLavaItem, 8000));
         powers.Add(new(() => { }, "SPEED DURATION", "SPEED BOOST LASTS LONGER", 5, upgradeCashPrices, "{0}s", 1, 0.1f, () => UpdateSpeedBoost(), null, 25000));
         powers.Add(new(() => DoubleCash(), "DOUBLE CASH", "TEMPORARILY GIVES MORE CASH", 6, upgradeCashPrices, "{0}s", 3, 0.3f, () => UpdateDoubleCash(), doubleCashItem, 70000));
 

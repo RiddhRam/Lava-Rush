@@ -34,7 +34,7 @@ public class OfflineRewardsManager : MonoBehaviour, IDataPersistence
             minutesGone = 300;
         }
 
-        cashEarnedOffline = minutesGone * 0.02 * data.highestMined;
+        cashEarnedOffline = minutesGone * 0.01 * data.highestMined;
 
         // Reward player after game loads to avoid conflicts with player state loading
         StartCoroutine(GivePlayerCash());
