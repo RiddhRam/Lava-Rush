@@ -28,6 +28,7 @@ public class PlayerState : MonoBehaviour, IDataPersistence
     public GameObject[] cashDisplays;
     public GameObject[] gemDisplays;
     public GameObject[] xpDisplays;
+    public TextMeshProUGUI levelUpGemRewardText;
     public GameObject[] creditDisplays;
     public GameObject[] gemCashPurchasePanels;
 
@@ -58,8 +59,6 @@ public class PlayerState : MonoBehaviour, IDataPersistence
     [Header("Other")]
     private Slider[] xpDisplaysSliders;
     private TextMeshProUGUI[] xpDisplaysText;
-
-    string levelString;
 
     public bool loaded = false;
     bool specialGameMode = false;
@@ -296,16 +295,50 @@ public class PlayerState : MonoBehaviour, IDataPersistence
         int level = (int)userLevel;
 
         float xpSliderValue = userLevel - level;
-        levelString = level.ToString();
+        string levelString = level.ToString();
+
+        int gemRewards = CalculateLevelUpGemRewards(level - 1);
+
         for (int i = 0; i != xpDisplays.Length; i++)
         {
             xpDisplaysSliders[i].value = xpSliderValue;
 
+            // Player reached a new level (or game is loading)
             if (xpDisplaysText[i].text != levelString)
             {
+                // Player reached a new level
+                if (loaded)
+                {
+                    AddGems(gemRewards);
+                }
+
                 xpDisplaysText[i].text = levelString;
             }
         }
+
+        int nextGemRewards = CalculateLevelUpGemRewards(level);
+
+        // Make sure player knows how much they earn from leveling up
+        if (nextGemRewards.ToString() != levelUpGemRewardText.text)
+        {
+            levelUpGemRewardText.text = nextGemRewards.ToString();
+        }
+    }
+
+    public int CalculateLevelUpGemRewards(int newLevel)
+    {
+        int gems = (newLevel + 1) * 10;
+
+        if (gems > 400)
+        {
+            gems = 400;
+        }
+        else if (gems < 0)
+        {
+            gems = 0;
+        }
+
+        return gems;
     }
 
     // The FormatPrice in other places is slightly different. 
@@ -400,13 +433,13 @@ public class PlayerState : MonoBehaviour, IDataPersistence
 
         this.highestMined = data.highestMined;
 
-        loaded = true;
-
         UpdateCashDisplays();
         UpdateGemDisplays();
         UpdateXPDisplays();
         UpdateCreditDisplays();
         UpdateGemCashPurchasePanels();
+
+        loaded = true;
     }
 
     public void SaveData(ref GameData data)
