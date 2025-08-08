@@ -8262,6 +8262,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!1 &1179735122 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2219468661534331112, guid: 3e0214594aec14f1d92165a785b06ee9, type: 3}
+  m_PrefabInstance: {fileID: 5893465902896828829}
+  m_PrefabAsset: {fileID: 0}
 --- !u!114 &1181134775 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 2679949103843990566, guid: 3e0214594aec14f1d92165a785b06ee9, type: 3}
@@ -21960,6 +21965,10 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5482669097668401355, guid: 3e0214594aec14f1d92165a785b06ee9, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 7309128887152460827}
     - target: {fileID: 5485259477516752783, guid: 3e0214594aec14f1d92165a785b06ee9, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -27133,6 +27142,7 @@ MonoBehaviour:
   - {fileID: 596697621}
   - {fileID: 509905456}
   - {fileID: 771070108}
+  - {fileID: 1179735122}
   lavaBody: {fileID: 1594739531}
   driedBottomLava: {fileID: 696535974}
   lavaParticleEffects:
@@ -27140,12 +27150,13 @@ MonoBehaviour:
   - {fileID: 1477283023}
   explosiveChargeItem: {fileID: 1224465143500767462, guid: bf2225874bba5499eb4a47ecddfd8ddd, type: 3}
   freezeLavaItem: {fileID: 1224465143500767462, guid: 3363be9307d614e578926173176b34b2, type: 3}
-  doubleCashItem: {fileID: 0}
+  doubleCashItem: {fileID: 1224465143500767462, guid: 05d2457ae9f1b4dccbf999f08e854811, type: 3}
   audioSource: {fileID: 421432858}
   audioClip: {fileID: 8300000, guid: f898ee83a6a1d4995ba571e34e95b2da, type: 3}
   powerUpSoundEffectsSource: {fileID: 555680420}
   explosiveChargeAudio: {fileID: 8300000, guid: 911be54d0e8364864862ce6e73d829a1, type: 3}
   freezeLavaAudio: {fileID: 8300000, guid: 8ec7b138f66ed49d8ae6e9634a1b184a, type: 3}
+  doubleCashAudio: {fileID: 8300000, guid: 0601ccdfa1d5d4344900cec0fae6948b, type: 3}
   powerUpgradeLevels:
     keys: []
     values: 

@@ -47,6 +47,7 @@ public class UpgradesDelegator : MonoBehaviour, IDataPersistence
     public AudioSource powerUpSoundEffectsSource;
     public AudioClip explosiveChargeAudio;
     public AudioClip freezeLavaAudio;
+    public AudioClip doubleCashAudio;
 
     // Cache
     Vector3Int spriteTilePos;
@@ -78,7 +79,8 @@ public class UpgradesDelegator : MonoBehaviour, IDataPersistence
     private Dictionary<string, Queue<GameObject>> powerUpPools = new();
     public List<string> pickUpPowerNames = new();
 
-    private Coroutine unfreezeCoroutine;
+    private Coroutine freezeLavaCoroutine;
+    private Coroutine doubleCashCoroutine;
 
     // Length: 20
     // Sum: 8,151,000
@@ -244,12 +246,12 @@ public class UpgradesDelegator : MonoBehaviour, IDataPersistence
             lavaParticleEffects[i].SetActive(false);
         }
 
-        if (unfreezeCoroutine != null)
+        if (freezeLavaCoroutine != null)
         {
-            StopCoroutine(unfreezeCoroutine);
+            StopCoroutine(freezeLavaCoroutine);
         }
 
-        unfreezeCoroutine = StartCoroutine(WaitForLavaUnfreeze());
+        freezeLavaCoroutine = StartCoroutine(WaitForLavaUnfreeze());
 
         AudioDelegator.Instance.PlayAudio(powerUpSoundEffectsSource, freezeLavaAudio, 1);
 
@@ -270,14 +272,22 @@ public class UpgradesDelegator : MonoBehaviour, IDataPersistence
             lavaParticleEffects[i].SetActive(true);
         }
 
-        unfreezeCoroutine = null;
+        freezeLavaCoroutine = null;
     }
 
     [ContextMenu("Double Cash")]
     private void DoubleCash()
     {
         profitMultiplier += 100;
-        StartCoroutine(WaitForCashTimer());
+
+        if (doubleCashCoroutine != null)
+        {
+            StopCoroutine(doubleCashCoroutine);
+        }
+
+        doubleCashCoroutine = StartCoroutine(WaitForCashTimer());
+        
+        AudioDelegator.Instance.PlayAudio(powerUpSoundEffectsSource, doubleCashAudio, 1);
 
         AnalyticsDelegator.Instance.UsePower("DOUBLE CASH");
     }
@@ -287,6 +297,8 @@ public class UpgradesDelegator : MonoBehaviour, IDataPersistence
         yield return new WaitForSeconds(doubleCashDuration);
 
         profitMultiplier -= 100;
+
+        doubleCashCoroutine = null;
     }
 
     public void UpgradePower(string powerName)
@@ -349,6 +361,12 @@ public class UpgradesDelegator : MonoBehaviour, IDataPersistence
     {
         Powers power = powers[4];
         freezeDuration = power.Level0Value + power.UpgradeValue * GetPowerLevel(power.Name);
+    }
+
+    public void UpdateDoubleCash()
+    {
+        Powers power = powers[5];
+        doubleCashDuration = power.Level0Value + power.UpgradeValue * GetPowerLevel(power.Name);
     }
 
     public int GetPowerLevel(string powerName)
@@ -480,6 +498,7 @@ public class UpgradesDelegator : MonoBehaviour, IDataPersistence
         powers.Add(new(() => { }, "SPEED DURATION", "SPEED BOOST LASTS LONGER", 2, upgradeCashPrices, "{0}s", 1, 0.1f, () => UpdateSpeedBoost(), null));
         powers.Add(new(() => ExplosiveCharge(), "EXPLOSIVE CHARGE", "DESTROYS NEARBY BLOCKS", 3, upgradeCashPrices, "{0} BLOCKS", 8, 1f, () => UpdateExplosive(), explosiveChargeItem));
         powers.Add(new(() => FreezeLava(), "FREEZE LAVA", "TEMPORARILY STOPS LAVA", 4, upgradeCashPrices, "{0}s", 1, 0.1f, () => UpdateFreezeLava(), freezeLavaItem));
+        powers.Add(new(() => DoubleCash(), "DOUBLE CASH", "TEMPORARILY GIVES MORE CASH", 5, upgradeCashPrices, "{0}s", 3, 0.1f, () => UpdateDoubleCash(), doubleCashItem));
 
         this.powerUpgradeLevels = data.powerUpgradeLevels;
 
