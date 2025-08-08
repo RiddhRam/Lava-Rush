@@ -498,7 +498,7 @@ public class UpgradesDelegator : MonoBehaviour, IDataPersistence
         powers.Add(new(() => { }, "SPEED DURATION", "SPEED BOOST LASTS LONGER", 2, upgradeCashPrices, "{0}s", 1, 0.1f, () => UpdateSpeedBoost(), null));
         powers.Add(new(() => ExplosiveCharge(), "EXPLOSIVE CHARGE", "DESTROYS NEARBY BLOCKS", 3, upgradeCashPrices, "{0} BLOCKS", 8, 1f, () => UpdateExplosive(), explosiveChargeItem));
         powers.Add(new(() => FreezeLava(), "FREEZE LAVA", "TEMPORARILY STOPS LAVA", 4, upgradeCashPrices, "{0}s", 1, 0.1f, () => UpdateFreezeLava(), freezeLavaItem));
-        powers.Add(new(() => DoubleCash(), "DOUBLE CASH", "TEMPORARILY GIVES MORE CASH", 5, upgradeCashPrices, "{0}s", 3, 0.1f, () => UpdateDoubleCash(), doubleCashItem));
+        powers.Add(new(() => DoubleCash(), "DOUBLE CASH", "TEMPORARILY GIVES MORE CASH", 5, upgradeCashPrices, "{0}s", 3, 0.3f, () => UpdateDoubleCash(), doubleCashItem));
 
         this.powerUpgradeLevels = data.powerUpgradeLevels;
 
