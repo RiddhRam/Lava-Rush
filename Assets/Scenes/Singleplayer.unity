@@ -26458,10 +26458,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 1902866535385216093, guid: 2e3dd66bf204b45619262a39fe382750, type: 3}
-      propertyPath: m_fontSizeBase
-      value: 1.25
-      objectReference: {fileID: 0}
     - target: {fileID: 3812123160642750527, guid: 2e3dd66bf204b45619262a39fe382750, type: 3}
       propertyPath: canvas
       value: 
@@ -27007,6 +27003,8 @@ MonoBehaviour:
   lavaBoost: 0
   speedBoost: 0
   freezeDuration: 5
+  doubleCashDuration: 5
+  scoreMultiplier: 0
 --- !u!1001 &7765169084999314376
 PrefabInstance:
   m_ObjectHideFlags: 0

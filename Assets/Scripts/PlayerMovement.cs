@@ -73,7 +73,7 @@ public class PlayerMovement : MonoBehaviour
 
         joystickVec = JoystickMovement.Instance.joystickVec;
 
-        int currentDepth = (int) y;
+        int currentDepth = (int) (y * UpgradesDelegator.Instance.GetScoreMultiplier());
         // Update lowest depth text, if player went further down
         if (currentDepth < lowestDepth)
         {
@@ -198,7 +198,7 @@ public class PlayerMovement : MonoBehaviour
     {
         if (positionY <= 0)
         {
-            return "0 M";
+            return "0";
         }
 
         /*if (positionY >= 1_000)
@@ -211,7 +211,7 @@ public class PlayerMovement : MonoBehaviour
             return 
         }*/
 
-        return positionY + " M";
+        return positionY.ToString();
     }
 
 }

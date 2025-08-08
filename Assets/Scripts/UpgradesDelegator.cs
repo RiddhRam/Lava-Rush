@@ -62,7 +62,7 @@ public class UpgradesDelegator : MonoBehaviour, IDataPersistence
     // Double Cash duration
     public float doubleCashDuration;
     // Double Score duration
-    public float doubleScoreDuration;
+    public float scoreMultiplier;
 
     private Coroutine unfreezeCoroutine;
 
@@ -389,6 +389,11 @@ public class UpgradesDelegator : MonoBehaviour, IDataPersistence
             power.UpdatePower();
             SetUpgradePriceAndLevel(power.Index);
         }
+    }
+
+    public float GetScoreMultiplier()
+    {
+        return 1 + (scoreMultiplier / 100);
     }
 
     public void LoadData(GameData data)
