@@ -405,4 +405,18 @@ public class AnalyticsDelegator : MonoBehaviour
         AnalyticsService.Instance.Flush();
         FirebaseAnalytics.LogEvent("Tech_Lab_Upgrade", new Parameter("Upgrade_Name", upgradeName));
     }
+
+    public void UsePower(string powerName)
+    {
+        if (!isInitialized)
+        {
+            return;
+        }
+        CustomEvent myEvent = new CustomEvent("Use_Power") {
+            {"Power_Name", powerName},
+        };
+        AnalyticsService.Instance.RecordEvent(myEvent);
+        AnalyticsService.Instance.Flush();
+        FirebaseAnalytics.LogEvent("Use_Power", new Parameter("Power_Name", powerName));
+    }
 }

@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
@@ -35,6 +36,11 @@ public class UpgradesDelegator : MonoBehaviour, IDataPersistence
     public SpriteRenderer driedBottomLava;
     public GameObject[] lavaParticleEffects;
 
+    [Header("Prefabs")]
+    public GameObject explosiveChargeItem;
+    public GameObject freezeLavaItem;
+    public GameObject doubleCashItem;
+
     [Header("Audio")]
     public AudioSource audioSource;
     public AudioClip audioClip;
@@ -44,7 +50,7 @@ public class UpgradesDelegator : MonoBehaviour, IDataPersistence
 
     ExplosionController explosionController;
 
-    private List<Powers> powers = new();
+    public List<Powers> powers = new();
 
     [Header("Upgrades")]
     [SerializeField] private SerializableDictionary<string, int> powerUpgradeLevels;
@@ -59,10 +65,15 @@ public class UpgradesDelegator : MonoBehaviour, IDataPersistence
     public float speedBoost;
     // Freeze Lava
     public float freezeDuration;
-    // Double Cash duration
+    // Double Cash
     public float doubleCashDuration;
-    // Double Score duration
+    // Score multiplier
     public float scoreMultiplier;
+
+    // Object pool for pick-up powerups
+    // string: power name, Queue<GameObject>: pools
+    private Dictionary<string, Queue<GameObject>> powerUpPools = new();
+    public List<string> pickUpPowerNames = new();
 
     private Coroutine unfreezeCoroutine;
 
@@ -117,13 +128,15 @@ public class UpgradesDelegator : MonoBehaviour, IDataPersistence
     {
         playerVehicle = PlayerMovement.Instance.transform;
 
+        // Pre instantiate objects
         GameObject explosionEffectGO = Instantiate(explosionEffect, playerVehicle.position, new());
         explosionController = explosionEffectGO.GetComponent<ExplosionController>();
     }
 
     // Destroy surrounding ores
     [ContextMenu("Explosive Charge")]
-    private void ExplosiveCharge() {
+    private void ExplosiveCharge()
+    {
         // Very similar to what is used in Driller Controller
 
         // Show explosion
@@ -173,12 +186,16 @@ public class UpgradesDelegator : MonoBehaviour, IDataPersistence
 
             MineRenderer.Instance.DestroyTiles(tilesToDestroy.ToList(), false, playerVehicle.position);
         }
+
+        AnalyticsDelegator.Instance.UsePower("EXPLOSIVE CHARGE");
     }
 
-    private void CheckToDestroyTile(Vector3Int currentTilePos, Tilemap tilemap) {
+    private void CheckToDestroyTile(Vector3Int currentTilePos, Tilemap tilemap)
+    {
 
         // Check if the tile exists
-        if (!tilemap.HasTile(currentTilePos)) {
+        if (!tilemap.HasTile(currentTilePos))
+        {
             return;
         }
 
@@ -221,13 +238,15 @@ public class UpgradesDelegator : MonoBehaviour, IDataPersistence
         {
             lavaParticleEffects[i].SetActive(false);
         }
-        
+
         if (unfreezeCoroutine != null)
         {
             StopCoroutine(unfreezeCoroutine);
         }
 
         unfreezeCoroutine = StartCoroutine(WaitForLavaUnfreeze());
+
+        AnalyticsDelegator.Instance.UsePower("FREEZE LAVA");
     }
 
     private IEnumerator WaitForLavaUnfreeze()
@@ -252,6 +271,8 @@ public class UpgradesDelegator : MonoBehaviour, IDataPersistence
     {
         profitMultiplier += 100;
         StartCoroutine(WaitForCashTimer());
+
+        AnalyticsDelegator.Instance.UsePower("DOUBLE CASH");
     }
 
     private IEnumerator WaitForCashTimer()
@@ -292,27 +313,29 @@ public class UpgradesDelegator : MonoBehaviour, IDataPersistence
 
         AnalyticsDelegator.Instance.TechLabUpgrade(powerName);
     }
-    /*
-        public void UpdateExplosive() {
-            Powers power = powers[1];
-            destroyRadius = (int)(power.Level0Value + power.UpgradeValue * GetPowerLevel(power.Name));
-        }
 
-    */
-
-    public void UpdateLavaBoost() {
+    public void UpdateLavaBoost()
+    {
         Powers power = powers[0];
         lavaBoost = power.Level0Value + power.UpgradeValue * GetPowerLevel(power.Name);
     }
-    
-    public void UpdateProfitBoost() {
+
+    public void UpdateProfitBoost()
+    {
         Powers power = powers[1];
         profitMultiplier = power.Level0Value + power.UpgradeValue * GetPowerLevel(power.Name);
     }
 
-    public void UpdateSpeedBoost() {
+    public void UpdateSpeedBoost()
+    {
         Powers power = powers[2];
         speedBoost = power.Level0Value + power.UpgradeValue * GetPowerLevel(power.Name);
+    }
+
+    public void UpdateExplosive()
+    {
+        Powers power = powers[3];
+        destroyRadius = (int)(power.Level0Value + power.UpgradeValue * GetPowerLevel(power.Name));
     }
 
     public int GetPowerLevel(string powerName)
@@ -327,7 +350,8 @@ public class UpgradesDelegator : MonoBehaviour, IDataPersistence
         return powerLevel;
     }
 
-    public void SetUpgradePriceAndLevel(int powerIndex) {
+    public void SetUpgradePriceAndLevel(int powerIndex)
+    {
         Powers power = powers[powerIndex];
 
         int powerLevel = GetPowerLevel(power.Name);
@@ -354,7 +378,8 @@ public class UpgradesDelegator : MonoBehaviour, IDataPersistence
             upgradeButton.GetChild(0).GetChild(0).gameObject.SetActive(false);
             upgradeButton.GetChild(0).GetChild(1).GetComponent<TextMeshProUGUI>().text = "MAX";
 
-            if (upgradeButton.TryGetComponent<ButtonAffordability>(out ButtonAffordability buttonAffordability)) {
+            if (upgradeButton.TryGetComponent<ButtonAffordability>(out ButtonAffordability buttonAffordability))
+            {
                 Destroy(buttonAffordability);
             }
         }
@@ -365,7 +390,7 @@ public class UpgradesDelegator : MonoBehaviour, IDataPersistence
             upgradeButton.GetComponent<ButtonAffordability>().price = power.Prices[powerLevel];
         }
     }
-    
+
     private string GetLocalizedValue(string key, params object[] args)
     {
         var table = LocalizationSettings.StringDatabase.GetTable("UI Tables");
@@ -396,13 +421,71 @@ public class UpgradesDelegator : MonoBehaviour, IDataPersistence
         return 1 + (scoreMultiplier / 100);
     }
 
+    public void ReturnToPowerPool(PickUpPowerUp pickUpPowerUp)
+    {
+        pickUpPowerUp.gameObject.SetActive(false);
+        powerUpPools[pickUpPowerUp.powerName].Enqueue(pickUpPowerUp.gameObject);
+    }
+
+    public GameObject GetFromPowerPool(string powerName)
+    {
+        if (powerUpPools[powerName].Count > 0)
+        {
+            return powerUpPools[powerName].Dequeue();
+        }
+
+        foreach (var power in powers)
+        {
+            if (power.Name != powerName)
+            {
+                continue;
+            }
+
+            return SetUpNewPickUpPowerUp(power.PickUpPrefab, power.GetPowerFunction(), power.Name);
+        }
+
+        return null;
+    }
+
+    public GameObject SetUpNewPickUpPowerUp(GameObject pickUpItem, Action powerFunction, string powerName)
+    {
+        GameObject newPickUpItem = Instantiate(pickUpItem);
+
+        newPickUpItem.SetActive(false);
+
+        PickUpPowerUp pickUpPowerUp = newPickUpItem.GetComponent<PickUpPowerUp>();
+        pickUpPowerUp.powerUpFunction = powerFunction;
+        pickUpPowerUp.powerName = powerName;
+
+        return newPickUpItem;
+    }
+
     public void LoadData(GameData data)
     {
-        powers.Add(new(() => { }, "SLOW LAVA", "LAVA MOVES SLOWER", 0, upgradeCashPrices, false, true, "{0}%", 0, 1.5f, () => UpdateLavaBoost()));
-        powers.Add(new(() => { }, "INCREASE PROFIT", "EXTRA PROFIT BOOST", 1, upgradeCashPrices, false, true, "{0}%", 0, 5f, () => UpdateProfitBoost()));
-        powers.Add(new(() => { }, "SPEED DURATION", "SPEED BOOST LASTS LONGER", 2, upgradeCashPrices, false, true, "{0}s", 1, 0.1f, () => UpdateSpeedBoost()));
+        powers.Add(new(() => { }, "SLOW LAVA", "LAVA MOVES SLOWER", 0, upgradeCashPrices, "{0}%", 0, 1.5f, () => UpdateLavaBoost(), null));
+        powers.Add(new(() => { }, "INCREASE PROFIT", "EXTRA PROFIT BOOST", 1, upgradeCashPrices, "{0}%", 0, 5f, () => UpdateProfitBoost(), null));
+        powers.Add(new(() => { }, "SPEED DURATION", "SPEED BOOST LASTS LONGER", 2, upgradeCashPrices, "{0}s", 1, 0.1f, () => UpdateSpeedBoost(), null));
+        powers.Add(new(() => ExplosiveCharge(), "EXPLOSIVE CHARGE", "DESTROYS NEARBY BLOCKS", 3, upgradeCashPrices, "{0} BLOCKS", 8, 1f, () => UpdateExplosive(), explosiveChargeItem));
 
         this.powerUpgradeLevels = data.powerUpgradeLevels;
+
+        // Create all prefabs if the power up is a pickup type
+        foreach (var power in powers)
+        {
+            if (power.PickUpPrefab == null)
+            {
+                continue;
+            }
+
+            Queue<GameObject> newPool = new();
+            for (int i = 0; i != 3; i++)
+            {
+                newPool.Enqueue(SetUpNewPickUpPowerUp(power.PickUpPrefab, power.GetPowerFunction(), power.Name));
+            }
+            powerUpPools.Add(power.Name, newPool);
+
+            pickUpPowerNames.Add(power.Name);
+        }
 
         UpdateAllPowerPanels();
     }
@@ -411,4 +494,5 @@ public class UpgradesDelegator : MonoBehaviour, IDataPersistence
     {
         data.powerUpgradeLevels = this.powerUpgradeLevels;
     }
+    
 }

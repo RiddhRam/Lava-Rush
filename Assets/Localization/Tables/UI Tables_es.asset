@@ -1102,6 +1102,30 @@ MonoBehaviour:
     m_Localized: 'MEJOR: {0}'
     m_Metadata:
       m_Items: []
+  - m_Id: 83233415095115776
+    m_Localized: CONGELAR LAVA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83233415120281600
+    m_Localized: DINERO DOBLE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83233415120281601
+    m_Localized: MULTIPLICADOR DE PUNTOS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83233415120281602
+    m_Localized: DETENE TEMPORALMENTE LA LAVA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83233415120281603
+    m_Localized: "DA M\xC1S DINERO TEMPORALMENTE"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83233415120281604
+    m_Localized: "AUMENTA LA PUNTUACI\xD3N DE TU CARRERA"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

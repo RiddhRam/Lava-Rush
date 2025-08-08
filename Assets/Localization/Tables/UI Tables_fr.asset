@@ -1111,6 +1111,30 @@ MonoBehaviour:
     m_Localized: 'MEILLEUR : {0}'
     m_Metadata:
       m_Items: []
+  - m_Id: 83233415095115776
+    m_Localized: GELER LA LAVE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83233415120281600
+    m_Localized: DOUBLE CASH
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83233415120281601
+    m_Localized: MULTIPLICATEUR DE POINTS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83233415120281602
+    m_Localized: "ARR\xCATE TEMPORAIREMENT LA LAVE"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83233415120281603
+    m_Localized: "DONNE TEMPORAIREMENT PLUS D\u2019ARGENT"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83233415120281604
+    m_Localized: AUGMENTE LE SCORE DE VOTRE COURSE
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

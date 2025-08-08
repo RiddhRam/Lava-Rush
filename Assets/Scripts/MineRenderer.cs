@@ -141,6 +141,8 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
     public int minVeinCount;
     public int maxVeinCount;
 
+    public GameObject currentPickUpItem;
+
     public bool soloMineLoaded = false;
     int seedInUse;
 
@@ -367,6 +369,8 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
         // The obstacles will be revealed to the player, before they even reach it
         GenerateObstacles(ref unplacedTilemapsTileValue, ref tilesToReveal, chunkRow, tileMapName);
 
+        GeneratePowers(chunkRow);
+
         // This makes it so frustum culling for the tilemap renderers is accurate and based on the position of the tiles,
         // not the tilemap
         // Also makes it easier to manually find each tile position
@@ -445,7 +449,7 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
 
         int globalY;
 
-        // No mid map obstacles for the start, or every 3 third tilemap. Only edge obstacles
+        // No obstacles for the start, or every 3 third tilemap. Only edge obstacles
         if (chunkRow < 6 || chunkRow % 3 != 0)
         {
             globalY = -1;
@@ -594,7 +598,38 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
         return;
     }
 
-    public void RevealTiles(HashSet<Vector2Int> tilesToReveal) {
+    public void GeneratePowers(int chunkRow)
+    {
+        // Only every 8th tilemap
+        if (chunkRow % 8 != 0)
+        {
+            return;
+        }
+
+        // Only 1 active at a time
+        if (currentPickUpItem != null)
+        {
+            UpgradesDelegator.Instance.ReturnToPowerPool(currentPickUpItem.GetComponent<PickUpPowerUp>());
+        }
+
+        string powerToUse = UpgradesDelegator.Instance.pickUpPowerNames[rng.Next(0, UpgradesDelegator.Instance.pickUpPowerNames.Count)];
+
+        GameObject pickUpItem = UpgradesDelegator.Instance.GetFromPowerPool(powerToUse);
+
+        // Don't place near the edges
+        int x = rng.Next(-mapHalfLength + 8, mapHalfLength - 8);
+
+        // Dont place on an obstacle tile (obstacle tiles will be placed before the power up in the grid)
+        // This is only necessary on chunk rows that are common multiples of 3 and 8, because thats how often obstacle and power ups are spawned respectively
+        int y = rng.Next(gridSize.y - 8, gridSize.y);
+
+        pickUpItem.transform.position = new(x, CalculateTileYPos(chunkRow, y), 0);
+        pickUpItem.SetActive(true);
+        currentPickUpItem = pickUpItem;
+    }
+
+    public void RevealTiles(HashSet<Vector2Int> tilesToReveal)
+    {
 
         revealTilemapsToEdit.Clear();
         revealTilesForTilemaps.Clear();

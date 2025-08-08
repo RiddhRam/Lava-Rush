@@ -1064,6 +1064,30 @@ MonoBehaviour:
     m_Key: AVOID RED OBSTACLES
     m_Metadata:
       m_Items: []
+  - m_Id: 83233415095115776
+    m_Key: FREEZE LAVA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83233415120281600
+    m_Key: DOUBLE CASH
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83233415120281601
+    m_Key: 'POINTS MULTIPLIER '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83233415120281602
+    m_Key: TEMPORARILY STOPS THE LAVA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83233415120281603
+    m_Key: TEMPORARILY GIVES MORE CASH
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83233415120281604
+    m_Key: INCREASES YOUR RUN'S SCORE
+    m_Metadata:
+      m_Items: []
   - m_Id: 80699996242960393
     m_Key: REACH {0}M
     m_Metadata:

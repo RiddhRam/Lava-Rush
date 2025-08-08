@@ -1100,6 +1100,30 @@ MonoBehaviour:
     m_Localized: 'BEST: {0}'
     m_Metadata:
       m_Items: []
+  - m_Id: 83233415095115776
+    m_Localized: FREEZE LAVA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83233415120281600
+    m_Localized: DOUBLE CASH
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83233415120281601
+    m_Localized: POINTS MULTIPLIER
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83233415120281602
+    m_Localized: TEMPORARILY STOPS THE LAVA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83233415120281603
+    m_Localized: TEMPORARILY GIVES MORE CASH
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83233415120281604
+    m_Localized: INCREASES YOUR RUN'S SCORE
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

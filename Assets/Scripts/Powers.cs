@@ -8,29 +8,26 @@ public class Powers
     public string Description;
     public int Index;
     public int[] Prices;
-    public bool IsEquipped;
-    public bool IsPassive;
     public string MainValueKey;
     public float Level0Value;
     public float UpgradeValue;
     private Action UpdateFunction;
+    public GameObject PickUpPrefab;
 
     public Powers(Action powerFunction, string powerName, string description,
-                  int index, int[] prices, bool isEquipped, bool isPassive,
-                  string mainValueKey, float level0Value, float upgradeValue,
-                  Action updateFunction)
+                  int index, int[] prices, string mainValueKey, float level0Value,
+                  float upgradeValue, Action updateFunction, GameObject pickUpPrefab)
     {
         PowerFunction = powerFunction;
         Name = powerName;
         Description = description;
         Index = index;
         Prices = prices;
-        IsEquipped = isEquipped;
-        IsPassive = isPassive;
         MainValueKey = mainValueKey;
         Level0Value = level0Value;
         UpgradeValue = upgradeValue;
         UpdateFunction = updateFunction;
+        PickUpPrefab = pickUpPrefab;
     }
 
     public void ActivatePower()
@@ -38,7 +35,13 @@ public class Powers
         PowerFunction?.Invoke();
     }
 
-    public void UpdatePower() {
+    public Action GetPowerFunction()
+    {
+        return PowerFunction;
+    }
+
+    public void UpdatePower()
+    {
         UpdateFunction?.Invoke();
     }
 }

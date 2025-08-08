@@ -1159,6 +1159,30 @@ MonoBehaviour:
     m_Localized: 'PINAKAMAGALING: {0}'
     m_Metadata:
       m_Items: []
+  - m_Id: 83233415095115776
+    m_Localized: I-FREEZE ANG LAVA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83233415120281600
+    m_Localized: DUBLEHIN ANG CASH
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83233415120281601
+    m_Localized: PAGPAPADAMI NG PUNTOS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83233415120281602
+    m_Localized: PANSAMANTALANG HINIHINTO ANG LAVA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83233415120281603
+    m_Localized: PANSAMANTALANG NAGBIBIGAY NG MAS MARAMING CASH
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83233415120281604
+    m_Localized: PINAPATAAS ANG ISKOR NG IYONG PAGTAKBO
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

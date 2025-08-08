@@ -1106,6 +1106,30 @@ MonoBehaviour:
     m_Localized: 'TERBAIK: {0}'
     m_Metadata:
       m_Items: []
+  - m_Id: 83233415095115776
+    m_Localized: MEMBEKUKAN LAVA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83233415120281600
+    m_Localized: DUA KALI LIPAT UANG TUNAI
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83233415120281601
+    m_Localized: PENGALI POIN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83233415120281602
+    m_Localized: SEMENTARA MENGHENTIKAN LAVA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83233415120281603
+    m_Localized: SEMENTARA MEMBERIKAN LEBIH BANYAK UANG TUNAI
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83233415120281604
+    m_Localized: MENINGKATKAN SKOR LARI ANDA
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

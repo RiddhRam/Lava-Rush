@@ -1108,6 +1108,30 @@ MonoBehaviour:
     m_Localized: 'MELHOR: {0}'
     m_Metadata:
       m_Items: []
+  - m_Id: 83233415095115776
+    m_Localized: CONGELAR LAVA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83233415120281600
+    m_Localized: DINHEIRO EM DOBRO
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83233415120281601
+    m_Localized: MULTIPLICADOR DE PONTOS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83233415120281602
+    m_Localized: PARA TEMPORARIAMENTE A LAVA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83233415120281603
+    m_Localized: FORNECE MAIS DINHEIRO TEMPORARIAMENTE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83233415120281604
+    m_Localized: "AUMENTA A PONTUA\xC7\xC3O DA SUA CORRIDA"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
