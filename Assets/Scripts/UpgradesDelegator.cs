@@ -59,6 +59,10 @@ public class UpgradesDelegator : MonoBehaviour, IDataPersistence
     public float speedBoost;
     // Freeze Lava
     public float freezeDuration;
+    // Double Cash duration
+    public float doubleCashDuration;
+    // Double Score duration
+    public float doubleScoreDuration;
 
     private Coroutine unfreezeCoroutine;
 
@@ -232,7 +236,7 @@ public class UpgradesDelegator : MonoBehaviour, IDataPersistence
 
         // Back to normal
         LavaManager.Instance.freezeLava = false;
-        
+
         lavaBody.color = Color.white;
         driedBottomLava.color = Color.white;
         for (int i = 0; i != lavaParticleEffects.Length; i++)
@@ -241,6 +245,20 @@ public class UpgradesDelegator : MonoBehaviour, IDataPersistence
         }
 
         unfreezeCoroutine = null;
+    }
+
+    [ContextMenu("Double Cash")]
+    private void DoubleCash()
+    {
+        profitMultiplier += 100;
+        StartCoroutine(WaitForCashTimer());
+    }
+
+    private IEnumerator WaitForCashTimer()
+    {
+        yield return new WaitForSeconds(doubleCashDuration);
+
+        profitMultiplier -= 100;
     }
 
     public void UpgradePower(string powerName)
