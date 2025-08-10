@@ -41,7 +41,6 @@ public class DrillerController : MonoBehaviour
         radius = Mathf.RoundToInt(boxCollider2D.size.x);
     }
 
-    // Can't use OverlapBoxNonAlloc anymore in Unity 6 and higher
     void FixedUpdate()
     {
         // Calculate the corrected offset

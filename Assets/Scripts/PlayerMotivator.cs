@@ -188,7 +188,7 @@ public class PlayerMotivator : MonoBehaviour
             yield return null;
         }
 
-        PlayerState.Instance.AddGems(400);
+        PlayerState.Instance.AddGems(250);
         scoreToBeatPanel.SetActive(false);
     }
 
