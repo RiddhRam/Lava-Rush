@@ -1186,6 +1186,7 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
 
     public void ReturnObstacleTile(GameObject obj)
     {
+        obj.SetActive(false);
         tileObstacles.Enqueue(obj);
     }
 
