@@ -75,7 +75,7 @@ public class LoadingTest
         // This makes sure the lobby looks normal
         Assert.AreEqual(GameCameraController.Instance.verticalAdjustment, 105);
         Assert.AreEqual(GameCameraController.Instance.transform.position, new Vector3(0, 106.4f, -10f));
-        Assert.AreEqual(LavaManager.Instance.transform.position, new Vector3(0, 101.4f, 0));
+        Assert.AreEqual(LavaManager.Instance.transform.position, new Vector3(0, 81.4f, 0));
 
         // Player State
         PlayerState playerState = GameObject.Find("PlayerState").GetComponent<PlayerState>();

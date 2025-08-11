@@ -49,10 +49,13 @@ public class LavaManager : MonoBehaviour
 
     private Coroutine adjustCameraHeight;
 
+    int maxFollowDistance = 25;
+    float firstIntervalMaxSpeed = 3f;
+
     void Awake()
     {
         Time.fixedDeltaTime = 0.01f;
-        
+
         lavaOriginalY = transform.position.y;
 
         StartCoroutine(ThrobColours(lava, Color.white, new(0.8f, 0.8f, 0.8f)));
@@ -60,43 +63,44 @@ public class LavaManager : MonoBehaviour
 
     void FixedUpdate()
     {
+        float playerY = PlayerMovement.Instance.transform.position.y;
+        float lavaY = transform.position.y;
+        //const int maxFollowDistance = 30;
+
+        // Cannot trail the player by too far, even while frozen
+        if (lavaY > playerY + maxFollowDistance + halfHeight && !pauseGame)
+        {
+            // Give the lava a small boost if this is the case
+            transform.position -= new Vector3(0f, speed, 0f);
+        }
+
+        // Lava is 120 units tall
+        float distance = Mathf.Abs((lavaY - halfHeight) - playerY);
+
+        if (MenuManager.Instance.gameStarted)
+        {
+            if (AudioDelegator.Instance.soundFXEnabled && !pauseGame && !freezeLava)
+            {
+                lavaAudioSource.volume = Mathf.Lerp(1, 0, Mathf.InverseLerp(0f, maxFollowDistance, distance));
+            }
+            else
+            {
+                lavaAudioSource.volume = 0;
+            }
+        }
+
+        throbDuration = Mathf.Lerp(0.6f, 2.5f, Mathf.InverseLerp(0f, maxFollowDistance + 10, distance));
+
+        GameCameraController.Instance.cameraShake = throbDuration;
+
         if (!roundActive || pauseGame || freezeLava)
         {
             return;
         }
 
-        float playerY = PlayerMovement.Instance.transform.position.y;
-        // Lava is 120 units tall
-        float distance = Mathf.Abs((transform.position.y - halfHeight) - playerY);
-        const int maxFollowDistance = 40;
-
-        if (AudioDelegator.Instance.soundFXEnabled && roundActive)
-        {
-            lavaAudioSource.volume = Mathf.Lerp(1, 0, Mathf.InverseLerp(0f, maxFollowDistance, distance));
-        }
-        else
-        {
-            lavaAudioSource.volume = 0;
-        }
-        
-        throbDuration = Mathf.Lerp(0.6f, 2.5f, Mathf.InverseLerp(0f, maxFollowDistance + 10, distance));
-
-        GameCameraController.Instance.cameraShake = throbDuration;
-
         float speedToUse = speed * GetSpeedModifier() * (1 - UpgradesDelegator.Instance.lavaBoost / 100);
-        // Clamp at the start of the game
-        if (transform.position.y > -500 && speedToUse > 0.07f)
-        {
-            speedToUse = 0.07f;
-        }
 
         transform.position -= new Vector3(0f, speedToUse, 0f);
-        
-        // Cannot trail the player by too far
-        if (transform.position.y > playerY + maxFollowDistance + halfHeight)
-        {
-            transform.position = new Vector3(0f, playerY + maxFollowDistance + halfHeight, 0f);
-        }
 
         // Move magma between -20 and 20
         float x = Mathf.PingPong(Time.time * 10f, 20f * 2) - 20;
@@ -151,6 +155,13 @@ public class LavaManager : MonoBehaviour
 
     public void EndCurrentRun()
     {
+        // Can only lose in the tutorial after 800m
+        if (!TutorialManager.Instance.finishedTutorial && PlayerMovement.Instance.GetLowestDepth() > -800)
+        {
+            StartCoroutine(TutorialManager.Instance.EncouragePlayerToTryAgain());
+            return;
+        }
+
         roundActive = false;
         JoystickMovement.Instance.disableControls = true;
 
@@ -160,7 +171,7 @@ public class LavaManager : MonoBehaviour
 
         AudioDelegator.Instance.PlayAudio(audioSource, audioClip, 0.6f);
 
-        AnalyticsDelegator.Instance.EndRun((int) (-PlayerMovement.Instance.transform.position.y * UpgradesDelegator.Instance.GetPointsMultiplier()));
+        AnalyticsDelegator.Instance.EndRun((int)(-PlayerMovement.Instance.transform.position.y * UpgradesDelegator.Instance.GetPointsMultiplier()));
     }
 
     private IEnumerator ShowGameOverScreen()
@@ -225,29 +236,58 @@ public class LavaManager : MonoBehaviour
                 float lerp = Mathf.PingPong(t, throbDuration) / throbDuration;
                 image.color = Color.Lerp(startColour, endColor, lerp);
             }
-            
+
             yield return null;
         }
     }
 
     public float GetSpeedModifier()
     {
-        int depth = (int) -transform.position.y;
+        int depth = (int)-transform.position.y;
         float t;
 
         // Increase speed quickly for the first interval, then slow down the rate of increase
-        const float firstInterval = 1200f;
-        const float firstIntervalMaxSpeed = 2.3f;
+        const float firstInterval = 1500f;
+        //const float firstIntervalMaxSpeed = 3f;
         if (depth <= firstInterval)
         {
             t = Mathf.Clamp01(depth / firstInterval);
-            return Mathf.SmoothStep(1f, firstIntervalMaxSpeed, t);
+            return Mathf.SmoothStep(1.7f, firstIntervalMaxSpeed, t);
         }
 
         // Significantly slower rate of increase
-        const float secondInterval = 10_000f;
+        const float secondInterval = 8_000f;
         t = Mathf.Clamp01((depth - firstInterval) / (secondInterval - firstInterval));
-        return Mathf.SmoothStep(firstIntervalMaxSpeed, 4f, t);
+        return Mathf.SmoothStep(firstIntervalMaxSpeed, 4, t);
+    }
+
+    public void SetCohort(string cohort)
+    {
+        Debug.Log("COHORT: " + cohort);
+        // Base values are already set as default
+        if (cohort == "A")
+        {
+            return;
+        }
+
+        if (cohort == "B")
+        {
+            firstIntervalMaxSpeed = 2.4f;
+            return;
+        }
+
+        if (cohort == "C")
+        {
+            maxFollowDistance = 35;
+            return;
+        }
+
+        if (cohort == "D")
+        {
+            maxFollowDistance = 35;
+            firstIntervalMaxSpeed = 2.4f;
+            return;
+        }
     }
 
 }

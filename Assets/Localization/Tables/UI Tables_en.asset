@@ -1132,6 +1132,10 @@ MonoBehaviour:
     m_Localized: REACH {0} POINTS TO UNLOCK
     m_Metadata:
       m_Items: []
+  - m_Id: 84130884762984448
+    m_Localized: TRY AGAIN! YOU GOT THIS!
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

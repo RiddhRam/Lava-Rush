@@ -1290,6 +1290,11 @@ MonoBehaviour:
       \u041E\u0427\u041A\u041E\u0412, \u0427\u0422\u041E\u0411\u042B \u0420\u0410\u0417\u0411\u041B\u041E\u041A\u0418\u0420\u041E\u0412\u0410\u0422\u042C"
     m_Metadata:
       m_Items: []
+  - m_Id: 84130884762984448
+    m_Localized: "\u041F\u041E\u041F\u0420\u041E\u0411\u0423\u0419\u0422\u0415 \u0415\u0429\u0401
+      \u0420\u0410\u0417! \u0423 \u0412\u0410\u0421 \u041F\u041E\u041B\u0423\u0427\u0418\u0422\u0421\u042F!"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

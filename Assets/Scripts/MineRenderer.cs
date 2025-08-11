@@ -386,6 +386,12 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
 
     private void GenerateOreVeins(ref SerializableDictionary<Vector2Int, int> unplacedTilemapsTileValue, ref HashSet<Vector2Int> tilesToReveal, int chunkRow)
     {
+        // None for the start
+        if (chunkRow < 4)
+        {
+            return;
+        }
+
         // We will reveal the ores before the player even reaches them, so they can stay engaged and actually mine things on purpose
         // If we don't reveal these, they will just feel like they are meant to avoid obstacles
         // This gives them constant rewards throughout the game and gives more decisions for the player to make
@@ -1064,7 +1070,7 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
 
         StartCoroutine(DisplayHighScore());
 
-        if (alltimeLowestDepth <= -5000 && !data.askedForReview)
+        if (alltimeLowestDepth <= -2000 && !data.askedForReview)
         {
             StartCoroutine(AskForReview());
         }

@@ -1134,6 +1134,10 @@ MonoBehaviour:
     m_Localized: ALCANZA {0} PUNTOS PARA DESBLOQUEAR
     m_Metadata:
       m_Items: []
+  - m_Id: 84130884762984448
+    m_Localized: "\xA1INT\xC9NTALO OTRA VEZ! \xA1T\xDA PUEDES!"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

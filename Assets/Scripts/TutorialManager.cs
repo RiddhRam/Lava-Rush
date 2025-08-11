@@ -24,6 +24,7 @@ public class TutorialManager : MonoBehaviour, IDataPersistence
 
     [Header("Other")]
     public GameObject instructionText;
+    public GameObject tryAgainText;
     public bool finishedTutorial;
     public int tutorialScreenIndex = 0; // Tracks the current tutorial screen
     public GameObject pointArrow;
@@ -67,7 +68,8 @@ public class TutorialManager : MonoBehaviour, IDataPersistence
                 // If player left before finishing first run properly
                 if (!MenuManager.Instance.gameStarted)
                 {
-                    playButton.onClick.Invoke();
+                    tutorialScreenIndex = 0;
+                    continue;
                 }
 
                 yield return new WaitUntil(() => LavaManager.Instance.roundActive);
@@ -254,6 +256,31 @@ public class TutorialManager : MonoBehaviour, IDataPersistence
         UIDelegation.Instance.RevealElement(instructionText);
     }
 
+    public IEnumerator EncouragePlayerToTryAgain()
+    {
+        LavaManager.Instance.pauseGame = true;
+
+        tryAgainText.SetActive(true);
+
+        // Reverse the lava back up
+        Transform lava = LavaManager.Instance.transform;
+        while (true)
+        {
+            lava.position += new Vector3(0, 0.2f, 0);
+
+            if (lava.position.y >= PlayerMovement.Instance.transform.position.y + 100)
+            {
+                break;
+            }
+
+            yield return null;
+        }
+
+        tryAgainText.SetActive(false);
+
+        LavaManager.Instance.pauseGame = false;
+    }
+
     public void LoadData(GameData data)
     {
         // Set up A/B
@@ -284,6 +311,8 @@ public class TutorialManager : MonoBehaviour, IDataPersistence
 
             PlayerPrefs.SetString("Cohort", cohort);
         }
+
+        LavaManager.Instance.SetCohort(cohort);
 
         this.finishedTutorial = data.finishedTutorial;
         this.tutorialScreenIndex = data.tutorialScreenIndex;

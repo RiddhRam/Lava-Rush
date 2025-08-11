@@ -1305,6 +1305,12 @@ MonoBehaviour:
       \u0915\u0930\u0947\u0902"
     m_Metadata:
       m_Items: []
+  - m_Id: 84130884762984448
+    m_Localized: "\u092B\u093F\u0930 \u0938\u0947 \u0915\u094B\u0936\u093F\u0936
+      \u0915\u0930\u094B! \u0924\u0941\u092E \u0915\u0930 \u0938\u0915\u0924\u0947
+      \u0939\u094B!"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

@@ -1138,6 +1138,10 @@ MonoBehaviour:
     m_Localized: CAPAI {0} POIN UNTUK MEMBUKA
     m_Metadata:
       m_Items: []
+  - m_Id: 84130884762984448
+    m_Localized: COBA LAGI! KAMU BISA!
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
