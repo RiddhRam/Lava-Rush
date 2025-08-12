@@ -48,6 +48,7 @@ public class LavaManager : MonoBehaviour
     public bool freezeLava = false;
 
     private Coroutine adjustCameraHeight;
+    public Coroutine encouragingPlayer;
 
     int maxFollowDistance = 25;
     float firstIntervalMaxSpeed = 3f;
@@ -98,7 +99,7 @@ public class LavaManager : MonoBehaviour
             return;
         }
 
-        float speedToUse = speed * GetSpeedModifier() * (1 - UpgradesDelegator.Instance.lavaBoost / 100);
+        float speedToUse = GetLavaSpeed();
 
         transform.position -= new Vector3(0f, speedToUse, 0f);
 
@@ -136,6 +137,7 @@ public class LavaManager : MonoBehaviour
         }
         adjustCameraHeight = StartCoroutine(AdjustCameraHeight(3));
 
+        DataPersistenceManager.Instance.GetGameDataRef().runCounter++;
         AnalyticsDelegator.Instance.StartRun();
     }
 
@@ -155,10 +157,17 @@ public class LavaManager : MonoBehaviour
 
     public void EndCurrentRun()
     {
+        if (encouragingPlayer != null || !roundActive)
+        {
+            return;
+        }
+
+        AudioDelegator.Instance.PlayAudio(audioSource, audioClip, 0.6f);
+
         // Can only lose in the tutorial after 800m
         if (!TutorialManager.Instance.finishedTutorial && PlayerMovement.Instance.GetLowestDepth() > -800)
         {
-            StartCoroutine(TutorialManager.Instance.EncouragePlayerToTryAgain());
+            encouragingPlayer = StartCoroutine(TutorialManager.Instance.EncouragePlayerToTryAgain());
             return;
         }
 
@@ -168,8 +177,6 @@ public class LavaManager : MonoBehaviour
         PlayerState.Instance.UpdateHighestMined(MineRenderer.Instance.currentMineValue);
 
         StartCoroutine(ShowGameOverScreen());
-
-        AudioDelegator.Instance.PlayAudio(audioSource, audioClip, 0.6f);
 
         AnalyticsDelegator.Instance.EndRun((int)(-PlayerMovement.Instance.transform.position.y * UpgradesDelegator.Instance.GetPointsMultiplier()));
     }
@@ -239,6 +246,11 @@ public class LavaManager : MonoBehaviour
 
             yield return null;
         }
+    }
+
+    public float GetLavaSpeed()
+    {
+        return speed * GetSpeedModifier() * (1 - UpgradesDelegator.Instance.lavaBoost / 100);
     }
 
     public float GetSpeedModifier()

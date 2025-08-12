@@ -34,6 +34,7 @@ public class GameData
     public SerializableDictionary<string, int> powerUpgradeLevels;
 
     public int alltimeLowestDepth;
+    public int runCounter;
 
     public int tutorialScreenIndex;
 

@@ -27,12 +27,12 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
     // Have to change through hierarchy not through here
     [SerializeField] private int visionRadius;
     public GameObject mineTilemapPrefab;  // Reference to the Tilemap component
-    public TileBase mineBackgroundRuleTile;
     public TileBase unknownTile;
     public TileBase rockTile;
 
     // These are used to reveal which tile is at a position, includes base rock tile, and ores
     public TileBase cashTile;
+
     public TileBase verticalObstacleTile;
     public TileBase verticalRightObstacleTile;
     public TileBase verticalLeftObstacleTile;
@@ -40,6 +40,9 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
     public TileBase horizontalLeftObstacleTile;
     public TileBase horizontalRightObstacleTile;
     public TileBase loneObstacleTile;
+
+    public TileBase OutlineTile;
+    public Tilemap outlineTilemap;
 
     // MUST BE AN EVEN NUMBER
     private const int maxTilemapsAtOnce = 10;
@@ -100,7 +103,7 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
     private readonly Queue<GameObject> tileObstacles = new();
     // string = tilemap name, HashSet<GameObject> = hashset of all tile obstacles for that tilemap
     private readonly Dictionary<string, HashSet<GameObject>> tileObstaclesForTilemaps = new();
-    private List<GameObject> mineTilemaps;
+    private List<GameObject> mineTilemaps = new();
     private readonly List<Vector2Int> initializeTiles = new() { new(-4, -4), new(-3, -4), new(-2, -4), new(-1, -4), new(0, -4), new(1, -4), new(2, -4), new(3, -4) };
 
     public Volume volume; // Assign in Inspector or find via script
@@ -130,6 +133,7 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
     int size;
     Vector3Int[] tilesToSet;
     TileBase[] tilesBeingRevealed;
+    TileBase[] tilesBeingOutlined;
     Vector3Int vectorValue;
     Tilemap mineTilemap;
     private bool cloudLoading = false;
@@ -153,8 +157,6 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
         invGridHeight = 1f / -gridSize.y; // Precompute inverse for division
         mapHalfLength = gridSize.x / 2;
 
-        mineTilemaps = new List<GameObject>();
-
         for (int i = 0; i != maxTilemapsAtOnce; i++)
         {
             GameObject mineTilemapGameObject = Instantiate(mineTilemapPrefab);
@@ -162,7 +164,7 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
             mineTilemapGameObject.transform.SetParent(transform);
             mineTilemapGameObject.name = "Row " + (i + 1);
 
-            ReturnTilemapObject(mineTilemapGameObject);
+            ReturnMineTilemapObject(mineTilemapGameObject);
 
             // Get the component once, then no need to do it again later
             Tilemap mineTilemap = mineTilemapGameObject.GetComponent<Tilemap>();
@@ -245,7 +247,7 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
             }
 
             // Then everything else
-            ReturnTilemapObject(tilemaps[key].gameObject);
+            ReturnMineTilemapObject(tilemaps[key].gameObject);
 
             tilemaps.Remove(key);
             unplacedTilemapsTileValues.Remove(key);
@@ -315,7 +317,7 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
         }
 
         // Generate new tilemap
-        string tileMapName = GetTilemapObject().name;
+        string tileMapName = GetMineTilemapObject().name;
         mineTilemap = tilemapsDictionary[tileMapName];
 
         // i = the x coordinate of the chunk;
@@ -455,8 +457,8 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
 
         int globalY;
 
-        // No obstacles for the start, or every 3 third tilemap. Only edge obstacles
-        if (chunkRow < 6 || chunkRow % 3 != 0)
+        // No obstacles for the start, or every 4th tilemap. Only edge obstacles
+        if (chunkRow < 6 || chunkRow % 4 != 0)
         {
             globalY = -1;
         }
@@ -491,8 +493,8 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
 
         // IF YOU CHANGE gaps OR minGapWidth, CHANGE THE CONSTANT IN Awake() TOO
         int gaps = 2;
-        const int minGapWidth = 7;
-        const int largeGapWidth = 8;
+        const int minGapWidth = 8;
+        const int largeGapWidth = 9;
         int widthToUse = minGapWidth;
 
         // When further down, and 33% chance
@@ -626,7 +628,7 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
         int x = rng.Next(-mapHalfLength + 8, mapHalfLength - 8);
 
         // Dont place on an obstacle tile (obstacle tiles will be placed before the power up in the grid)
-        // This is only necessary on chunk rows that are common multiples of 3 and 10, because thats how often obstacle and power ups are spawned respectively
+        // This is only necessary on chunk rows that are common multiples of 4 and 10, because thats how often obstacle and power ups are spawned respectively
         int y = rng.Next(gridSize.y - 8, gridSize.y);
 
         pickUpItem.transform.position = new(x, CalculateTileYPos(chunkRow, y), 0);
@@ -686,15 +688,18 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
 
             tilesToSet = new Vector3Int[size];
             tilesBeingRevealed = new TileBase[size];
+            tilesBeingOutlined = new TileBase[size];
 
             for (int j = 0; j != size; j++)
             {
                 vectorValue = revealTilesForTilemaps[i][j];
                 tilesToSet[j] = new(vectorValue.x, vectorValue.y);
                 tilesBeingRevealed[j] = GetTileBase(vectorValue.z);
+                tilesBeingOutlined[j] = OutlineTile;
             }
 
             revealTilemapsToEdit[i].SetTiles(tilesToSet, tilesBeingRevealed);
+            outlineTilemap.SetTiles(tilesToSet, tilesBeingOutlined);
         }
     }
 
@@ -838,10 +843,11 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
             for (int j = 0; j != size; j++)
             {
                 tilesToSet[j] = destroyTilesForTilemaps[i][j];
-                // Leave tilesBeingChanged[j] as null since we are destroying it
+                // Leave tilesBeingChanged[j] and as null since we are destroying it
             }
 
             destroyTilemapsToEdit[i].SetTiles(tilesToSet, tilesBeingChanged);
+            outlineTilemap.SetTiles(tilesToSet, tilesBeingChanged);
         }
 
         // If not loading
@@ -922,7 +928,7 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
         float duration = UpgradesDelegator.Instance.speedBoost; // Wait duration
         float t = 0f;
 
-        playerMovement.SetSpeed(playerMovement.GetOriginalSpeed() * 1.5f);
+        playerMovement.SetSpeed(playerMovement.GetOriginalSpeed() * 1.3f);
 
         PlaySpeedBoostAudio();
 
@@ -1196,7 +1202,7 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
         tileObstacles.Enqueue(obj);
     }
 
-    public GameObject GetTilemapObject()
+    public GameObject GetMineTilemapObject()
     {
         obj = mineTilemaps[0];
         mineTilemaps.RemoveAt(0);
@@ -1204,7 +1210,7 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
         return obj;
     }
 
-    public void ReturnTilemapObject(GameObject obj)
+    public void ReturnMineTilemapObject(GameObject obj)
     {
         mineTilemaps.Insert(0, obj);
     }

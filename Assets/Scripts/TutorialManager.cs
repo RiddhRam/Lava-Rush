@@ -258,7 +258,10 @@ public class TutorialManager : MonoBehaviour, IDataPersistence
 
     public IEnumerator EncouragePlayerToTryAgain()
     {
+        PlayerMovement playerMovement = PlayerMovement.Instance;
+
         LavaManager.Instance.pauseGame = true;
+        playerMovement.completelyFreeze = true;
 
         tryAgainText.SetActive(true);
 
@@ -266,19 +269,47 @@ public class TutorialManager : MonoBehaviour, IDataPersistence
         Transform lava = LavaManager.Instance.transform;
         while (true)
         {
-            lava.position += new Vector3(0, 0.2f, 0);
+            // Move lava up
+            lava.position += new Vector3(0, LavaManager.Instance.GetLavaSpeed(), 0);
 
-            if (lava.position.y >= PlayerMovement.Instance.transform.position.y + 100)
+            // Reverse the player
+            if (playerMovement.lastMovements.Count > 0)
+            {
+
+                Vector2 direction = playerMovement.lastMovements[^1];
+
+                float speed = playerMovement.GetSpeed() * LavaManager.Instance.GetSpeedModifier();
+                playerMovement.rb.linearVelocity = new Vector2(
+                    -direction.x * speed,
+                    -direction.y * speed
+                );
+
+                // Vector.zero makes them face to the right
+                if (direction != Vector2.zero)
+                {
+                    playerMovement.RotateVehicle(direction);
+                }
+
+                playerMovement.lastMovements.RemoveAt(playerMovement.lastMovements.Count - 1);
+            }
+            else
+            {
+                playerMovement.rb.linearVelocity = Vector2.zero;
+            }
+
+            if (lava.position.y >= playerMovement.transform.position.y + 100 && playerMovement.lastMovements.Count == 0)
             {
                 break;
             }
 
-            yield return null;
+            yield return new WaitForFixedUpdate();
         }
 
         tryAgainText.SetActive(false);
 
+        playerMovement.completelyFreeze = false;
         LavaManager.Instance.pauseGame = false;
+        LavaManager.Instance.encouragingPlayer = null;
     }
 
     public void LoadData(GameData data)

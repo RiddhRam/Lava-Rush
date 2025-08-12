@@ -201,7 +201,6 @@ public class LoadingTest
         MineRenderer mineRenderer = GameObject.Find("Mine").GetComponent<MineRenderer>();
         Assert.AreEqual(3, mineRenderer.GetVisionRadius());
         Assert.AreEqual(mineRenderer.mineTilemapPrefab.name, "Mine Tilemap");
-        Assert.AreEqual(mineRenderer.mineBackgroundRuleTile.name, "Mine Background Rule Tile");
         Assert.AreEqual(mineRenderer.unknownTile.name, "Unknown Tile");
 
         Assert.True(mineRenderer.GetSeed() == 0);
@@ -263,7 +262,6 @@ public class LoadingTest
         // Mine Renderer
         Assert.AreEqual(3, mineRenderer.GetVisionRadius());
         Assert.AreEqual(mineRenderer.mineTilemapPrefab.name, "Mine Tilemap");
-        Assert.AreEqual(mineRenderer.mineBackgroundRuleTile.name, "Mine Background Rule Tile");
         Assert.AreEqual(mineRenderer.unknownTile.name, "Unknown Tile");
 
         Assert.True(mineRenderer.GetSeed() != 0);

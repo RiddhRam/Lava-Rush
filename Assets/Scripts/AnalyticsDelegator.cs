@@ -30,7 +30,7 @@ public class AnalyticsDelegator : MonoBehaviour
         // Disable analytics in editor and development
         if (Debug.isDebugBuild)
         {
-            //return;
+            return;
         }
 
         currentScene = SceneManager.GetActiveScene().name;

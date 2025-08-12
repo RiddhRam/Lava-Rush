@@ -351,7 +351,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   visionRadius: 3
   mineTilemapPrefab: {fileID: 3638634728784657662, guid: 4074e1d1726b54b0b86463a72cc92063, type: 3}
-  mineBackgroundRuleTile: {fileID: 11400000, guid: 2281943e1507b442e8d449872abba95c, type: 2}
   unknownTile: {fileID: 11400000, guid: ce4126fcb414141c3932232d868e8cf4, type: 2}
   rockTile: {fileID: 11400000, guid: b08b25b5facac4e60913f5a32d60775e, type: 2}
   cashTile: {fileID: 11400000, guid: 6c7fbae7c6557444f9c8f7ef6d811dc4, type: 2}
@@ -362,6 +361,8 @@ MonoBehaviour:
   horizontalLeftObstacleTile: {fileID: 11400000, guid: b968bb5867add409aa0bcc9380eb7194, type: 2}
   horizontalRightObstacleTile: {fileID: 11400000, guid: 51507f11bf69043149088bb82b014425, type: 2}
   loneObstacleTile: {fileID: 11400000, guid: cf117cdb45ab149d5b59f94c05db1766, type: 2}
+  OutlineTile: {fileID: 11400000, guid: 58a7e3afd450242a6ba89bd5691ae985, type: 2}
+  outlineTilemap: {fileID: 0}
   obstacleTilePrefab: {fileID: 8011384243817957493, guid: 724425de31f9f4362807546bde46daaa, type: 3}
   mapEdgeBorders: {fileID: 7809294192886512447}
   seed: 0
@@ -379,8 +380,9 @@ MonoBehaviour:
   currentMineValue: 0
   minVeinRadius: 1
   maxVeinRadius: 2
-  minVeinCount: 2
+  minVeinCount: 1
   maxVeinCount: 3
+  currentPickUpItem: {fileID: 0}
   soloMineLoaded: 0
 --- !u!114 &3812123160642750527
 MonoBehaviour:

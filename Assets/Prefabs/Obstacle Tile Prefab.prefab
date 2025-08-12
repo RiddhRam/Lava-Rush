@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 2782125414020563220}
   - component: {fileID: 4788593167559586494}
   - component: {fileID: 5977484890966344727}
+  - component: {fileID: 1404228156379933574}
   m_Layer: 0
   m_Name: Obstacle Tile Prefab
   m_TagString: Obstacle Tile
@@ -270,7 +271,7 @@ ParticleSystem:
       serializedVersion: 2
       minMaxState: 0
       minColor: {r: 1, g: 1, b: 1, a: 1}
-      maxColor: {r: 1, g: 1, b: 1, a: 1}
+      maxColor: {r: 1, g: 0.87140465, b: 0.4198113, a: 1}
       maxGradient:
         serializedVersion: 2
         key0: {r: 1, g: 1, b: 1, a: 1}
@@ -4880,3 +4881,15 @@ ParticleSystemRenderer:
   m_MeshWeighting2: 1
   m_MeshWeighting3: 1
   m_MaskInteraction: 0
+--- !u!114 &1404228156379933574
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8011384243817957493}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0867a573d4b3246d783c63db6d9d2898, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 

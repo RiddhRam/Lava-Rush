@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 
@@ -18,13 +19,16 @@ public class PlayerMovement : MonoBehaviour
         }
     }
 
+    // Just stop moving
     public bool stopMoving;
+    // Completely stop FixedUpdate()
+    public bool completelyFreeze = false;
     public DrillerController drillerController;
     public TextMeshProUGUI lowestDepthText;
 
     private float originalPlayerSpeed;
     [SerializeField] private float playerSpeed = 5f;
-    private Rigidbody2D rb;
+    public Rigidbody2D rb;
     private float lastRotation; // To track the last rotation angle
     // If the difference between last and current rotation is less than this, we assume it's stuck
     /*[SerializeField]
@@ -42,10 +46,10 @@ public class PlayerMovement : MonoBehaviour
     private readonly float maxChangeRotation = 30;
     private float wheelRotation;
 
-    // Only for recording
-    public bool freezeCamera = false;
-
     int lowestDepth = 0;
+
+    // Used for reversing the vehicle
+    public List<Vector2> lastMovements = new();
 
     // Start is called before the first frame update
     void Start()
@@ -59,6 +63,10 @@ public class PlayerMovement : MonoBehaviour
     // 50 times a second
     void FixedUpdate()
     {
+        if (completelyFreeze) {
+            return;
+        }
+
         float y = transform.position.y;
         float x = transform.position.x;
 
@@ -90,6 +98,17 @@ public class PlayerMovement : MonoBehaviour
             lowestDepth = currentDepth;
         }
 
+        // Only used for the tutorial
+        if (!TutorialManager.Instance.finishedTutorial)
+        {
+            lastMovements.Add(joystickVec);
+            // Only store the last 2 seconds of movements (50 fps)
+            if (lastMovements.Count > 100)
+            {
+                lastMovements.RemoveAt(0);
+            }
+        }
+
         // Make sure vehicle is trying to move
         if (stopMoving || (joystickVec.x == 0 && joystickVec.y == 0))
         {
@@ -106,9 +125,20 @@ public class PlayerMovement : MonoBehaviour
             joystickVec.y * speed
         );
 
+        RotateVehicle(joystickVec);
+
+        // Front wheels logic
+        if (frontWheels)
+        {
+            SteerWheel(tempLastRotation, newAngle);
+        }
+    }
+
+    public void RotateVehicle(Vector2 direction)
+    {
         // Rotation logic
         // Calculate target angle in degrees
-        targetAngle = Mathf.Atan2(joystickVec.y, joystickVec.x) * Mathf.Rad2Deg - 90;
+        targetAngle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg - 90;
         // Normalize the angle to keep it within [0, 360] degrees
         targetAngle = (targetAngle + 360) % 360;
 
@@ -123,23 +153,22 @@ public class PlayerMovement : MonoBehaviour
         tempLastRotation = lastRotation;
         // Update the last known rotation angle
         lastRotation = newAngle;
-
-        // Front wheels logic
-        if (frontWheels) {
-            SteerWheel(frontWheels, tempLastRotation, newAngle);
-        }
     }
 
-    private void SteerWheel(Transform frontWheels, float tempLastRotation, float newAngle) {
+    private void SteerWheel(float tempLastRotation, float newAngle)
+    {
 
         // Might fail after changing vehicle
-        try {
-            
-            if (tempLastRotation - 90 > newAngle) {
+        try
+        {
+
+            if (tempLastRotation - 90 > newAngle)
+            {
                 newAngle += 360;
             }
 
-            if (tempLastRotation < 0) {
+            if (tempLastRotation < 0)
+            {
                 tempLastRotation += 360;
             }
 
@@ -149,10 +178,13 @@ public class PlayerMovement : MonoBehaviour
 
             // Wheel rotation cannot exceed maxChangeRotation degrees of the last frame's rotation
             wheelRotation = Mathf.Clamp(wheelRotation - frontWheels.GetChild(0).rotation.z, -maxChangeRotation, maxChangeRotation);
-            for (int i = 0; i != frontWheels.childCount; i++) {
+            for (int i = 0; i != frontWheels.childCount; i++)
+            {
                 frontWheels.GetChild(i).rotation = Quaternion.Euler(0, 0, wheelRotation + newAngle);
             }
-        } catch {
+        }
+        catch
+        {
         }
     }
 

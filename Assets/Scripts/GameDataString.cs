@@ -28,6 +28,7 @@ public class GameDataString
     public string powerUpgradeLevels;
 
     public string alltimeLowestDepth;
+    public string runCounter;
 
     public string tutorialScreenIndex;
 
