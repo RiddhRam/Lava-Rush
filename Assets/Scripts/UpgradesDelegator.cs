@@ -195,6 +195,21 @@ public class UpgradesDelegator : MonoBehaviour, IDataPersistence
             }
 
             MineRenderer.Instance.DestroyTiles(tilesToDestroy.ToList(), false, playerVehicle.position);
+
+            Vector3Int[] tilesToOutline = new Vector3Int[tilesToDestroy.Count];
+            TileBase[] outlineTileBases = new TileBase[tilesToDestroy.Count];
+
+            int count = 0;
+
+            foreach (var tilePos in tilesToDestroy)
+            {
+                tilesToOutline[count] = new(tilePos.x, tilePos.y);
+                outlineTileBases[count] = MineRenderer.Instance.OutlineTile;
+
+                count++;
+            }
+            
+            MineRenderer.Instance.OutlineTiles(tilesToOutline, outlineTileBases);
         }
 
         AudioDelegator.Instance.PlayAudio(powerUpSoundEffectsSource, explosiveChargeAudio, 1);

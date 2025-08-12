@@ -133,7 +133,6 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
     int size;
     Vector3Int[] tilesToSet;
     TileBase[] tilesBeingRevealed;
-    TileBase[] tilesBeingOutlined;
     Vector3Int vectorValue;
     Tilemap mineTilemap;
     private bool cloudLoading = false;
@@ -200,7 +199,7 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
         // Tilemaps
         int midway = maxTilemapsAtOnce / 2 - 1;
 
-        // Destroy all previous tilemaps no longer needed, and create new ones further down
+        // Find which tilemaps are no longer needed. Further down, get rid of them, then create new ones.
         for (int i = 0; i != maxTilemapsAtOnce; i++)
         {
             int modifier = 0;
@@ -219,7 +218,7 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
 
         // If key is no longer in the tilemapsNeeded list, then get rid of that tilemap.
         // Most of these are tilemaps that we passed, but if the player goes far down, then quickly back up, it gets rid of tilemaps we haven't reached yet too
-        List<int> keysToRemove = new List<int>();
+        List<int> keysToRemove = new();
 
         // First find the keys
         foreach (var key in tilemaps.Keys)
@@ -230,14 +229,14 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
             }
         }
 
-        // Now remove the keys from everything
+        // Now remove the keys from everything and get rid of the tilemap
         foreach (var key in keysToRemove)
         {
-            // Return obstacles first
+            // Return obstacles
             string tilemapName = tilemaps[key].name;
             if (tileObstaclesForTilemaps.ContainsKey(tilemapName))
             {
-                
+
                 HashSet<GameObject> tileObstacles = tileObstaclesForTilemaps[tilemaps[key].name];
                 foreach (var obstacle in tileObstacles)
                 {
@@ -246,6 +245,13 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
                 tileObstaclesForTilemaps.Remove(tilemaps[key].name);
             }
 
+            BoundsInt bounds = tilemaps[key].cellBounds;
+
+            // Set all outlines to be empty in this area because it's no longer needed
+            int volume = bounds.size.x * bounds.size.y;
+            TileBase[] tiles = new TileBase[volume];
+            outlineTilemap.SetTilesBlock(bounds, tiles);
+
             // Then everything else
             ReturnMineTilemapObject(tilemaps[key].gameObject);
 
@@ -253,7 +259,6 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
             unplacedTilemapsTileValues.Remove(key);
             revealedTilemapsTileValues.Remove(key);
             destroyedTilemapsTileValues.Remove(key);
-
         }
 
         // Create new tilemaps if needed
@@ -536,7 +541,7 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
             foreach (var x in Enumerable.Range(startX, widthToUse))
                 gapXs.Add(x);
         }
-        
+
         HashSet<Vector2Int> obstacleTilePositions = new();
 
         // Choose the right obstacle tiles
@@ -574,7 +579,7 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
                     unplacedTilemapsTileValue[obstacleTilePos] = 4;
                 }
             }
-            
+
             tilesToReveal.Add(obstacleTilePos);
             obstacleTilePositions.Add(obstacleTilePos);
         }
@@ -588,7 +593,7 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
             tilesToReveal.Remove(gapTilePos);
             obstacleTilePositions.Remove(gapTilePos);
         }
-        
+
         // Track the objects we get from the pool so we can return it later
         HashSet<GameObject> obstacleTilesForTilemap = new();
 
@@ -638,7 +643,6 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
 
     public void RevealTiles(HashSet<Vector2Int> tilesToReveal)
     {
-
         revealTilemapsToEdit.Clear();
         revealTilesForTilemaps.Clear();
 
@@ -688,7 +692,7 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
 
             tilesToSet = new Vector3Int[size];
             tilesBeingRevealed = new TileBase[size];
-            tilesBeingOutlined = new TileBase[size];
+            TileBase[] tilesBeingOutlined = new TileBase[size];
 
             for (int j = 0; j != size; j++)
             {
@@ -699,7 +703,24 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
             }
 
             revealTilemapsToEdit[i].SetTiles(tilesToSet, tilesBeingRevealed);
-            outlineTilemap.SetTiles(tilesToSet, tilesBeingOutlined);
+            OutlineTiles(tilesToSet, tilesBeingOutlined);
+        }
+
+        outlineTilemap.CompressBounds();
+    }
+
+    public void OutlineTiles(Vector3Int[] tilesToOutline, TileBase[] outlineTileBases)
+    {
+        if (tilesToOutline.Length == 0)
+        {
+            return;
+        }
+
+        // If already provided for us, then we are already done
+        if (outlineTileBases.Length != 0)
+        {
+            outlineTilemap.SetTiles(tilesToOutline, outlineTileBases);
+            return;
         }
     }
 
@@ -847,7 +868,6 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
             }
 
             destroyTilemapsToEdit[i].SetTiles(tilesToSet, tilesBeingChanged);
-            outlineTilemap.SetTiles(tilesToSet, tilesBeingChanged);
         }
 
         // If not loading
@@ -864,13 +884,13 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
             double cashEarned = quantities[cashTileName] * currentPrice;
 
             currentMineValue += cashEarned;
-            currentMineValueText.text = PlayerState.Instance.FormatPrice((System.Numerics.BigInteger) currentMineValue);
+            currentMineValueText.text = PlayerState.Instance.FormatPrice((System.Numerics.BigInteger)currentMineValue);
 
             // Reward player and update stats
             PlayerState.Instance.AddCash(cashEarned, true);
             DailyChallengeDelegator.Instance.CollectedCash(cashEarned);
         }
-        
+
         quantities.Clear();
 
         // Reveal the tiles
@@ -1001,6 +1021,17 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
     public int GetTileIndex(TileBase tileToIdentify) {
         // Compare the names only
 
+        if (tileToIdentify.name == rockTile.name)
+        {
+            return 0;
+        }
+
+        // Cash tile
+        if (tileToIdentify.name == cashTile.name)
+        {
+            return 1;
+        }
+
         // Obstacle tiles
         if (tileToIdentify.name == loneObstacleTile.name)
         {
@@ -1031,13 +1062,7 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
             return 2;
         }
 
-        // Cash tile
-        if (tileToIdentify.name == cashTile.name)
-        {
-            return 1;
-        }
-
-        // Regular rock tile
+        // Anything else (should be impossible), treat it as a rock tile
         return 0;
     }
 
