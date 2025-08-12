@@ -1,5 +1,5 @@
 # ninja log v5
-16892	26552	1754688137094913568	/Users/riddh/Cloud Repositories/Lava Rush/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/build/intermediates/cxx/RelWithDebInfo/431r164h/obj/arm64-v8a/libswappywrapper.so	8e531277d4e683e2
-2	16892	1754688127453750475	FramePacing/CMakeFiles/swappywrapper.dir/UnitySwappyWrapper.cpp.o	232c110141cce08e
 5	16188	1754876159767076024	FramePacing/CMakeFiles/swappywrapper.dir/UnitySwappyWrapper.cpp.o	232c110141cce08e
 16189	25946	1754876169503007214	/Users/riddh/Cloud Repositories/Lava Rush/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/build/intermediates/cxx/RelWithDebInfo/431r164h/obj/arm64-v8a/libswappywrapper.so	8e531277d4e683e2
+1	549	1754964562714569282	FramePacing/CMakeFiles/swappywrapper.dir/UnitySwappyWrapper.cpp.o	232c110141cce08e
+549	924	1754964563057686291	/Users/riddh/Cloud Repositories/Lava Rush/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/build/intermediates/cxx/RelWithDebInfo/431r164h/obj/arm64-v8a/libswappywrapper.so	8e531277d4e683e2
