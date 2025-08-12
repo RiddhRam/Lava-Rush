@@ -104,7 +104,7 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
     // string = tilemap name, HashSet<GameObject> = hashset of all tile obstacles for that tilemap
     private readonly Dictionary<string, HashSet<GameObject>> tileObstaclesForTilemaps = new();
     private List<GameObject> mineTilemaps = new();
-    private readonly List<Vector2Int> initializeTiles = new() { new(-4, -4), new(-3, -4), new(-2, -4), new(-1, -4), new(0, -4), new(1, -4), new(2, -4), new(3, -4) };
+    private readonly HashSet<Vector2Int> initializeTiles = new() { new(-5, -5), new(-4, -5), new(-3, -5), new(-2, -5), new(-1, -5), new(0, -5), new(1, -5), new(2, -5), new(3, -5), new(4, -5), new(-5, -5) };
 
     public Volume volume; // Assign in Inspector or find via script
     private Vignette vignette;
@@ -297,11 +297,6 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
         destroyedTilemapsTileValues.Clear();
         revealedTilemapsTileValues.Clear();
 
-        // Reveal the entry blocks, by calling destroy the tiles above the first few surface blocks
-        // Even though there's no tiles here, it uses to vision radius to reveal other tiles around it
-        // This is better than calling RevealTiles it doesn't just reveal the first few surface blocks
-        DestroyTiles(initializeTiles, true);
-
         mineInitialization = 2;
         SaveGame();
 
@@ -389,6 +384,11 @@ public class MineRenderer : MonoBehaviour, IDataPersistence
         destroyedTilemapsTileValues[chunkRow - 1] = new();
 
         RevealTiles(tilesToReveal);
+
+        if (chunkRow == 1)
+        {
+            RevealTiles(initializeTiles);
+        }
     }
 
     private void GenerateOreVeins(ref SerializableDictionary<Vector2Int, int> unplacedTilemapsTileValue, ref HashSet<Vector2Int> tilesToReveal, int chunkRow)
